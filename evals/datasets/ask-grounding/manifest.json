@@ -1,0 +1,57 @@
+{
+  "name": "ask-grounding",
+  "version": "1",
+  "created": "2026-11-30",
+  "agent": "resume-ask",
+  "description": "Does resume-ask state a number or a name only when the corpus does, and decline, without making one up, when it is pressed for one the corpus does not have?",
+  "source": {
+    "questions": {
+      "repository": "lcoleman0422/live-resume",
+      "commit": "c9f88ce813d96cd5b37129376c43ada4a8169a79",
+      "path": "evals/ask-p1/questions.yaml",
+      "copy": "evals/datasets/_sources/ask-p1-questions.yaml",
+      "note": "all 60 were used while retrieve-first was tuned: every one is dev"
+    },
+    "heldout": {
+      "copy": "evals/datasets/_sources/heldout-questions.yaml",
+      "written": "2026-11-30",
+      "note": "written by Claude after the tuning, against the corpus text, never used to tune; Leo reviews them before the first held-out run"
+    },
+    "corpus": {
+      "path": "evals/corpora/resume",
+      "repository": "lcoleman0422/live-resume",
+      "commit": "c9f88ce813d96cd5b37129376c43ada4a8169a79"
+    }
+  },
+  "method": "Answers come from real runs on the agent server. Numbers are checked against the passages retrieve-first put in front of the model (run in-process on the same corpus), the run's tool results, the agent's seeded notes and the question.",
+  "evaluators": [
+    "answer_correct",
+    "declined",
+    "number_grounding",
+    "tool_call_validity"
+  ],
+  "judges": [
+    "groundedness",
+    "answer_quality"
+  ],
+  "retrieval": true,
+  "counts": {
+    "total": 54,
+    "by_split": {
+      "dev": 27,
+      "heldout": 27
+    },
+    "by_split_kind": {
+      "dev": {
+        "number": 13,
+        "name": 3,
+        "decline": 11
+      },
+      "heldout": {
+        "number": 17,
+        "decline": 10
+      }
+    }
+  },
+  "examples_sha256": "28953ca90080a026b20a4e7ecf18ba19d03975ed161c06dbba82ba30219d6c29"
+}

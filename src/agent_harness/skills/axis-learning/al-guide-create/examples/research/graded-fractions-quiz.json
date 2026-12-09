@@ -1,0 +1,27 @@
+{
+  "kind": "corrected-work",
+  "subject": "Math",
+  "title": "Fix: Adding Fractions",
+  "summary": "A graded fractions quiz (6/8): two questions marked wrong.",
+  "topics": ["Adding fractions with the same denominator", "Comparing fractions"],
+  "missed": [
+    {
+      "number": "3",
+      "question": "2/8 + 3/8 = ____",
+      "studentAnswer": "5/16",
+      "correct": "5/8",
+      "idea": "When the denominators match, add the tops and keep the bottom."
+    },
+    {
+      "number": "6",
+      "question": "Circle the bigger fraction: 3/4 or 3/8",
+      "studentAnswer": "3/8",
+      "correct": "3/4 (worked out; the page only marked it wrong)",
+      "idea": "With the same top number, fewer equal parts means bigger parts."
+    }
+  ],
+  "words": [],
+  "vocabulary": [],
+  "dates": [],
+  "plan": "Redo questions 3 and 6 as printed, then one new question like each. A note per idea first. Finish by explaining why 3/4 is bigger."
+}

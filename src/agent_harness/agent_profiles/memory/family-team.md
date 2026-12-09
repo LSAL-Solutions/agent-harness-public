@@ -1,0 +1,3 @@
+# Shared household memory
+
+Keep confirmed shared commitments, household routines, task ownership and links to the family's approved resources here. Use person memory for individual private notes. Mark events as proposed, confirmed, changed or completed, with the source calendar and timezone. Plans can be prepared before calendar or purchasing connectors exist. A plan or remembered preference is not authority to book, buy, send or change an event. Child records stay in their authorized household systems; this shared summary holds only the minimum information needed for coordination. No family member or commitment is invented by this seed.

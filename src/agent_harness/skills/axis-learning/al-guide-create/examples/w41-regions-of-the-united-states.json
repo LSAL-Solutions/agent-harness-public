@@ -1,0 +1,117 @@
+{
+  "schema": "axis.study-guide/v1",
+  "id": "w41-regions-of-the-united-states",
+  "title": "Regions of the United States",
+  "subtitle": "The five regions, the Pacific coast, and our own state",
+  "subject": "Geography",
+  "week": "2026-W41",
+  "due": "2026-10-08",
+  "createdAt": "2026-10-04T18:00:00Z",
+  "author": "local-model",
+  "source": "Social Studies chapter 2 review",
+  "directions": [
+    "Use the maps. Tap places to pick them.",
+    "End every question with “I know because…”."
+  ],
+  "images": {},
+  "sections": [
+    {
+      "id": "learn",
+      "kind": "learn",
+      "kicker": "Part 1",
+      "title": "Learn it",
+      "questions": [
+        {
+          "id": "q1",
+          "number": "1",
+          "title": "The five regions",
+          "parts": [
+            {
+              "id": "q1.map",
+              "type": "map",
+              "map": "us-states",
+              "mode": "show",
+              "prompt": "Each colour is one region.",
+              "labels": true,
+              "colorBy": "group"
+            },
+            { "id": "q1.note", "type": "note", "tone": "tip", "prompt": "North Carolina is in the **Southeast**." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "kind": "practice",
+      "kicker": "Part 2",
+      "title": "Practice",
+      "questions": [
+        {
+          "id": "q2",
+          "number": "2",
+          "title": "Pacific coast states",
+          "parts": [
+            {
+              "id": "q2.a",
+              "type": "map",
+              "map": "us-states",
+              "focus": ["West"],
+              "prompt": "Tap the three states that touch the Pacific Ocean (not Alaska or Hawaii).",
+              "key": "Washington, Oregon, California"
+            },
+            { "id": "q2.because", "type": "text", "style": "because", "prompt": "I know because…", "lines": 2 }
+          ]
+        },
+        {
+          "id": "q3",
+          "number": "3",
+          "title": "Coast or no coast?",
+          "parts": [
+            {
+              "id": "q3.a",
+              "type": "map",
+              "map": "us-states",
+              "focus": ["Southeast"],
+              "prompt": "Colour each Southeast state: blue if it touches the ocean, green if it doesn’t.",
+              "legend": [{ "label": "Touches the ocean", "color": "#2F80ED" }, { "label": "No coast", "color": "#3FA34D" }],
+              "key": "Coast: FL, GA, SC, NC, VA, AL, MS, LA. No coast: TN, KY, WV, AR."
+            }
+          ]
+        },
+        {
+          "id": "q4",
+          "number": "4",
+          "title": "Our county",
+          "parts": [
+            {
+              "id": "q4.a",
+              "type": "map",
+              "map": "counties-nc",
+              "prompt": "Tap Wake County, where Raleigh is.",
+              "key": "Wake"
+            },
+            { "id": "q4.b", "type": "list", "prompt": "Name two counties that touch Wake County.", "count": 2, "key": "Durham, Johnston, Harnett, Chatham, Granville, Franklin, Nash" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "show",
+      "kind": "show",
+      "kicker": "Part 3",
+      "title": "Show what you know",
+      "questions": [
+        {
+          "id": "q5",
+          "number": "5",
+          "title": "Continents and oceans",
+          "parts": [
+            { "id": "q5.a", "type": "map", "map": "continents", "prompt": "Tap the continent we live on.", "key": "North America" },
+            { "id": "q5.b", "type": "fill", "prompt": "The ocean to the east of North Carolina is the {{blank}} Ocean.", "key": "Atlantic" },
+            { "id": "q5.because", "type": "text", "style": "because", "prompt": "I know because…", "lines": 2 }
+          ]
+        }
+      ]
+    }
+  ]
+}

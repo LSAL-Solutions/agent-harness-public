@@ -1,0 +1,4 @@
+# Exceptions only. A file's project (its folder), title (its first heading) and date (its last commit) are found by the
+# loader (agent-harness backend/library.py); nothing here lists the corpus.
+/harness/architecture.md:
+  summary: How the harness is built today, with its sandbox fence, mounts, capabilities and fleet.

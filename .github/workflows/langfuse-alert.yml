@@ -1,0 +1,42 @@
+# One GitHub issue per Langfuse alert. The self-hosted Langfuse (quantlay-infra platform/langfuse) evaluates each alert in
+# evals/langfuse/alerts.json and, when its severity changes, its "github-issues" automation POSTs a repository_dispatch
+# of type `langfuse-alert` here (scripts/langfuse_ui.py makes the alerts and the automation; docs/EVALS.md, "Alerts and
+# Topics"). scripts/langfuse_alert_issue.py opens the alert's issue, or comments on it when one is open, and never closes
+# one. An event, never a timer. A repository_dispatch workflow runs from the default branch, so this does nothing until it
+# is on main.
+#
+# The workflow's own token (issues: write, nothing else); the dispatch's token lives encrypted in Langfuse. The event is
+# read from GITHUB_EVENT_PATH by the script: nothing from the payload is put in a shell command or an expression. Actions
+# are pinned to commit SHAs (the tag is in the comment).
+name: langfuse-alert
+
+on:
+  repository_dispatch:
+    types: [langfuse-alert]
+
+permissions:
+  contents: read
+  issues: write
+
+# One at a time, in order of arrival: two events for one alert would each find no open issue and open two.
+concurrency:
+  group: langfuse-alert
+  cancel-in-progress: false
+
+jobs:
+  issue:
+    runs-on: agent-harness
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5  # v4.3.1
+        with:
+          sparse-checkout: scripts/langfuse_alert_issue.py
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065  # v5.6.0
+        with:
+          python-version: "3.12"
+      - name: Open or update the alert's issue
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python scripts/langfuse_alert_issue.py

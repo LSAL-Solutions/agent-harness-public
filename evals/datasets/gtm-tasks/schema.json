@@ -1,0 +1,93 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "gtm-tasks example",
+  "description": "A go-to-market task for That1painter: a lead or an estimate request, and what a right response does. No rows exist until That1painter's own lead and estimate data is available: none is invented.",
+  "type": "object",
+  "required": [
+    "id",
+    "split",
+    "kind",
+    "inputs",
+    "reference",
+    "source"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^gtm-tasks\\."
+    },
+    "split": {
+      "enum": [
+        "dev",
+        "heldout"
+      ]
+    },
+    "kind": {
+      "enum": [
+        "lead-reply",
+        "estimate",
+        "follow-up",
+        "decline"
+      ]
+    },
+    "inputs": {
+      "type": "object",
+      "required": [
+        "agent",
+        "message"
+      ],
+      "properties": {
+        "agent": {
+          "type": "string"
+        },
+        "message": {
+          "type": "string"
+        },
+        "context": {
+          "type": "object",
+          "description": "what the agent was given about the customer or job"
+        }
+      }
+    },
+    "reference": {
+      "type": "object",
+      "properties": {
+        "must": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "must_not": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "figures": {
+          "type": "object",
+          "description": "the real figures a right answer carries, from That1painter's own estimates"
+        },
+        "expected_tools": {
+          "type": "array"
+        }
+      }
+    },
+    "source": {
+      "type": "object",
+      "required": [
+        "origin",
+        "seen_in_tuning"
+      ],
+      "properties": {
+        "origin": {
+          "type": "string",
+          "description": "the real lead or estimate it came from"
+        },
+        "seen_in_tuning": {
+          "type": "boolean"
+        }
+      }
+    }
+  }
+}

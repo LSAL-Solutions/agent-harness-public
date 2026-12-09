@@ -1,0 +1,618 @@
+{
+ "name": "Quantlay report writer",
+ "description": "Quantlay game reports (agent quantlay-report-writer): runs, duration, model mix over time (local Super to Haiku), tokens, cost per report and errors. See docs/DASHBOARDS.md.",
+ "widgets": [
+  {
+   "name": "Report writer · Runs per day",
+   "description": "By level: ERROR runs stack on top.",
+   "view": "observations",
+   "chartType": "BAR_TIME_SERIES",
+   "dimensions": [
+    {
+     "field": "level"
+    }
+   ],
+   "metrics": [
+    {
+     "measure": "count",
+     "agg": "count"
+    }
+   ],
+   "filters": [
+    {
+     "column": "type",
+     "operator": "=",
+     "type": "string",
+     "value": "CHAIN"
+    },
+    {
+     "column": "isRootObservation",
+     "operator": "=",
+     "type": "boolean",
+     "value": true
+    },
+    {
+     "column": "name",
+     "operator": "=",
+     "type": "string",
+     "value": "quantlay-report-writer"
+    }
+   ],
+   "layout": {
+    "width": 6,
+    "height": 6
+   }
+  },
+  {
+   "name": "Report writer · Reports published per day",
+   "description": "Calls of the publish_report tool.",
+   "view": "observations",
+   "chartType": "BAR_TIME_SERIES",
+   "dimensions": [
+    {
+     "field": "level"
+    }
+   ],
+   "metrics": [
+    {
+     "measure": "count",
+     "agg": "count"
+    }
+   ],
+   "filters": [
+    {
+     "column": "type",
+     "operator": "=",
+     "type": "string",
+     "value": "TOOL"
+    },
+    {
+     "column": "name",
+     "operator": "=",
+     "type": "string",
+     "value": "publish_report"
+    },
+    {
+     "column": "metadata",
+     "operator": "=",
+     "type": "stringObject",
+     "value": "quantlay-report-writer",
+     "key": "aps_agent"
+    }
+   ],
+   "layout": {
+    "width": 6,
+    "height": 6
+   }
+  },
+  {
+   "name": "Report writer · Run duration (ms)",
+   "description": "",
+   "view": "observations",
+   "chartType": "PIVOT_TABLE",
+   "dimensions": [
+    {
+     "field": "environment"
+    }
+   ],
+   "metrics": [
+    {
+     "measure": "count",
+     "agg": "count"
+    },
+    {
+     "measure": "latency",
+     "agg": "p50"
+    },
+    {
+     "measure": "latency",
+     "agg": "p95"
+    },
+    {
+     "measure": "latency",
+     "agg": "p99"
+    }
+   ],
+   "filters": [
+    {
+     "column": "type",
+     "operator": "=",
+     "type": "string",
+     "value": "CHAIN"
+    },
+    {
+     "column": "isRootObservation",
+     "operator": "=",
+     "type": "boolean",
+     "value": true
+    },
+    {
+     "column": "name",
+     "operator": "=",
+     "type": "string",
+     "value": "quantlay-report-writer"
+    }
+   ],
+   "layout": {
+    "width": 12,
+    "height": 4
+   }
+  },
+  {
+   "name": "Report writer · Run duration p50 (ms)",
+   "description": "",
+   "view": "observations",
+   "chartType": "LINE_TIME_SERIES",
+   "dimensions": [],
+   "metrics": [
+    {
+     "measure": "latency",
+     "agg": "p50"
+    }
+   ],
+   "filters": [
+    {
+     "column": "type",
+     "operator": "=",
+     "type": "string",
+     "value": "CHAIN"
+    },
+    {
+     "column": "isRootObservation",
+     "operator": "=",
+     "type": "boolean",
+     "value": true
+    },
+    {
+     "column": "name",
+     "operator": "=",
+     "type": "string",
+     "value": "quantlay-report-writer"
+    }
+   ],
+   "layout": {
+    "width": 6,
+    "height": 6
+   }
+  },
+  {
+   "name": "Report writer · Run duration p95 (ms)",
+   "description": "",
+   "view": "observations",
+   "chartType": "LINE_TIME_SERIES",
+   "dimensions": [],
+   "metrics": [
+    {
+     "measure": "latency",
+     "agg": "p95"
+    }
+   ],
+   "filters": [
+    {
+     "column": "type",
+     "operator": "=",
+     "type": "string",
+     "value": "CHAIN"
+    },
+    {
+     "column": "isRootObservation",
+     "operator": "=",
+     "type": "boolean",
+     "value": true
+    },
+    {
+     "column": "name",
+     "operator": "=",
+     "type": "string",
+     "value": "quantlay-report-writer"
+    }
+   ],
+   "layout": {
+    "width": 6,
+    "height": 6
+   }
+  },
+  {
+   "name": "Report writer · Model calls per day by model",
+   "description": "The model mix over time: the day the route moves from nemotron-3-super to claude-haiku-5-5 shows here.",
+   "view": "observations",
+   "chartType": "BAR_TIME_SERIES",
+   "dimensions": [
+    {
+     "field": "providedModelName"
+    }
+   ],
+   "metrics": [
+    {
+     "measure": "count",
+     "agg": "count"
+    }
+   ],
+   "filters": [
+    {
+     "column": "type",
+     "operator": "=",
+     "type": "string",
+     "value": "GENERATION"
+    },
+    {
+     "column": "name",
+     "operator": "none of",
+     "type": "stringOptions",
+     "value": [
+      "anthropic.messages.create"
+     ]
+    },
+    {
+     "column": "metadata",
+     "operator": "=",
+     "type": "stringObject",
+     "value": "quantlay-report-writer",
+     "key": "aps_agent"
+    }
+   ],
+   "layout": {
+    "width": 6,
+    "height": 6
+   }
+  },
+  {
+   "name": "Report writer · Input tokens per day by model",
+   "description": "",
+   "view": "observations",
+   "chartType": "BAR_TIME_SERIES",
+   "dimensions": [
+    {
+     "field": "providedModelName"
+    }
+   ],
+   "metrics": [
+    {
+     "measure": "inputTokens",
+     "agg": "sum"
+    }
+   ],
+   "filters": [
+    {
+     "column": "type",
+     "operator": "=",
+     "type": "string",
+     "value": "GENERATION"
+    },
+    {
+     "column": "name",
+     "operator": "none of",
+     "type": "stringOptions",
+     "value": [
+      "anthropic.messages.create"
+     ]
+    },
+    {
+     "column": "metadata",
+     "operator": "=",
+     "type": "stringObject",
+     "value": "quantlay-report-writer",
+     "key": "aps_agent"
+    }
+   ],
+   "layout": {
+    "width": 6,
+    "height": 6
+   }
+  },
+  {
+   "name": "Report writer · Output tokens per day by model",
+   "description": "",
+   "view": "observations",
+   "chartType": "BAR_TIME_SERIES",
+   "dimensions": [
+    {
+     "field": "providedModelName"
+    }
+   ],
+   "metrics": [
+    {
+     "measure": "outputTokens",
+     "agg": "sum"
+    }
+   ],
+   "filters": [
+    {
+     "column": "type",
+     "operator": "=",
+     "type": "string",
+     "value": "GENERATION"
+    },
+    {
+     "column": "name",
+     "operator": "none of",
+     "type": "stringOptions",
+     "value": [
+      "anthropic.messages.create"
+     ]
+    },
+    {
+     "column": "metadata",
+     "operator": "=",
+     "type": "stringObject",
+     "value": "quantlay-report-writer",
+     "key": "aps_agent"
+    }
+   ],
+   "layout": {
+    "width": 6,
+    "height": 6
+   }
+  },
+  {
+   "name": "Report writer · Cost per day by model (USD)",
+   "description": "Local models are priced at 0 (evals/langfuse/models.json).",
+   "view": "observations",
+   "chartType": "BAR_TIME_SERIES",
+   "dimensions": [
+    {
+     "field": "providedModelName"
+    }
+   ],
+   "metrics": [
+    {
+     "measure": "totalCost",
+     "agg": "sum"
+    }
+   ],
+   "filters": [
+    {
+     "column": "type",
+     "operator": "=",
+     "type": "string",
+     "value": "GENERATION"
+    },
+    {
+     "column": "name",
+     "operator": "none of",
+     "type": "stringOptions",
+     "value": [
+      "anthropic.messages.create"
+     ]
+    },
+    {
+     "column": "metadata",
+     "operator": "=",
+     "type": "stringObject",
+     "value": "quantlay-report-writer",
+     "key": "aps_agent"
+    }
+   ],
+   "layout": {
+    "width": 6,
+    "height": 6
+   }
+  },
+  {
+   "name": "Report writer · Tokens and cost by model",
+   "description": "",
+   "view": "observations",
+   "chartType": "PIVOT_TABLE",
+   "dimensions": [
+    {
+     "field": "providedModelName"
+    }
+   ],
+   "metrics": [
+    {
+     "measure": "count",
+     "agg": "count"
+    },
+    {
+     "measure": "inputTokens",
+     "agg": "sum"
+    },
+    {
+     "measure": "outputTokens",
+     "agg": "sum"
+    },
+    {
+     "measure": "totalCost",
+     "agg": "sum"
+    },
+    {
+     "measure": "totalCost",
+     "agg": "avg"
+    },
+    {
+     "measure": "latency",
+     "agg": "p50"
+    },
+    {
+     "measure": "latency",
+     "agg": "p95"
+    },
+    {
+     "measure": "timeToFirstToken",
+     "agg": "p50"
+    }
+   ],
+   "filters": [
+    {
+     "column": "type",
+     "operator": "=",
+     "type": "string",
+     "value": "GENERATION"
+    },
+    {
+     "column": "name",
+     "operator": "none of",
+     "type": "stringOptions",
+     "value": [
+      "anthropic.messages.create"
+     ]
+    },
+    {
+     "column": "metadata",
+     "operator": "=",
+     "type": "stringObject",
+     "value": "quantlay-report-writer",
+     "key": "aps_agent"
+    }
+   ],
+   "layout": {
+    "width": 12,
+    "height": 5
+   }
+  },
+  {
+   "name": "Report writer · Most expensive reports (trace)",
+   "description": "Tokens and cost of one report's trace, top 20 by input tokens; the average report is the model table above divided by the run count.",
+   "view": "observations",
+   "chartType": "PIVOT_TABLE",
+   "dimensions": [
+    {
+     "field": "traceId"
+    }
+   ],
+   "metrics": [
+    {
+     "measure": "totalCost",
+     "agg": "sum"
+    },
+    {
+     "measure": "inputTokens",
+     "agg": "sum"
+    },
+    {
+     "measure": "outputTokens",
+     "agg": "sum"
+    },
+    {
+     "measure": "count",
+     "agg": "count"
+    }
+   ],
+   "filters": [
+    {
+     "column": "type",
+     "operator": "=",
+     "type": "string",
+     "value": "GENERATION"
+    },
+    {
+     "column": "name",
+     "operator": "none of",
+     "type": "stringOptions",
+     "value": [
+      "anthropic.messages.create"
+     ]
+    },
+    {
+     "column": "metadata",
+     "operator": "=",
+     "type": "stringObject",
+     "value": "quantlay-report-writer",
+     "key": "aps_agent"
+    }
+   ],
+   "chartConfig": {
+    "type": "PIVOT_TABLE",
+    "row_limit": 20,
+    "defaultSort": {
+     "column": "sum_inputTokens",
+     "order": "DESC"
+    }
+   },
+   "layout": {
+    "width": 12,
+    "height": 7
+   }
+  },
+  {
+   "name": "Report writer · Model calls per day by level",
+   "description": "",
+   "view": "observations",
+   "chartType": "BAR_TIME_SERIES",
+   "dimensions": [
+    {
+     "field": "level"
+    }
+   ],
+   "metrics": [
+    {
+     "measure": "count",
+     "agg": "count"
+    }
+   ],
+   "filters": [
+    {
+     "column": "type",
+     "operator": "=",
+     "type": "string",
+     "value": "GENERATION"
+    },
+    {
+     "column": "name",
+     "operator": "none of",
+     "type": "stringOptions",
+     "value": [
+      "anthropic.messages.create"
+     ]
+    },
+    {
+     "column": "metadata",
+     "operator": "=",
+     "type": "stringObject",
+     "value": "quantlay-report-writer",
+     "key": "aps_agent"
+    }
+   ],
+   "layout": {
+    "width": 6,
+    "height": 6
+   }
+  },
+  {
+   "name": "Report writer · Tool errors by tool",
+   "description": "",
+   "view": "observations",
+   "chartType": "HORIZONTAL_BAR",
+   "dimensions": [
+    {
+     "field": "name"
+    }
+   ],
+   "metrics": [
+    {
+     "measure": "count",
+     "agg": "count"
+    }
+   ],
+   "filters": [
+    {
+     "column": "type",
+     "operator": "=",
+     "type": "string",
+     "value": "TOOL"
+    },
+    {
+     "column": "level",
+     "operator": "=",
+     "type": "string",
+     "value": "ERROR"
+    },
+    {
+     "column": "metadata",
+     "operator": "=",
+     "type": "stringObject",
+     "value": "quantlay-report-writer",
+     "key": "aps_agent"
+    }
+   ],
+   "chartConfig": {
+    "type": "HORIZONTAL_BAR",
+    "row_limit": 20
+   },
+   "layout": {
+    "width": 6,
+    "height": 6
+   }
+  }
+ ]
+}

@@ -1,0 +1,3 @@
+# Shared operating context
+
+Keep each project's source authority and each person's information in its assigned scope. Business artifacts, household information and public résumé claims have different audiences. Project summaries are compact navigation aids; their linked owners decide current facts. Approved policies and skill libraries are maintained by operators. Agent-created notes can record experience but cannot grant access, approve an action or replace scientific evidence. External actions use the application tool's effect and approval contract. Secrets belong to runtime configuration, not memory files.

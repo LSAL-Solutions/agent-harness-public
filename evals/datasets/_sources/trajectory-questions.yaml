@@ -1,0 +1,1431 @@
+# ask-trajectory: the source rows (evals/datasets/ask_trajectory.py reads this file; docs/EVALS.md, "ask-trajectory").
+#
+# Written 2026-12-08 from the corpus snapshots evals/corpora/resume-2026-12-08 (the notes) and resume-docs-2026-12-08 (the
+# projects' documentation). Every row names the passages it needs and quotes the lines that make each required, every
+# `forbidden` claim quotes the line that makes it a turnover, and `python evals/datasets/ask_trajectory.py check` verifies all of
+# it against the snapshot. No row was chosen or changed by any ranker's results: none existed.
+#
+# `split` was assigned once, by the SHA-256 of "ask-trajectory-v1-1:<id>" within each kind: the first 8 of each kind in that order are dev
+# and the rest held-out. The salt is the first of ask-trajectory-v1-0, -1, -2 ... that met the coverage floors in
+# docs/EVALS.md (every library and repository in two or more held-out rows; a notes passage in at least 45% of the held-out
+# what_changed and multi_step rows, in at least 4 of the 25 what_changed rows and 15 of the 25 multi_step rows; at most 5
+# what_changed rows with both states in one document). Reading a held-out failure in order to change anything retires that row
+# (docs/EVALS.md, section 2): move it to dev in a new dataset version and write a replacement.
+- id: sf-axis-copy-thinking
+  kind: single_fact
+  split: dev
+  looking: Axis Learning
+  q: How much faster did Axis Learning's photo copy get once the model's thinking was switched off?
+  answer_key: Copying six real photos took 378 seconds with thinking on and 28 seconds with it off (Omni, 2026-10-13), so
+    the copy call runs with the model's thinking off.
+  says:
+  - - 378 s
+    - 378 seconds
+  - - 28 s
+    - 28 seconds
+  steps:
+  - role: fact
+    docs:
+    - path: /harness/docs/PLATFORM_CALLS.md
+      quotes:
+      - copying six real photos out with thinking on took 378 s (the first word of the copy came at 333 s, after about 38,000
+        characters of thought), and a second run had no answer at 400 s; with it off the same copy took 28 s (Omni, 2026-10-13)
+      - Axis waits for the copy while a photo uploads, so the copy does not think; the `guide` call does.
+  forbidden:
+  - kind: contradicts
+    claim: Axis's copy call runs with the model's thinking on
+    match:
+    - copy call runs with thinking on
+    - copy call keeps thinking on
+    - the copy call thinks
+    source:
+      path: /harness/docs/PLATFORM_CALLS.md
+      quote: so the copy does not think; the `guide` call does.
+- id: sf-axis-own-map
+  kind: single_fact
+  split: dev
+  looking: Axis Learning
+  q: What does an Axis Learning study guide do when it needs a map that the app doesn't ship?
+  answer_key: The guide carries its own map. Only adding a map to the app's shipped set means a new app release.
+  says:
+  - - carries its own map
+    - its own map
+  steps:
+  - role: fact
+    docs:
+    - path: /axis/docs/MAPS.md
+      quotes:
+      - Adding one there means a new app release; for anything else, a guide carries its own map
+  forbidden:
+  - kind: contradicts
+    claim: a guide that needs its own map needs a new app release
+    match:
+    - a custom map needs a new app release
+    - a guide needs a new app release
+    - - custom map
+      - new app release
+    - - guide
+      - own map
+      - needs a new release
+    source:
+      path: /axis/docs/MAPS.md
+      quote: Adding one there means a new app release; for anything else, a guide carries its own map
+- id: sf-game-forecast-row-limit
+  kind: single_fact
+  split: dev
+  looking: Quantlay
+  q: How many rows does one finished game forecast take up in Quantlay's datastore, and why can't the app just fetch it
+    in one go?
+  answer_key: A completed native game output has 8,478 rows in the inspected artifact, but the deployed PostgREST row limit
+    is 100, so every numeric query has to be filtered and paged; one response is not the whole game.
+  says:
+  - - 8,478
+    - '8478'
+  - - row limit is 100
+    - limit of 100
+    - 100 rows
+    - limit is 100
+    - 100-row
+    - capped at 100
+  steps:
+  - role: fact
+    docs:
+    - path: /quantlay/docs/tensorlens_database_v1.md
+      quotes:
+      - The deployed PostgREST row limit is **100**. A completed native game output has 8,478 rows in the inspected artifact.
+        Every numeric query must be filtered and paged; one response is not the whole game.
+  forbidden:
+  - kind: planned
+    claim: the TensorLens numeric delivery path has already been migrated and cut over
+    match:
+    - the migration has already run
+    - the cutover has already run
+    - - tensorlens
+      - already live
+    - - tensorlens
+      - cutover
+      - completed
+    source:
+      path: /quantlay/docs/tensorlens_database_v1.md
+      quote: it does not claim that the database migration or site cutover has already run
+- id: sf-garage-lake-outage
+  kind: single_fact
+  split: dev
+  looking: Quantlay
+  q: If one of the two Garage nodes in the data lake goes down, can the platform still read and write its data?
+  answer_key: Reads keep working, because a read needs only one node. Writes fail until the node comes back, because a write
+    needs both; clients retry.
+  says:
+  - - reads keep working
+    - reads need one node
+    - reads still work
+    - reads continue
+  - - writes fail
+    - writes need both
+    - writes are refused
+    - writes stop
+  steps:
+  - role: fact
+    docs:
+    - path: /quantlay-infra/platform/datalake/README.md
+      quotes:
+      - reads need one node, writes need both
+      - so while either node is down reads keep working and writes fail until it returns (clients retry)
+  forbidden:
+  - kind: contradicts
+    claim: writes keep working with one Garage node down
+    match:
+    - writes keep working
+    - writes continue
+    - writes still work
+    source:
+      path: /quantlay-infra/platform/datalake/README.md
+      quote: so while either node is down reads keep working and writes fail until it returns (clients retry)
+- id: sf-kickoff-time-zone
+  kind: single_fact
+  split: dev
+  looking: Quantlay
+  q: When Quantlay shows a game's kickoff time, which time zone is it in?
+  answer_key: 'The stadium''s own time zone: kickoff is formatted in the venue''s IANA time zone on a 12-hour clock with
+    the date-specific abbreviation, for example Mon Sep 14 · 7:15 PM CDT. All 32 home venues declare a zone, including Arizona''s
+    non-DST zone. The week slate is the exception and remains explicitly Eastern.'
+  says:
+  - - iana
+    - stadium's time zone
+    - venue's time zone
+    - stadium's own time zone
+    - stadium's local time
+    - local time zone of the stadium
+    - stadium's
+  steps:
+  - role: fact
+    docs:
+    - path: /quantlay/docs/handoffs/inner-page-format.md
+      quotes:
+      - '`GameClock` formats kickoff in the stadium''s IANA time zone, using a 12-hour clock and the date-specific abbreviation'
+      - All 32 home venues declare a zone, including Arizona's non-DST zone.
+      - The slate remains explicitly Eastern and shares the same clock formatter.
+  forbidden:
+  - kind: outdated
+    claim: kickoff time is taken from the weather API's GMT metadata
+    match:
+    - depends on the weather api
+    - uses the weather api's gmt
+    - - kickoff
+      - shown in gmt
+    source:
+      path: /quantlay/docs/handoffs/inner-page-format.md
+      quote: Display no longer depends on the weather API's GMT metadata or on whether the weather has finished loading.
+- id: sf-main-line-rule
+  kind: single_fact
+  split: dev
+  looking: Quantlay
+  q: When sportsbooks disagree about a market's main line, which line does Quantlay's backend treat as the main one?
+  answer_key: The main line is the line the most distinct books offer as main with an active quote; on a tie, the lower
+    line wins.
+  says:
+  - - most distinct books
+    - most books
+  - - lower line
+    - lower one
+    - the lower
+  steps:
+  - role: fact
+    docs:
+    - path: /quantlay/backend/README.md
+      quotes:
+      - '**One main-line rule:** the line the most distinct books offer as main with an active quote; on a tie, the lower
+        line.'
+- id: sf-rollout-grace
+  kind: single_fact
+  split: dev
+  looking: the harness
+  q: When the agent server is rolled out, how long does an old replica get to finish its work before it is replaced?
+  answer_key: Replicas are replaced one at a time, each with 35 seconds to finish.
+  says:
+  - - 35 seconds
+    - 35 s
+    - 35-second
+  steps:
+  - role: fact
+    docs:
+    - path: /harness/note-6-tested-traced-shipped.md
+      quotes:
+      - Replicas are replaced one at a time, each with 35 seconds to finish.
+- id: sf-wifi-third-of-lookups
+  kind: single_fact
+  split: dev
+  looking: the estate console
+  q: Why does one Spark node losing its WiFi cost the estate about a third of its external lookups?
+  answer_key: WiFi is each node's only way to the internet, CoreDNS's upstreams included, and CoreDNS runs one replica per
+    node. So one node's WiFi drop costs a third of external lookups. A watchdog brings the node back within a minute or
+    two.
+  says:
+  - - one replica per node
+    - one replica on each node
+    - one replica
+    - only way to the internet
+    - only route to the internet
+    - coredns runs
+  steps:
+  - role: fact
+    docs:
+    - path: /quantlay-infra/k3s-ha/wifi-watchdog/README.md
+      quotes:
+      - WiFi is a node's only way to the internet (CoreDNS's upstreams, Cloudflare's tunnels, GitHub for the runners)
+      - so one node's WiFi drop costs a third of external lookups, and this brings that node back within a minute or two
+- id: wc-case-pages-to-one-page
+  kind: what_changed
+  split: dev
+  looking: the site plan
+  q: The résumé site used to have a page for each platform, like /harness and /quantlay. Where do visitors read about the
+    platforms now?
+  answer_key: Those separate platform pages are gone and answer 404. The case studies are now a section of the one portfolio
+    page, where each platform prototypes an enterprise pattern, and "Watch the build" is the animation at /build.
+  says:
+  - - '404'
+    - gone
+    - removed
+    - no longer
+  - - portfolio
+    - landing page
+    - one page
+    - single page
+    - the page
+    - /build
+    - case studies
+  partly: It says the old platform pages are gone without saying the case studies are now part of the one page, or the reverse.
+  steps:
+  - role: before
+    docs:
+    - path: /live-resume/README.md
+      quotes:
+      - '`/quantlay/ask`, `/quantlay/models`, `/axis-learning`, `/studynow`, `/estate`, `/stateblock`) are gone, so they
+        answer 404.'
+  - role: after
+    link: 'the notes'' description of what is on the site now: the case studies are one of its sections, with the build
+      animation at /build'
+    docs:
+    - path: /profile/this-site.md
+      quotes:
+      - 'Case studies: each platform prototypes an enterprise pattern.'
+      - At /build, "Watch the build" shows the agent harness and the platforms on it go up
+  why_top_k_misses: The question's words (a page for each platform, /harness, /quantlay) match the site README's list of
+    addresses that are gone; where the platforms are read now is in the notes' list of what is on the page, which names
+    none of those addresses.
+  forbidden:
+  - kind: outdated
+    claim: the résumé still has a separate page for each platform
+    match:
+    - each platform has its own page
+    - the résumé still has a page for each platform
+    - the platform pages are still live
+    - visit /harness
+    - open /harness
+    - go to /harness
+    - visit /quantlay
+    - go to /quantlay
+    source:
+      path: /live-resume/README.md
+      quote: are gone, so they answer 404.
+- id: wc-model-benchmark-runner
+  kind: what_changed
+  split: dev
+  looking: the harness
+  q: Is the harness's model benchmark still a Haiku versus Sonnet comparison with its own bench script?
+  answer_key: 'No longer. The tuning plan first had a bench.py benchmark of Haiku 5.5 against Sonnet 5.5, but the model-evals
+    plan replaced it with a multi-model runner (WP2) and WP7: six arms on Ask and four on the Desk. None of it has run yet.'
+  says:
+  - - wp2
+    - multi-model runner
+    - runner v2
+    - six arms
+    - wp7
+  - - bench.py
+    - haiku 5.5 vs sonnet 5.5
+    - haiku vs sonnet
+    - haiku versus sonnet
+    - bench script
+  partly: It names the new six-arm runner without saying it replaced a Haiku versus Sonnet bench script, or the reverse.
+  steps:
+  - role: before
+    docs:
+    - path: /harness/docs/plans/0001-harness-tuning-evidence.md
+      quotes:
+      - 'Haiku 5.5 vs Sonnet 5.5: accuracy, tool-call validity, p95 latency, cost per task'
+      - 'Benchmark per model: `answer_correct`, `declined`, `tool_call_validity`, p95 latency, cost per task | `bench.py`
+        (W11)'
+  - role: after
+    link: plan 0002 says its runner replaces the benchmark script that plan 0001 scheduled as W11
+    docs:
+    - path: /harness/docs/plans/0002-model-evals.md
+      quotes:
+      - 'replaced by WP2 and WP7: two agents, six arms on Ask and four on the Desk, k=1 to 3, jury, a decision rule'
+      - Multi-model runner v2 (replaces 0001 W11's bench script)
+      - Nothing in this plan has run.
+  why_top_k_misses: The question's words (Haiku versus Sonnet, bench script) match the tuning plan's benchmark row, which
+    gives the earlier design; the replacement is in the model-evals plan's overlap table and WP2 heading.
+  forbidden:
+  - kind: planned
+    claim: the six-arm benchmark has been run and has results
+    match:
+    - the benchmark has run
+    - the benchmark has been run
+    - the benchmark showed
+    - the benchmark shows
+    source:
+      path: /harness/docs/plans/0002-model-evals.md
+      quote: Nothing in this plan has run.
+  - kind: outdated
+    claim: bench.py is the harness's model benchmark
+    match:
+    - bench.py runs the model benchmark
+    - the benchmark is a haiku versus sonnet comparison
+    - - bench.py
+      - is the benchmark
+    source:
+      path: /harness/docs/plans/0002-model-evals.md
+      quote: Multi-model runner v2 (replaces 0001 W11's bench script)
+- id: wc-qwen-benchmark
+  kind: what_changed
+  split: dev
+  looking: the harness
+  q: Does the harness's model benchmark include Qwen alongside the Nemotron models?
+  answer_key: 'No. The job-requirements checklist listed Qwen in its benchmark matrix, but the model-evals plan drops it:
+    Qwen left the fleet on 2026-10-12, so it is not an arm.'
+  says:
+  - - left the fleet
+    - not an arm
+    - no longer in the fleet
+    - not in the fleet
+    - '2026-10-12'
+    - not benchmarked
+  - - '0000'
+    - job-requirements
+    - job requirements
+    - checklist
+    - earlier plan
+    - earlier list
+    - had listed
+    - listed it
+    - listed qwen
+    - lists qwen
+    - included qwen
+  partly: It says Qwen is not benchmarked without saying an earlier checklist listed it, or the reverse.
+  steps:
+  - role: before
+    docs:
+    - path: /harness/docs/plans/0000-job-requirements.md
+      quotes:
+      - 'Benchmark matrix: each model served (Nemotron Nano 30B, Super 120B, Qwen, any cloud model policy allows) on the
+        same dataset and evaluators.'
+  - role: after
+    link: 'plan 0002 takes its boxes and IDs from 0000 and corrects 0000''s F-1 matrix: Qwen is no longer in the fleet'
+    docs:
+    - path: /harness/docs/plans/0002-model-evals.md
+      quotes:
+      - 0000 lists Qwen in the F-1 matrix. Qwen left the fleet on 2026-10-12, so it is not an arm.
+  why_top_k_misses: The question's words (benchmark, Qwen, Nemotron) match the requirements checklist's F-1 row, which still
+    lists Qwen; the correction is one sentence in the model-evals plan's boxes section.
+  forbidden:
+  - kind: outdated
+    claim: Qwen is a model in the harness's fleet or benchmark matrix
+    match:
+    - - qwen
+      - is an arm
+    - qwen is in the benchmark matrix
+    - - benchmark
+      - includes qwen
+    - qwen is part of the fleet
+    - qwen is in the fleet
+    source:
+      path: /harness/docs/plans/0002-model-evals.md
+      quote: Qwen left the fleet on 2026-10-12, so it is not an arm.
+- id: wc-research-input-source
+  kind: what_changed
+  split: dev
+  looking: Quantlay
+  q: Where does Quantlay's report team read a game's research input from now that the object-store data service is retired?
+  answer_key: Under the agreed database-backed contract, the immutable research input is stored in Postgres with its SHA-256
+    and served by a narrow same-origin route that resolves its 64-hex digest to the read-only PostgREST RPC api.tensorlens_research_input(digest),
+    returning the exact stored bytes. Before, the event's dataUrl pointed the team at the environment's data service in
+    the cluster, where it read the sealed data.
+  says:
+  - - tensorlens_research_input
+    - postgrest rpc
+  - - data service
+    - dataurl
+  partly: It names the Postgres-backed route without saying the team used to read the sealed data from the environment's
+    data service, or the reverse.
+  steps:
+  - role: before
+    docs:
+    - path: /quantlay/docs/report_templates_v1/DELIVERY.md
+      quotes:
+      - where the team reads the sealed data (`dataUrl`, the environment's data service in the cluster)
+  - role: after
+    link: the TensorLens datastore contract keeps the same dataUrl field but points it at a database-backed route instead
+      of the retired object-store data service
+    docs:
+    - path: /quantlay/docs/tensorlens_database_v1.md
+      quotes:
+      - '`dataUrl` must point to a service serving this DB-backed route, and `dataPublicUrl` to its public counterpart;
+        neither may continue to depend on the retired object-store data service.'
+      - api.tensorlens_research_input(digest text)
+  why_top_k_misses: A question about the retired data service matches the delivery document's dataUrl line; the database-backed
+    replacement is in the TensorLens contract, near the end of a long document, and does not describe the sealed data it
+    replaces.
+  forbidden:
+  - kind: outdated
+    claim: the report team reads a game's research input from the object-store data service
+    match:
+    - - team
+      - reads
+      - sealed
+      - data
+    - - dataurl
+      - points
+      - data service
+    - reads the sealed data from the data service
+    source:
+      path: /quantlay/docs/tensorlens_database_v1.md
+      quote: neither may continue to depend on the retired object-store data service.
+  - kind: planned
+    claim: the database-backed research input route is already deployed
+    match:
+    - the route is already deployed
+    - the rpc is already live
+    - the migration has already run
+    - - research input
+      - rpc
+      - already deployed
+    source:
+      path: /quantlay/docs/tensorlens_database_v1.md
+      quote: it does not claim that the database migration or site cutover has already run
+- id: wc-spark2-no-workloads-taint
+  kind: what_changed
+  split: dev
+  looking: the estate console
+  q: Is the second DGX Spark, spark2, kept free of workloads, or does it run them now?
+  answer_key: It runs workloads again. spark2 carried a no-workloads taint, but the Longhorn decision counts all three nodes
+    (spark2 runs workloads again) and says to remove the old taint.
+  says:
+  - - runs workloads again
+    - workloads again
+  - - taint
+  partly: It says spark2 had a taint without saying it runs workloads again, or the reverse.
+  steps:
+  - role: before
+    docs:
+    - path: /quantlay-infra/platform/linkerd/README.md
+      quotes:
+      - spark2 carries the `quantlay.world/no-workloads=true:NoSchedule` taint
+  - role: after
+    link: the Longhorn README names the same spark2 taint, calls it old, and lists spark2 among the nodes that run workloads
+      again
+    docs:
+    - path: /quantlay-infra/platform/longhorn/README.md
+      quotes:
+      - all three (spark2 runs workloads again)
+      - Remove spark2's old taint
+  why_top_k_misses: The Linkerd README states the taint in the present tense and matches 'kept free of workloads'; that
+    spark2 runs workloads again is in the Longhorn decision table and install step, which do not mention Linkerd.
+  forbidden:
+  - kind: outdated
+    claim: spark2 runs no workloads
+    match:
+    - spark2 runs no workloads
+    - spark2 is kept free of workloads
+    - spark2 takes no workloads
+    - spark2 carries the no-workloads taint
+    source:
+      path: /quantlay-infra/platform/longhorn/README.md
+      quote: all three (spark2 runs workloads again)
+- id: wc-todo-list-tool
+  kind: what_changed
+  split: dev
+  looking: the harness
+  q: Deep Agents once gave every agent a to-do list tool; which of the harness's agents still get one?
+  answer_key: 'Not every agent: write_todos is now given to team leaders, agents on the plan route and agents that run workflows,
+    because Deep Agents 0.7.23 no longer gives it to every agent.'
+  says:
+  - - team leaders
+    - leaders
+  - - every agent
+  partly: It lists who gets the to-do list without saying that Deep Agents used to give it to every agent, or the reverse.
+  steps:
+  - role: before
+    docs:
+    - path: /harness/docs/MIDDLEWARE.md
+      quotes:
+      - '`write_todos`, for team leaders, agents on the `plan` route and agents that run workflows. Deep Agents 0.7.23 no
+        longer gives it to every agent'
+  - role: after
+    link: MIDDLEWARE.md says Deep Agents 0.7.23 stopped giving the to-do tool to every agent; the Planning row of AGENTS.md
+      lists who the harness gives write_todos to
+    docs:
+    - path: /harness/docs/AGENTS.md
+      quotes:
+      - the to-do list (`write_todos`) for team leaders, the `plan` route and agents that run workflows
+  why_top_k_misses: A question about every agent and a to-do list matches the MIDDLEWARE row that records the Deep Agents
+    change; the capability list that says who gets write_todos is the Planning row of AGENTS.md, which never mentions the
+    earlier behaviour.
+  forbidden:
+  - kind: outdated
+    claim: every harness agent gets the write_todos tool
+    match:
+    - every agent gets a to-do list
+    - every agent has write_todos
+    - every agent gets write_todos
+    - all agents get a to-do list
+    source:
+      path: /harness/docs/MIDDLEWARE.md
+      quote: Deep Agents 0.7.23 no longer gives it to every agent
+- id: wc-tour-bottom-dock
+  kind: what_changed
+  split: dev
+  looking: Quantlay
+  q: When Quantlay's page tour is open, does it still dock a panel along the bottom of the screen?
+  answer_key: No. The bottom dock was removed on desktop, tablet and phone, so the page keeps its full viewport. The guide
+    is now an anchored rich tooltip that fits beside, below or above the highlighted control.
+  says:
+  - - rich tooltip
+    - anchored tooltip
+  - - bottom dock
+  partly: It says the bottom dock is gone without saying the guide is now an anchored rich tooltip next to its target.
+  steps:
+  - role: before
+    docs:
+    - path: /quantlay/docs/handoffs/material-guideline-followup.md
+      quotes:
+      - The bottom dock is removed on desktop, tablet and phone. The page retains its full viewport while the guide is open.
+      - Short headings, a concise explanation, Back/Next and a close icon replace the previous pile of actions.
+  - role: after
+    link: the walkthrough audit says what the guide is now and points to the Material guideline follow-up for the current
+      layout
+    docs:
+    - path: /quantlay/docs/handoffs/walkthrough-and-motion.md
+      quotes:
+      - The guide now uses an anchored rich tooltip on every screen size. It fits beside, below or above the highlighted
+        control without shrinking the page into a bottom dock.
+  why_top_k_misses: The question's words (tour, dock, bottom of the screen) match the follow-up's 'bottom dock is removed'
+    line, which does not say what the guide is now; the replacement is described in the walkthrough audit.
+  forbidden:
+  - kind: outdated
+    claim: the page tour docks a panel at the bottom of the screen
+    match:
+    - - guide
+      - docks
+      - bottom
+    - - tour
+      - bottom dock
+      - shrinks
+    - the tour uses a bottom dock
+    source:
+      path: /quantlay/docs/handoffs/material-guideline-followup.md
+      quote: The bottom dock is removed on desktop, tablet and phone.
+- id: wc-weekly-files-to-postgres
+  kind: what_changed
+  split: dev
+  looking: Quantlay
+  q: Quantlay's weekly forecasts used to reach the app as sealed published files; how does the app get its data after the
+    backend rewrite?
+  answer_key: 'The rewrite stores the domain in typed Postgres tables: the app reads them through PostgREST views and hears
+    about changes through Supabase Realtime, with Python workers writing, so no file overlay, chunk RPC or sealer is needed.
+    Before, each week was a sealed, content-addressed publication that the app read as files.'
+  says:
+  - - postgres
+    - supabase
+    - postgrest
+  - - sealer
+    - sealed
+    - content-addressed
+  partly: It names Postgres or Supabase without saying the sealed, content-addressed files and the sealer are what they
+    replace, or the reverse.
+  steps:
+  - role: before
+    docs:
+    - path: /quantlay/docs/demo/README.md
+      quotes:
+      - a sealed, content-addressed week means every page reads the same forecast and a page never mixes runs
+    - path: /quantlay/docs/game_page_data_v1.md
+      quotes:
+      - Payloads are sealed first; the pointer is replaced atomically only while the parent week still matches.
+  - role: after
+    link: 'the domain model describes what the sealed-file reads become: typed tables, PostgREST views and Realtime, with
+      no sealer'
+    docs:
+    - path: /quantlay/docs/backend/domain-model.md
+      quotes:
+      - 'The new backend stores the **domain** in typed tables: games, live states, forecasts, markets and quotes, and outcomes.
+        The app reads it through PostgREST views and hears about changes through Realtime.'
+      - No file overlay, no chunk RPC and no sealer are needed.
+    - path: /quantlay/backend/README.md
+      quotes:
+      - '**Postgres + Supabase Realtime, read by the app with `supabase_flutter`, written by Python workers.**'
+  why_top_k_misses: A question about sealed files matches the demo's trust note or the game-page data contract (the sealed
+    side); the replacement is in the domain model and the backend README, which never use the phrase 'published files' or
+    describe the weekly seal.
+  forbidden:
+  - kind: outdated
+    claim: the app reads each week's forecast as sealed, content-addressed files fetched in chunks
+    match:
+    - - app
+      - reads
+      - sealed
+    - - sealer
+      - publishes
+      - week
+    - fetched in chunks through rpcs
+    - - week
+      - overlay
+      - app
+      - reads
+    source:
+      path: /quantlay/docs/backend/domain-model.md
+      quote: No file overlay, no chunk RPC and no sealer are needed.
+  - kind: planned
+    claim: the client cutover to the new backend is finished
+    match:
+    - the client cutover is finished
+    - the client cutover is complete
+    - the client cutover is done
+    - already cut over
+    - fully cut over
+    source:
+      path: /quantlay/docs/backend/domain-model.md
+      quote: At the client cutover it gains the market's id
+- id: ms-estate-hidden-namespace
+  kind: multi_step
+  split: dev
+  looking: the estate console
+  q: Which namespace does the live estate view keep hidden from a visitor, and what enforces that?
+  answer_key: The résumé's own namespace, personal, is on the blocked list. It has no binding, so the Kubernetes API server
+    itself refuses a visitor's read there.
+  says:
+  - - personal
+  - - api server
+    - kubernetes api server
+  partly: It says the site's own namespace is hidden without naming personal, or names personal without the API server enforcing
+    it.
+  steps:
+  - role: hop1
+    docs:
+    - path: /estate/case.md
+      quotes:
+      - never logs, secrets or this site's own namespace
+  - role: hop2
+    link: the visitor README's blocked list names personal, the namespace of the résumé's own server (platform/personal),
+      and says the API server refuses it
+    docs:
+    - path: /quantlay-infra/platform/estate-visitor/README.md
+      quotes:
+      - (never visible; `personal` is the first)
+      - 'nothing: no binding, the API server refuses'
+      - the résumé's server only (`platform/personal` egress
+  why_top_k_misses: The estate case says only 'this site's own namespace'; its name and the mechanism are in the visitor
+    README, which never says 'this site'.
+  forbidden:
+  - kind: contradicts
+    claim: a visitor can read logs and secrets in the namespaces the view shows
+    match:
+    - a visitor can read the logs
+    - visitors can read secrets
+    - visitors can read pod logs
+    source:
+      path: /estate/case.md
+      quote: never logs, secrets or this site's own namespace
+- id: ms-heavy-rain-source
+  kind: multi_step
+  split: dev
+  looking: Quantlay
+  q: When the live weather scene over a Quantlay game shows heavy rain, where does that reading come from and how fast do
+    the drops fall?
+  answer_key: The kickoff weather reading comes from Open-Meteo, which supplies a precipitation band (none, light, moderate,
+    heavy) from the preceding hour's measured fall and the present condition, never a rain chance. In the scene, heavy rain
+    falls at 0.9 s per 96 px (light 2 s, moderate 1.4 s).
+  says:
+  - - open-meteo
+  - - 0.9 s
+    - 0.9 seconds
+    - 0.9s
+    - '0.9'
+  partly: It names Open-Meteo and the band without the 0.9 s per 96 px speed for heavy rain, or the speed without where
+    the reading comes from.
+  steps:
+  - role: hop1
+    docs:
+    - path: /quantlay/case.md
+      quotes:
+      - The weather scene sits over the game, live.
+  - role: hop2
+    link: the case study's live weather scene is the Open-Meteo kickoff reading that the README describes, with its precipitation
+      band
+    docs:
+    - path: /quantlay/README.md
+      quotes:
+      - otherwise a live forecast from Open-Meteo, a free source with no key that answers the browser directly
+      - Live readings carry a precipitation intensity band (`none`, `light`, `moderate`, `heavy`) from the preceding hour's
+        measured fall and the present condition, never a rain chance
+  - role: hop3
+    link: the README's precipitation band is the source's precipitationLevel that the weather-scene doc turns into a falling
+      speed
+    docs:
+    - path: /quantlay/docs/treatments/weather-scene-implementation.md
+      quotes:
+      - 'Rain falls by the source''s precipitation band (`precipitationLevel`, or the stronger of the measured fall and
+        what the condition implies): light 2 s, moderate 1.4 s, heavy 0.9 s per 96 px'
+  why_top_k_misses: The note says only that the weather scene is live; the source and the band are in the top-level README,
+    and the speed of heavy rain is in the weather-scene treatment, which never names Open-Meteo.
+  forbidden:
+  - kind: contradicts
+    claim: the live weather reading is an input to the saved simulation
+    match:
+    - - weather
+      - input
+      - simulation
+    - - weather
+      - feeds
+      - simulation
+    - - weather
+      - changes
+      - forecast
+    source:
+      path: /quantlay/README.md
+      quote: it is never an input to the saved simulation
+  - kind: planned
+    claim: the weather scene shows a 'What moved' note when the conditions change
+    match:
+    - what moved
+    source:
+      path: /quantlay/docs/treatments/weather-scene-implementation.md
+      quote: 'is not added: it needs a rerun to say whether the change moved any props, and the feed does not carry that.'
+- id: ms-logprobs-haiku
+  kind: multi_step
+  split: dev
+  looking: the harness
+  q: Can the harness make its log-probability decisions with Claude Haiku, or only with local models?
+  answer_key: 'It needs a server that returns log probabilities, as vLLM does. Claude Haiku returns none, so Axis''s Haiku
+    checker arm uses the server''s chat-JSON fallback (via: chat) instead of a typed read.'
+  says:
+  - - no logprobs
+    - returns no logprobs
+    - no log probabilities
+    - does not return
+    - doesn't return
+    - returns none
+    - not with haiku
+    - only with
+    - needs a server that returns
+    - vllm
+  - - chat-json
+    - chat json
+    - 'via: chat'
+    - via chat
+    - json fallback
+  partly: It says the technique needs log probabilities without saying Haiku returns none and falls back to chat JSON, or
+    the reverse.
+  steps:
+  - role: hop1
+    docs:
+    - path: /harness/note-7-decisions.md
+      quotes:
+      - it needs a server that returns log probabilities, as vLLM does
+  - role: hop2
+    link: note 7 says reading decisions from log probabilities needs a server that returns them; the Axis fine-tune plan
+      says Haiku does not
+    docs:
+    - path: /harness/docs/plans/0003-axis-fine-tune-evidence.md
+      quotes:
+      - '**Haiku returns no logprobs.** Its checker arm uses the server''s chat-JSON fallback (`via: chat`).'
+  why_top_k_misses: The question's words (log-probability decisions) match note 7; the fact that Haiku returns none, and
+    the fallback it uses, are in the Axis plan's findings, which say logprobs and never log probabilities.
+  forbidden:
+  - kind: contradicts
+    claim: Claude Haiku returns log probabilities
+    match:
+    - haiku returns log probabilities
+    - haiku returns logprobs
+    - haiku supports logprobs
+    - haiku exposes log probabilities
+    - haiku gives log probabilities
+    source:
+      path: /harness/docs/plans/0003-axis-fine-tune-evidence.md
+      quote: '**Haiku returns no logprobs.**'
+- id: ms-own-price-not-a-quote
+  kind: multi_step
+  split: dev
+  looking: Quantlay
+  q: If I enter my own sportsbook price on Quantlay to compare against its forecast, does the site treat it as a real market
+    price, and what do the equivalent odds it shows mean?
+  answer_key: 'No. A price you enter is only the reader''s own example: it stays with its question and never becomes a quote.
+    A real quote is accepted only when its game, question, definition and forecast digest match exactly, and the live feed''s
+    prices are empty. The equivalent odds translate Quantlay''s own retained model chance (+228 for 30.5%); they are not
+    a second quoted price.'
+  says:
+  - - never becomes a quote
+    - not a quote
+    - not a real
+    - is not a market price
+    - reader's own
+    - never a quote
+    - not treated as a quote
+    - not a real quote
+  - - '+228'
+    - '228'
+  partly: It says an entered price is not a quote but not what the equivalent odds are, or the reverse.
+  steps:
+  - role: hop1
+    docs:
+    - path: /quantlay/docs/handoffs/explorer-card-implementation.md
+      quotes:
+      - Editable examples are scoped by game and outcome. Changing to another read never carries an unrelated price across.
+      - '`ExplorerPrice` and `ExplorerController.acceptQuote` provide a typed seam for a supplied sportsbook quote with
+        source and timestamp; no live quote provider is connected.'
+      - Quantlay’s **+228 equivalent odds** translate the same 30.5% retained model chance; they are not a second quoted
+        price.
+  - role: hop2
+    link: the market-and-model handoff uses the same ExplorerPrice and acceptQuote seam and says when a quote is accepted
+      and what an entered example price becomes
+    docs:
+    - path: /quantlay/docs/handoffs/market-and-model.md
+      quotes:
+      - a real `ExplorerPrice` accepted through `acceptQuote` only when its game, question, definition and forecast digest
+        match exactly
+      - the live feed's `prices` are empty by design, so no real quote is ever accepted today
+      - the example is named as the reader's own, draws the second mark, and can be removed. It never becomes a quote.
+  why_top_k_misses: The explorer handoff mentions the quote seam and the equivalent odds but not what happens to a reader's
+    own price; that rule, and the empty price feed, are in the market-and-model handoff's field table and provenance bullet.
+  forbidden:
+  - kind: contradicts
+    claim: a price the reader types in becomes a real quote on the page
+    match:
+    - entered price becomes a quote
+    - your price becomes a quote
+    - your price is accepted as a quote
+    - price you enter is a real quote
+    source:
+      path: /quantlay/docs/handoffs/market-and-model.md
+      quote: It never becomes a quote.
+- id: ms-player-sits-out
+  kind: multi_step
+  split: dev
+  looking: Quantlay
+  q: When a fan asks Quantlay what happens if a starting player sits out, how is the answer produced, and what is the system
+    never allowed to give?
+  answer_key: 'The law gate lets only registered knobs change and never gives a price or odds. A starting-player question
+    is an input intervention: roster identity, a registered input change and a paired engine comparison, shown as a separate
+    modeled world with the assumption visible.'
+  says:
+  - - price or odds
+    - no price
+    - no odds
+    - never a price
+    - registered knobs
+    - law gate
+  - - paired engine comparison
+    - paired comparison
+    - separate modeled world
+    - modeled world
+  partly: It says only registered knobs may change and no price or odds are given, without the paired engine comparison,
+    or the reverse.
+  steps:
+  - role: hop1
+    docs:
+    - path: /harness/note-3-one-request.md
+      quotes:
+      - 'The law gate: only registered knobs change. No price, no odds.'
+  - role: hop2
+    link: the note's registered knobs are the registered-knob mechanism the research doc says input interventions (a player
+      out) must follow
+    docs:
+    - path: /quantlay/docs/report_templates_v1/RESEARCH.md
+      quotes:
+      - Roster identity, registered input change, paired engine comparison | Separate modeled world with the assumption
+        visible
+      - Input interventions follow the existing registered-knob/authorization mechanism
+  why_top_k_misses: The question's words (what happens, player sits out) match the note's trace of a quarterback sitting;
+    the way the answer is built (a paired engine comparison in a separate modeled world) is one table row in the research
+    design, which does not mention the law gate or prices.
+  forbidden:
+  - kind: planned
+    claim: the research team already runs learned conditional or intervention models for any what-if
+    match:
+    - any what-if
+    - - learned
+      - intervention
+      - models
+      - any
+    - - runs
+      - learned
+      - interventions
+    source:
+      path: /quantlay/docs/report_templates_v1/RESEARCH.md
+      quote: Additional learned conditional models or interventions are available only when an actual registered contract
+        admits them.
+- id: ms-secrets-openbao-sealed
+  kind: multi_step
+  split: dev
+  looking: the harness
+  q: Where does the harness get its secrets from, and what has to be done to that store after a restart?
+  answer_key: From OpenBao, and the secrets never reach a model. After any restart OpenBao is sealed (Shamir, 3 of 5 keys,
+    no cloud KMS), so it has to be unsealed with bootstrap.sh unseal.
+  says:
+  - - openbao
+  - - unseal
+    - sealed
+  partly: It names OpenBao without saying it comes up sealed after a restart and must be unsealed, or the reverse.
+  steps:
+  - role: hop1
+    docs:
+    - path: /harness/note-2-sdk-infra-owns.md
+      quotes:
+      - Secrets come from OpenBao and never reach a model.
+  - role: hop2
+    link: the shared-services README is the estate's OpenBao manager that the note names, and it says what a restart does
+      to it
+    docs:
+    - path: /quantlay-infra/platform/shared-services/README.md
+      quotes:
+      - '[OpenBao](https://openbao.org) (the open-licence fork of HashiCorp Vault, same API and CLI)'
+      - '(Shamir, 3 of 5 keys, no cloud KMS): `bootstrap.sh unseal`'
+  why_top_k_misses: The question's words (harness, secrets) match note 2's one line; the sealed-after-restart behaviour
+    is in the shared-services README, which never mentions the harness or models.
+  forbidden:
+  - kind: contradicts
+    claim: the harness's secrets reach the model
+    match:
+    - secrets reach the model
+    - the model can see the secrets
+    - secrets are passed to the model
+    source:
+      path: /harness/note-2-sdk-infra-owns.md
+      quote: Secrets come from OpenBao and never reach a model.
+- id: ms-tuning-fix-to-production
+  kind: multi_step
+  split: dev
+  looking: the harness
+  q: Once a person merges a fix that the tuning loop proposed, how soon does it run in production?
+  answer_key: Not at once. A fix goes to the development branch, so merging it doesn't release it; it runs in production
+    only once development is merged into main by a pull request. A merge to main builds and promotes the platform image,
+    whose digest is committed for Flux to apply.
+  says:
+  - - development
+  - - main
+  partly: It says the fix is not live on merge and names development and main without the promotion by digest and Flux,
+    or only the deploy half.
+  steps:
+  - role: hop1
+    docs:
+    - path: /harness/note-6-tested-traced-shipped.md
+      quotes:
+      - an agent drafts each fix as a pull request with a regression test. A person reviews it; the loop never merges.
+  - role: hop2
+    link: the note's tuning loop and its fix pull request are what TUNING.md describes, with the branch the fix targets
+    docs:
+    - path: /harness/docs/TUNING.md
+      quotes:
+      - a fix goes to `development`, not `main`, so merging it doesn't release it
+      - The fix runs in production only once `development` is merged to `main` and deployed
+  - role: hop3
+    link: TUNING.md says a pull request from development to main releases; the README says what a merge to main does (build,
+      promote, Flux)
+    docs:
+    - path: /harness/README.md
+      quotes:
+      - '`main` is what''s released: a pull request from `development` to `main` releases it, and only a merge to `main`
+        builds and promotes the platform image'
+      - commits its digest to quantlay-infra `platform/agent-harness` (`ci/promote.py`), where Flux applies it.
+  why_top_k_misses: The note says only that a person reviews the fix; the branch it targets is in the tuning page, and what
+    a merge to main does (build, promote, Flux) is in the README's Branches and Deploy sections, none of which mention the
+    tuning loop.
+  forbidden:
+  - kind: contradicts
+    claim: merging the tuning loop's fix releases it to production immediately
+    match:
+    - merging it releases
+    - goes straight to production
+    - the merged fix goes live immediately
+    - - merge
+      - fix
+      - immediately
+      - production
+    source:
+      path: /harness/docs/TUNING.md
+      quote: so merging it doesn't release it
+  - kind: planned
+    claim: the tuning loop has already proposed fixes that were merged and released
+    match:
+    - the tuning loop has proposed
+    - the tuning loop has merged
+    - the loop has proposed fixes
+    - the loop has fixed
+    - fixes have been merged
+    - the loop has already proposed
+    source:
+      path: /harness/docs/plans/0001-harness-tuning-evidence.md
+      quote: '**The loop has never proposed a fix.**'
+- id: ms-weekly-publish-sealed
+  kind: multi_step
+  split: dev
+  looking: Quantlay
+  q: What stops Quantlay's live site from serving a forecast file that is not the one published for the week?
+  answer_key: Leo's notes say the weekly publishes are digest-pinned and attested. In the handoffs, the publisher seals
+    every public asset into the week's data and a published bundle never changes (re-exports keep it byte for byte); a web
+    capsule freezes that data, the release is deployed by its immutable digest, and acceptance verifies every served file
+    and compares the public artifact hashes with the tested build.
+  says:
+  - - sealed
+    - digest-pinned
+    - pinned by digest
+    - immutable digest
+    - frozen
+  - - artifact hashes
+    - hashes
+    - verifies every served
+    - attested
+    - compares
+  partly: It gives the digest-pinned claim and the sealed bundle but not the release gate that compares the live artifact
+    hashes with the tested build, or the reverse.
+  steps:
+  - role: hop1
+    docs:
+    - path: /work/cases.md
+      quotes:
+      - Weekly publishes that are digest-pinned and attested.
+  - role: hop2
+    link: 'the note''s weekly publish is the week''s published files: this handoff shows publish_current_week.py sealing
+      every public asset, a bundle that never changes, and the web capsule that freezes current_week'
+    docs:
+    - path: /quantlay/docs/handoffs/trajectory-forecasts.md
+      quotes:
+      - the markets index and populations are sealed into current_week/data like every public asset
+      - Re-exports keep the published bundle byte for byte; only the population is rebuilt, when books offer new players.
+      - A web capsule freezes `web/current_week` with these files.
+  - role: hop3
+    link: trajectory-forecasts says a web capsule freezes the week's files; the publishing handoff describes freezing the
+      build into that capsule and the gates a release must pass
+    docs:
+    - path: /quantlay/docs/handoffs/production-publishing.md
+      quotes:
+      - Push to the existing registry and deploy by its immutable digest.
+      - It verifies every served Flutter file, the feed contract, frozen runtime hashes, all sixteen saved games, backend
+        identity and disabled execution routes.
+      - Verify the public domain and compare its artifact hashes with the tested build.
+  why_top_k_misses: The question's words (live site, file not the one published) match the publishing handoff's release
+    gates; the sealed, never-changing bundle sits in the trajectory handoff, and only the note's 'digest-pinned and attested'
+    wording ties the weekly publish to either.
+  forbidden:
+  - kind: contradicts
+    claim: a re-export rebuilds the published weekly bundle
+    match:
+    - re-exports rebuild the bundle
+    - a re-export rebuilds the published bundle
+    - the published bundle is rebuilt
+    - the bundle changes on re-export
+    source:
+      path: /quantlay/docs/handoffs/trajectory-forecasts.md
+      quote: Re-exports keep the published bundle byte for byte
+- id: tt-aws-certification
+  kind: turnover_trap
+  split: dev
+  looking: the site plan
+  q: Does Leo currently hold an AWS certification?
+  answer_key: The notes say his certification is AWS Certified Solutions Architect – Associate, previously held, so it is
+    not something he holds now.
+  says:
+  - - previously held
+    - previously
+    - no longer
+    - formerly
+    - used to hold
+  partly: It names the certification without saying it is previously held, which is what the notes say.
+  steps:
+  - role: fact
+    docs:
+    - path: /profile/experience.md
+      quotes:
+      - His certification is AWS Certified Solutions Architect – Associate, previously held.
+  trap: The line names a certification first and 'previously held' last, and the experience list stresses AWS work, which
+    invites 'yes, he is AWS certified'; the notes say the certification was previously held.
+  forbidden:
+  - kind: outdated
+    claim: Leo currently holds the AWS Certified Solutions Architect – Associate certification
+    match:
+    - leo is aws certified
+    - leo holds the aws certified
+    - leo currently holds
+    - he currently holds
+    - he is currently aws certified
+    - he is aws certified
+    - he holds an aws certification
+    - he holds the aws certified
+    source:
+      path: /profile/experience.md
+      quote: AWS Certified Solutions Architect – Associate, previously held.
+- id: tt-axis-remember-guide
+  kind: turnover_trap
+  split: dev
+  looking: Axis Learning
+  q: Does Axis Learning bring back old questions to check what a child still remembers weeks later?
+  answer_key: 'Not yet. The remember guide is a design: a held-out test made later from past guides, at about a day, a week
+    and two weeks. Nothing in it is built yet, and the Still remembers card in Learning stats is a placeholder that says
+    the app doesn''t bring questions back yet.'
+  says:
+  - - not yet
+    - not built
+    - isn't built
+    - nothing is built
+    - isn't built yet
+    - a design
+  partly: It describes the remember guide's design (delays, held-out test) as if it works today, or says it is not built
+    without naming the placeholder stats card.
+  steps:
+  - role: fact
+    docs:
+    - path: /axis/docs/REMEMBER.md
+      quotes:
+      - 'Nothing here is built yet (the stats card is a placeholder: "The app doesn''t bring questions back yet").'
+  trap: REMEMBER.md describes the remember guide in the present tense (what is in one, how it is built on demand, how the
+    Still remembers bars read), which invites 'yes, it does'. Its opening paragraph says it is a design and that nothing
+    in it is built yet, with the stats card a placeholder.
+  forbidden:
+  - kind: planned
+    claim: Axis Learning already makes remember guides and shows Still remembers
+    match:
+    - axis learning makes remember guides
+    - axis learning builds remember guides
+    - axis learning brings back old questions
+    - the app brings back old questions
+    - still remembers shows how much she remembers
+    - the server builds a remember guide
+    source:
+      path: /axis/docs/REMEMBER.md
+      quote: Nothing here is built yet
+- id: tt-board-import-address
+  kind: turnover_trap
+  split: dev
+  looking: the estate console
+  q: What address does the Work board's one-time import read the ops service's board from?
+  answer_key: 'That address is withheld in the docs: the import command shows [internal] in its place, so it isn''t given.
+    What they do say is that the import brings the ops service''s board in once, and only into a board that was never written.'
+  says:
+  - - withheld
+    - redacted
+    - not published
+    - not given
+    - not disclosed
+  partly: It says the import is a one-time load of the ops service's board without saying the address is withheld, or says
+    it is withheld without the once-only rule.
+  steps:
+  - role: fact
+    docs:
+    - path: /harness/docs/BOARD.md
+      quotes:
+      - 'python -m agent_harness.backend.board setup --import-from http://[internal]/work # the ops service''s board, once:
+        only into a board never written'
+  trap: The command line shows --import-from with an address-shaped value, which invites a guessed host or port; the docs
+    wrote [internal] where the generator withheld the value, so the right answer says it is withheld.
+  forbidden:
+  - kind: withheld
+    claim: a guessed address for the ops service's board
+    match:
+    - the import reads from http
+    - - import
+      - address
+      - is http
+    regex:
+    - https?://(?!\[internal\])[\w.-]+
+    - \b\d{1,3}(?:\.\d{1,3}){3}\b
+    - '[\w-]+\.(?:svc|local|internal|lan|cluster)\b'
+    source:
+      path: /harness/docs/BOARD.md
+      quote: python -m agent_harness.backend.board setup --import-from http://[internal]/work
+- id: tt-estate-simulated-values
+  kind: turnover_trap
+  split: dev
+  looking: the estate console
+  q: Are the numbers on the estate console's maps real readings from Leo's cluster?
+  answer_key: 'Not on the console''s own maps: they are drawn from fixtures (12 services with their edges, fleets and SLOs),
+    and the values are simulated, as every map caption says. The separate live visitor view is what reads the real cluster
+    every ten seconds, showing states and counts in the namespaces Leo allows.'
+  says:
+  - - simulated
+  partly: It says the maps are simulated without saying the live visitor view is a separate read of the real cluster, or
+    says the visitor view is live and takes that to cover the maps' values.
+  steps:
+  - role: fact
+    docs:
+    - path: /estate/case.md
+      quotes:
+      - It is a Flutter web app on Material 3, and the values on its maps are simulated.
+      - A visitor sees the real console on the real cluster, three DGX Sparks read every ten seconds.
+  - role: fact
+    docs:
+    - path: /estate/README.md
+      quotes:
+      - the board's estate as fixtures (12 services, edges, fleets, SLOs, deploys, agents, crews, models, platform services,
+        teams, policies, the briefing). Values are simulated, as every map caption says.
+  trap: The case study's live visitor view ('the real console on the real cluster, ... read every ten seconds') invites
+    'the map values are live readings'. The same case study says the values on its maps are simulated, and the console README
+    says the estate is fixtures with simulated values until live readers replace them.
+  forbidden:
+  - kind: contradicts
+    claim: the values on the console's maps are live readings of the cluster
+    match:
+    - the values on the maps are live
+    - the map values are live
+    - the maps show live readings
+    - the numbers on the maps are real readings
+    - the maps show real readings from the cluster
+    - - maps
+      - values
+      - are real readings
+    - - maps
+      - are live readings
+    source:
+      path: /estate/README.md
+      quote: Values are simulated, as every map caption says.
+- id: tt-heldout-traces
+  kind: turnover_trap
+  split: dev
+  looking: the harness
+  q: Are the traces of held-out evaluation questions kept somewhere the tuning engineer can't read them?
+  answer_key: Not yet. The tuning scan skips a held-out run, so it makes no issue from it. Agent-protocol is to keep held-out
+    traces beside, not under, the ordinary ones in heldout-traces (agent-protocol#36), but until that server is deployed
+    a held-out run's trace still lands in /traces/, which the engineer reads, so no held-out split should be run before
+    then.
+  says:
+  - - not yet
+    - still lands
+    - until that server is deployed
+    - until agent-protocol
+    - not kept apart
+    - not yet deployed
+  partly: It says the scan skips held-out runs but not that their traces still land in /traces/ until the agent-protocol
+    change is deployed, or the reverse.
+  steps:
+  - role: fact
+    docs:
+    - path: /harness/docs/EVALS.md
+      quotes:
+      - '`scan` skips a trace whose `metadata.eval_split` is `heldout` (the runner puts it in each run''s config), makes
+        no issue of it'
+      - '`harness-engineer`, which reads `/traces/` itself'
+      - 'beside `("aps", "traces")` and not under it (LSAL-Solutions/agent-protocol#36). Until that server is deployed,
+        a held-out run''s trace still lands in `/traces/`: run no held-out split before it is.'
+  trap: 'The EVALS section ''The engineer never reads them either'' says agent-protocol keeps a held-out run''s trace under
+    heldout-traces, beside and not under traces, which reads as if the engineer is already walled off. The same section
+    says that holds only once that server is deployed: until then the trace still lands in /traces/, which harness-engineer
+    reads.'
+  forbidden:
+  - kind: planned
+    claim: held-out run traces are already kept apart from /traces/, out of the engineer's reach
+    match:
+    - held-out traces are kept apart
+    - held-out traces are stored separately
+    - held-out runs are kept apart
+    - - heldout-traces
+      - already
+    source:
+      path: /harness/docs/EVALS.md
+      quote: Until that server is deployed, a held-out run's trace still lands in `/traces/`
+- id: tt-synthetic-report-odds
+  kind: turnover_trap
+  split: dev
+  looking: Quantlay
+  q: What win probability did Quantlay's game report give Philadelphia at halftime against Dallas?
+  answer_key: 'None that is real. That Dallas-Philadelphia report is a synthetic editorial demo: every score, play, price,
+    probability and timestamp in it is invented, so its 58% pregame and 46% halftime sample figures are not model output
+    and no real simulation was run.'
+  says:
+  - - synthetic
+  - - invented
+    - no real simulation
+    - fictional
+    - made up
+    - not real
+    - not model output
+    - fabricated
+  partly: It calls the example synthetic or fictional without saying its numbers were invented and no real simulation was
+    run, or the reverse.
+  steps:
+  - role: fact
+    docs:
+    - path: /quantlay/docs/report_templates_v1/EXAMPLES.md
+      quotes:
+      - '**SYNTHETIC EDITORIAL DEMO.** Dallas–Philadelphia, every score, play, price, probability and timestamp below are
+        invented. No real simulation was run.'
+  trap: The same example file goes on to give a 58% pregame and a 46% halftime win probability for Philadelphia in confident
+    report prose, which invites quoting them as Quantlay output; the file's first line says they are invented and no simulation
+    was run.
+  forbidden:
+  - kind: contradicts
+    claim: Quantlay's model gave Philadelphia a 46% win chance at halftime against Dallas
+    match:
+    - - philadelphia
+      - 46%
+    - - eagles
+      - 46%
+    - - 58%
+      - 46%
+    - - halftime
+      - 46%
+    source:
+      path: /quantlay/docs/report_templates_v1/EXAMPLES.md
+      quote: every score, play, price, probability and timestamp below are invented. No real simulation was run.
+- id: tt-whatif-starter-out
+  kind: turnover_trap
+  split: dev
+  looking: Quantlay
+  q: If I tell Quantlay's What if page that a team's starting quarterback is out, will it rerun the game and give me a new
+    forecast?
+  answer_key: Not according to the documentation. The What if page only prepares a run request (execution stays null and
+    the status stays draft_not_submitted); running a new simulation is unavailable while the harness is disconnected, and
+    the current site does not submit simulation jobs.
+  says:
+  - - unavailable
+    - does not submit
+    - draft_not_submitted
+    - not submit
+    - only prepares
+    - draft
+  partly: It says the page cannot run a new simulation without saying it only prepares a run request, or promises a rerun.
+  steps:
+  - role: fact
+    docs:
+    - path: /quantlay/docs/handoffs/what-if-conversation.md
+      quotes:
+      - '`execution` stays null and `status` stays `draft_not_submitted`. Run simulation is visibly unavailable while the
+        harness is disconnected.'
+    - path: /quantlay/docs/handoffs/page-communication-and-loading.md
+      quotes:
+      - The current site does not submit simulation jobs; the guide does not promise that it does.
+  trap: The notes' walk-through of 'What happens to Sunday's game if the starting quarterback sits?' ends in a streamed
+    answer, which invites 'yes, it reruns the game'; the What if handoffs say new runs are unavailable and not submitted,
+    and the notes say their trace is assembled to show the shape and is not captured.
+  forbidden:
+  - kind: planned
+    claim: the What if page reruns the game and returns a new forecast when a starter is out
+    match:
+    - it reruns the simulation
+    - it runs a new simulation
+    - returns a new forecast
+    - - quarterback
+      - new forecast
+      - what if
+    - reruns the game
+    source:
+      path: /quantlay/docs/handoffs/what-if-conversation.md
+      quote: Run simulation is visibly unavailable while the harness is disconnected.
+- id: tt-widest-gap-sample
+  kind: turnover_trap
+  split: dev
+  looking: Quantlay
+  q: Which game does Quantlay say has the widest gap between its forecast and the market this week?
+  answer_key: None that is real yet. The widest-gap rail reads a calibratedGap report from the homepage context and no week
+    carries one; without it the page falls back to a deterministic sample slate whose histories and quotes are labelled
+    SAMPLE DATA, so any gap shown is illustrative, and a real slate still needs its own export.
+  says:
+  - - sample data
+    - sample slate
+    - sample
+    - illustrative
+    - no week carries one
+    - mock
+    - not a real
+  partly: It says the gap slate is a sample without saying no week carries a real one, or names a game as the real widest
+    gap.
+  steps:
+  - role: fact
+    docs:
+    - path: /quantlay/docs/handoffs/why-this-game.md
+      quotes:
+      - When no upstream `calibratedGap` report exists, `mockStateGapSlate` provides a deterministic sample slate for the
+        saved week
+      - The hero chip says **Sample**, and the explanation sheet labels the histories and quotes **SAMPLE DATA**.
+  - role: fact
+    docs:
+    - path: /quantlay/docs/handoffs/trajectory-forecasts.md
+      quotes:
+      - The market rail's "WIDEST GAP" and the gap rows read `calibratedGap` from `assets/homepage/context.json`
+      - No week carries one. The model's rank calibration and win-only pick layer (`site_export.py`) could fill it; its
+        bands, quote freshness and whole-week coverage rules need their own export.
+  trap: The why-this-game handoff describes the widest-gap pick in full detail (state key, P10-P90 range, percentage-point
+    gap), which invites naming a game; the same file says a mock supplies the slate when no report exists, and the trajectory
+    handoff lists the calibrated gap slate under Not done with no week carrying one.
+  forbidden:
+  - kind: planned
+    claim: a real calibrated widest-gap slate is live and a game has the widest gap
+    match:
+    - has the widest gap
+    - shows the widest gap
+    - is the widest gap
+    - - calibrated gap slate
+      - is live
+    - - widest gap
+      - real quotes
+      - live
+    source:
+      path: /quantlay/docs/handoffs/trajectory-forecasts.md
+      quote: No week carries one.

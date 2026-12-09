@@ -1,0 +1,3 @@
+# Harness tuning context
+
+This agent runs the harness tuning loop. agent-protocol keeps a trace of every run at `/traces/<day>/<agent>/<run_id>.json` (read-only). `scan_traces` groups failures into issues at `/issues/<id>.json` (read-only; the tools change them). Fixes go to `LSAL-Solutions/agent-harness` or `LSAL-Solutions/agent-protocol` as draft PRs against their `development` branch (the tuning base), each with a regression test, and a person reviews and merges them; a merge to `development` is staged until `development` is merged to `main`, which releases it. Read `/memories/project/context.md` for where things are in the source.

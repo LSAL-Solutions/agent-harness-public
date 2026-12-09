@@ -1,0 +1,1302 @@
+{
+  "projects": {
+    "agent-protocol": {
+      "branch": "main",
+      "commit": "8f7dcd9a9323113ef8593d7356b1e11154371855",
+      "date": "2026-12-08T15:43:11Z",
+      "excluded_by_rule": [],
+      "excluded_by_safety": [],
+      "files": {
+        "README.md": {
+          "as_of": "2026-10-07",
+          "bytes": 15922,
+          "redactions": {},
+          "stored_as": "agent-protocol/README.md"
+        },
+        "client-python/README.md": {
+          "as_of": "2026-10-07",
+          "bytes": 6511,
+          "redactions": {},
+          "stored_as": "agent-protocol/client-python/README.md"
+        },
+        "server/README.md": {
+          "as_of": "2026-12-08",
+          "bytes": 55243,
+          "redactions": {
+            "email": 4,
+            "internal-host": 4
+          },
+          "stored_as": "agent-protocol/server/README.md"
+        },
+        "streaming/README.md": {
+          "as_of": "2026-10-07",
+          "bytes": 13420,
+          "redactions": {},
+          "stored_as": "agent-protocol/streaming/README.md"
+        },
+        "streaming/js/README.md": {
+          "as_of": "2026-10-07",
+          "bytes": 1594,
+          "redactions": {},
+          "stored_as": "agent-protocol/streaming/js/README.md"
+        },
+        "streaming/py/README.md": {
+          "as_of": "2026-10-07",
+          "bytes": 1295,
+          "redactions": {},
+          "stored_as": "agent-protocol/streaming/py/README.md"
+        }
+      },
+      "kept": 6,
+      "redactions": {
+        "email": 4,
+        "internal-host": 4
+      },
+      "repo": "LSAL-Solutions/agent-protocol",
+      "selected": 6
+    },
+    "axis": {
+      "branch": "main",
+      "commit": "02cfe5e95ac80e2dc8a758ef6981056bafa4e42d",
+      "date": "2026-10-21T19:21:31Z",
+      "excluded_by_rule": [
+        {
+          "path": "ios/Runner/Assets.xcassets/LaunchImage.imageset/README.md",
+          "why": "Xcode/Flutter project boilerplate"
+        }
+      ],
+      "excluded_by_safety": [],
+      "files": {
+        "README.md": {
+          "as_of": "2026-10-12",
+          "bytes": 10751,
+          "redactions": {},
+          "stored_as": "axis/README.md"
+        },
+        "backend/README.md": {
+          "as_of": "2026-10-21",
+          "bytes": 21201,
+          "redactions": {},
+          "stored_as": "axis/backend/README.md"
+        },
+        "docs/ACCOUNTS.md": {
+          "as_of": "2026-10-21",
+          "bytes": 18461,
+          "redactions": {
+            "internal-host": 2,
+            "openbao-path": 2
+          },
+          "stored_as": "axis/docs/ACCOUNTS.md"
+        },
+        "docs/APP_STORE.md": {
+          "as_of": "2026-10-21",
+          "bytes": 17793,
+          "redactions": {
+            "email": 4,
+            "openbao-path": 1
+          },
+          "stored_as": "axis/docs/APP_STORE.md"
+        },
+        "docs/ARCHITECTURE.md": {
+          "as_of": "2026-10-12",
+          "bytes": 4418,
+          "redactions": {},
+          "stored_as": "axis/docs/ARCHITECTURE.md"
+        },
+        "docs/DEMO.md": {
+          "as_of": "2026-10-12",
+          "bytes": 8375,
+          "redactions": {},
+          "stored_as": "axis/docs/DEMO.md"
+        },
+        "docs/GUIDE_FORMAT.md": {
+          "as_of": "2026-10-21",
+          "bytes": 13209,
+          "redactions": {},
+          "stored_as": "axis/docs/GUIDE_FORMAT.md"
+        },
+        "docs/MAPS.md": {
+          "as_of": "2026-10-12",
+          "bytes": 5435,
+          "redactions": {},
+          "stored_as": "axis/docs/MAPS.md"
+        },
+        "docs/MODELS.md": {
+          "as_of": "2026-10-21",
+          "bytes": 31876,
+          "redactions": {
+            "internal-host": 3
+          },
+          "stored_as": "axis/docs/MODELS.md"
+        },
+        "docs/NATIVE_APPS.md": {
+          "as_of": "2026-10-21",
+          "bytes": 8009,
+          "redactions": {
+            "private-ip": 2
+          },
+          "stored_as": "axis/docs/NATIVE_APPS.md"
+        },
+        "docs/REMEMBER.md": {
+          "as_of": "2026-10-21",
+          "bytes": 4827,
+          "redactions": {},
+          "stored_as": "axis/docs/REMEMBER.md"
+        },
+        "site/README.md": {
+          "as_of": "2026-10-12",
+          "bytes": 3031,
+          "redactions": {},
+          "stored_as": "axis/site/README.md"
+        }
+      },
+      "kept": 12,
+      "redactions": {
+        "email": 4,
+        "internal-host": 5,
+        "openbao-path": 3,
+        "private-ip": 2
+      },
+      "repo": "LSAL-Solutions/axis-study",
+      "selected": 12
+    },
+    "estate": {
+      "branch": "main",
+      "commit": "ce0dbed357376851023ae6fc29da479f8bc371a1",
+      "date": "2026-12-07T19:19:37Z",
+      "excluded_by_rule": [
+        {
+          "path": "web/fonts/fallback/README.md",
+          "why": "vendored font files' notes"
+        }
+      ],
+      "excluded_by_safety": [],
+      "files": {
+        "README.md": {
+          "as_of": "2026-09-30",
+          "bytes": 2438,
+          "redactions": {},
+          "stored_as": "estate/README.md"
+        },
+        "docs/DEVOPS_AI_ENGINEER_PLAN.md": {
+          "as_of": "2026-10-03",
+          "bytes": 17048,
+          "redactions": {
+            "private-ip": 1
+          },
+          "stored_as": "estate/docs/DEVOPS_AI_ENGINEER_PLAN.md"
+        },
+        "docs/KUBERNETES_MAPPING.md": {
+          "as_of": "2026-10-02",
+          "bytes": 40372,
+          "redactions": {
+            "private-ip": 15
+          },
+          "stored_as": "estate/docs/KUBERNETES_MAPPING.md"
+        },
+        "docs/M3_CROSSREFERENCE.md": {
+          "as_of": "2026-10-02",
+          "bytes": 9790,
+          "redactions": {},
+          "stored_as": "estate/docs/M3_CROSSREFERENCE.md"
+        }
+      },
+      "kept": 4,
+      "redactions": {
+        "private-ip": 16
+      },
+      "repo": "LSAL-Solutions/estate-dashboard",
+      "selected": 4
+    },
+    "harness": {
+      "branch": "main",
+      "commit": "e284d11858809497b142dea0dd9e5fb3c8fb769a",
+      "date": "2026-12-08T15:50:38Z",
+      "excluded_by_rule": [
+        {
+          "path": "docs/Quantlay GTM Agent Team.md",
+          "why": "Quantlay's go-to-market and campaign plan for a marketing agent team: campaign material, not harness documentation"
+        },
+        {
+          "path": "docs/SPARK2_INCIDENT_20261003.md",
+          "why": "incident write-up"
+        },
+        {
+          "path": "docs/THIRD_PARTY_NOTICES.md",
+          "why": "third-party licence notices"
+        },
+        {
+          "path": "docs/campaigns/quantlay-first-awareness/README.md",
+          "why": "campaign drafts"
+        },
+        {
+          "path": "docs/campaigns/quantlay-first-awareness/campaign-pack.md",
+          "why": "campaign drafts"
+        },
+        {
+          "path": "docs/campaigns/quantlay-first-awareness/draft-assets.md",
+          "why": "campaign drafts"
+        },
+        {
+          "path": "docs/campaigns/quantlay-first-awareness/evaluation-guide.md",
+          "why": "campaign drafts"
+        },
+        {
+          "path": "docs/campaigns/quantlay-first-awareness/skill-use-notes.md",
+          "why": "campaign drafts"
+        },
+        {
+          "path": "src/agent_harness/skills/marketing/prompt-engineer-toolkit/README.md",
+          "why": "vendored skills (imported content, not this project's documentation)"
+        },
+        {
+          "path": "src/agent_harness/skills/pytorch/triaging-issues/README.md",
+          "why": "vendored skills (imported content, not this project's documentation)"
+        }
+      ],
+      "excluded_by_safety": [],
+      "files": {
+        "README.md": {
+          "as_of": "2026-11-30",
+          "bytes": 8488,
+          "redactions": {},
+          "stored_as": "harness/README.md"
+        },
+        "deploy/platform/README.md": {
+          "as_of": "2026-10-08",
+          "bytes": 676,
+          "redactions": {},
+          "stored_as": "harness/deploy/platform/README.md"
+        },
+        "docs/AGENTS.md": {
+          "as_of": "2026-12-07",
+          "bytes": 17928,
+          "redactions": {
+            "email": 1
+          },
+          "stored_as": "harness/docs/AGENTS.md"
+        },
+        "docs/AGENT_MEMORY_AND_SKILLS.md": {
+          "as_of": "2026-12-07",
+          "bytes": 41792,
+          "redactions": {
+            "home-dir": 11
+          },
+          "stored_as": "harness/docs/AGENT_MEMORY_AND_SKILLS.md"
+        },
+        "docs/AGENT_PROFILE_VALIDATION.md": {
+          "as_of": "2026-10-08",
+          "bytes": 6768,
+          "redactions": {},
+          "stored_as": "harness/docs/AGENT_PROFILE_VALIDATION.md"
+        },
+        "docs/AGENT_REGISTRY.md": {
+          "as_of": "2026-12-08",
+          "bytes": 15235,
+          "redactions": {},
+          "stored_as": "harness/docs/AGENT_REGISTRY.md"
+        },
+        "docs/AGENT_TOOLS.md": {
+          "as_of": "2026-10-11",
+          "bytes": 25116,
+          "redactions": {},
+          "stored_as": "harness/docs/AGENT_TOOLS.md"
+        },
+        "docs/BACKEND.md": {
+          "as_of": "2026-12-08",
+          "bytes": 21169,
+          "redactions": {},
+          "stored_as": "harness/docs/BACKEND.md"
+        },
+        "docs/BOARD.md": {
+          "as_of": "2026-10-12",
+          "bytes": 15287,
+          "redactions": {
+            "email": 1,
+            "internal-host": 2
+          },
+          "stored_as": "harness/docs/BOARD.md"
+        },
+        "docs/CONTEXT.md": {
+          "as_of": "2026-10-13",
+          "bytes": 8123,
+          "redactions": {
+            "email": 1
+          },
+          "stored_as": "harness/docs/CONTEXT.md"
+        },
+        "docs/EVALS.md": {
+          "as_of": "2026-12-08",
+          "bytes": 26837,
+          "redactions": {
+            "internal-host": 1
+          },
+          "stored_as": "harness/docs/EVALS.md"
+        },
+        "docs/EVENTS.md": {
+          "as_of": "2026-10-08",
+          "bytes": 5984,
+          "redactions": {},
+          "stored_as": "harness/docs/EVENTS.md"
+        },
+        "docs/MIDDLEWARE.md": {
+          "as_of": "2026-12-08",
+          "bytes": 11403,
+          "redactions": {},
+          "stored_as": "harness/docs/MIDDLEWARE.md"
+        },
+        "docs/MODEL_ROUTING.md": {
+          "as_of": "2026-12-07",
+          "bytes": 7727,
+          "redactions": {},
+          "stored_as": "harness/docs/MODEL_ROUTING.md"
+        },
+        "docs/PLATFORM_AGENT_INTEGRATION.md": {
+          "as_of": "2026-12-08",
+          "bytes": 17346,
+          "redactions": {
+            "home-dir": 1
+          },
+          "stored_as": "harness/docs/PLATFORM_AGENT_INTEGRATION.md"
+        },
+        "docs/PLATFORM_CALLS.md": {
+          "as_of": "2026-10-14",
+          "bytes": 9897,
+          "redactions": {},
+          "stored_as": "harness/docs/PLATFORM_CALLS.md"
+        },
+        "docs/SKILL_AUTHORING.md": {
+          "as_of": "2026-10-10",
+          "bytes": 9997,
+          "redactions": {},
+          "stored_as": "harness/docs/SKILL_AUTHORING.md"
+        },
+        "docs/TUNING.md": {
+          "as_of": "2026-12-07",
+          "bytes": 7360,
+          "redactions": {},
+          "stored_as": "harness/docs/TUNING.md"
+        },
+        "docs/TYPED.md": {
+          "as_of": "2026-10-12",
+          "bytes": 5499,
+          "redactions": {},
+          "stored_as": "harness/docs/TYPED.md"
+        },
+        "docs/WORKFLOWS.md": {
+          "as_of": "2026-10-16",
+          "bytes": 17028,
+          "redactions": {
+            "internal-host": 1
+          },
+          "stored_as": "harness/docs/WORKFLOWS.md"
+        },
+        "docs/plans/0000-job-requirements.md": {
+          "as_of": "2026-12-07",
+          "bytes": 27006,
+          "redactions": {},
+          "stored_as": "harness/docs/plans/0000-job-requirements.md"
+        },
+        "docs/plans/0001-harness-tuning-evidence.md": {
+          "as_of": "2026-12-07",
+          "bytes": 38951,
+          "redactions": {},
+          "stored_as": "harness/docs/plans/0001-harness-tuning-evidence.md"
+        },
+        "docs/plans/0002-model-evals.md": {
+          "as_of": "2026-12-07",
+          "bytes": 41074,
+          "redactions": {},
+          "stored_as": "harness/docs/plans/0002-model-evals.md"
+        },
+        "docs/plans/0003-axis-fine-tune-evidence.md": {
+          "as_of": "2026-12-07",
+          "bytes": 34379,
+          "redactions": {},
+          "stored_as": "harness/docs/plans/0003-axis-fine-tune-evidence.md"
+        },
+        "docs/plans/README.md": {
+          "as_of": "2026-12-07",
+          "bytes": 4369,
+          "redactions": {},
+          "stored_as": "harness/docs/plans/README.md"
+        },
+        "evals/datasets/gtm-tasks/README.md": {
+          "as_of": "2026-11-30",
+          "bytes": 2227,
+          "redactions": {},
+          "stored_as": "harness/evals/datasets/gtm-tasks/README.md"
+        },
+        "evals/skill-corpus/README.md": {
+          "as_of": "2026-10-11",
+          "bytes": 2621,
+          "redactions": {},
+          "stored_as": "harness/evals/skill-corpus/README.md"
+        },
+        "src/agent_harness/workflows/README.md": {
+          "as_of": "2026-10-10",
+          "bytes": 1910,
+          "redactions": {},
+          "stored_as": "harness/src/agent_harness/workflows/README.md"
+        }
+      },
+      "kept": 28,
+      "redactions": {
+        "email": 3,
+        "home-dir": 12,
+        "internal-host": 4
+      },
+      "repo": "LSAL-Solutions/agent-harness",
+      "selected": 28
+    },
+    "live-resume": {
+      "branch": "main",
+      "commit": "154e5db1c8417fd1756ba55a256910d5ab4f2893",
+      "date": "2026-12-07T20:22:43Z",
+      "excluded_by_rule": [],
+      "excluded_by_safety": [],
+      "files": {
+        "README.md": {
+          "as_of": "2026-12-07",
+          "bytes": 13847,
+          "redactions": {},
+          "stored_as": "live-resume/README.md"
+        },
+        "docs/DEPLOY.md": {
+          "as_of": "2026-10-27",
+          "bytes": 8425,
+          "redactions": {
+            "internal-host": 1,
+            "openbao-path": 4
+          },
+          "stored_as": "live-resume/docs/DEPLOY.md"
+        },
+        "docs/harness-showcase.md": {
+          "as_of": "2026-10-06",
+          "bytes": 11913,
+          "redactions": {
+            "internal-host": 1
+          },
+          "stored_as": "live-resume/docs/harness-showcase.md"
+        },
+        "docs/quantlay-links.md": {
+          "as_of": "2026-10-06",
+          "bytes": 1896,
+          "redactions": {},
+          "stored_as": "live-resume/docs/quantlay-links.md"
+        },
+        "evals/ask-p1/results/README.md": {
+          "as_of": "2026-10-29",
+          "bytes": 1590,
+          "redactions": {},
+          "stored_as": "live-resume/evals/ask-p1/results/README.md"
+        }
+      },
+      "kept": 5,
+      "redactions": {
+        "internal-host": 2,
+        "openbao-path": 4
+      },
+      "repo": "LSAL-Solutions/live-resume",
+      "selected": 5
+    },
+    "quantlay": {
+      "branch": "main",
+      "commit": "e36c88547ee3b9c2b3e637087e96a9178506542a",
+      "date": "2026-11-08T16:59:03Z",
+      "excluded_by_rule": [
+        {
+          "path": "archive/2026-09-29-translation-port/README.md",
+          "why": "archived app code that the design superseded (its README is the move manifest)"
+        },
+        {
+          "path": "docs/evidence/adaptation/observed-log.md",
+          "why": "verification receipts: screenshot lists, hashes and audit logs from test runs, not product documentation"
+        },
+        {
+          "path": "docs/evidence/adaptation/performance-budget.md",
+          "why": "verification receipts: screenshot lists, hashes and audit logs from test runs, not product documentation"
+        },
+        {
+          "path": "docs/evidence/adaptation/performance-findings.md",
+          "why": "verification receipts: screenshot lists, hashes and audit logs from test runs, not product documentation"
+        },
+        {
+          "path": "docs/evidence/chat-restoration.md",
+          "why": "verification receipts: screenshot lists, hashes and audit logs from test runs, not product documentation"
+        },
+        {
+          "path": "docs/evidence/featured-header-fit.md",
+          "why": "verification receipts: screenshot lists, hashes and audit logs from test runs, not product documentation"
+        },
+        {
+          "path": "docs/evidence/game-fan-2026-09-21/README.md",
+          "why": "verification receipts: screenshot lists, hashes and audit logs from test runs, not product documentation"
+        },
+        {
+          "path": "docs/evidence/site-mechanics-coverage.md",
+          "why": "verification receipts: screenshot lists, hashes and audit logs from test runs, not product documentation"
+        },
+        {
+          "path": "docs/evidence/team-identity-coverage.md",
+          "why": "verification receipts: screenshot lists, hashes and audit logs from test runs, not product documentation"
+        },
+        {
+          "path": "docs/evidence/typography-coverage.md",
+          "why": "verification receipts: screenshot lists, hashes and audit logs from test runs, not product documentation"
+        },
+        {
+          "path": "docs/evidence/week-results-2026-09-21/README.md",
+          "why": "verification receipts: screenshot lists, hashes and audit logs from test runs, not product documentation"
+        },
+        {
+          "path": "docs/treatments/Home \u2014 mobile 390-html/README.md",
+          "why": "exported design-mockup boilerplate"
+        },
+        {
+          "path": "ios/Runner/Assets.xcassets/LaunchImage.imageset/README.md",
+          "why": "Xcode/Flutter project boilerplate"
+        },
+        {
+          "path": "quarantine/README.md",
+          "why": "stale code held for deletion (its README is the audit manifest)"
+        }
+      ],
+      "excluded_by_safety": [],
+      "files": {
+        "README.md": {
+          "as_of": "2026-10-12",
+          "bytes": 21319,
+          "redactions": {
+            "home-dir": 1,
+            "private-ip": 1
+          },
+          "stored_as": "quantlay/README.md"
+        },
+        "assets/brand/README.md": {
+          "as_of": "2026-09-30",
+          "bytes": 4002,
+          "redactions": {},
+          "stored_as": "quantlay/assets/brand/README.md"
+        },
+        "backend/README.md": {
+          "as_of": "2026-10-22",
+          "bytes": 14605,
+          "redactions": {},
+          "stored_as": "quantlay/backend/README.md"
+        },
+        "docs/backend/domain-model.md": {
+          "as_of": "2026-10-15",
+          "bytes": 38713,
+          "redactions": {},
+          "stored_as": "quantlay/docs/backend/domain-model.md"
+        },
+        "docs/backend/session-service.md": {
+          "as_of": "2026-10-12",
+          "bytes": 76690,
+          "redactions": {
+            "internal-host": 6,
+            "private-ip": 12
+          },
+          "stored_as": "quantlay/docs/backend/session-service.md"
+        },
+        "docs/demo/README.md": {
+          "as_of": "2026-10-09",
+          "bytes": 14754,
+          "redactions": {},
+          "stored_as": "quantlay/docs/demo/README.md"
+        },
+        "docs/game_page_data_v1.md": {
+          "as_of": "2026-09-30",
+          "bytes": 26089,
+          "redactions": {},
+          "stored_as": "quantlay/docs/game_page_data_v1.md"
+        },
+        "docs/handoffs/2026-09-24-games-format-mobile-density.md": {
+          "as_of": "2026-09-30",
+          "bytes": 3975,
+          "redactions": {
+            "home-dir": 1
+          },
+          "stored_as": "quantlay/docs/handoffs/2026-09-24-games-format-mobile-density.md"
+        },
+        "docs/handoffs/account-flow.md": {
+          "as_of": "2026-09-30",
+          "bytes": 5781,
+          "redactions": {},
+          "stored_as": "quantlay/docs/handoffs/account-flow.md"
+        },
+        "docs/handoffs/account-pages.md": {
+          "as_of": "2026-09-30",
+          "bytes": 5157,
+          "redactions": {},
+          "stored_as": "quantlay/docs/handoffs/account-pages.md"
+        },
+        "docs/handoffs/agent-tasks.md": {
+          "as_of": "2026-09-30",
+          "bytes": 6050,
+          "redactions": {},
+          "stored_as": "quantlay/docs/handoffs/agent-tasks.md"
+        },
+        "docs/handoffs/attack-brief-and-motion.md": {
+          "as_of": "2026-09-30",
+          "bytes": 7712,
+          "redactions": {},
+          "stored_as": "quantlay/docs/handoffs/attack-brief-and-motion.md"
+        },
+        "docs/handoffs/chat-dock.md": {
+          "as_of": "2026-09-30",
+          "bytes": 4116,
+          "redactions": {},
+          "stored_as": "quantlay/docs/handoffs/chat-dock.md"
+        },
+        "docs/handoffs/conversation-capability-map.md": {
+          "as_of": "2026-09-30",
+          "bytes": 16311,
+          "redactions": {
+            "home-dir": 1
+          },
+          "stored_as": "quantlay/docs/handoffs/conversation-capability-map.md"
+        },
+        "docs/handoffs/create-view.md": {
+          "as_of": "2026-09-30",
+          "bytes": 4393,
+          "redactions": {},
+          "stored_as": "quantlay/docs/handoffs/create-view.md"
+        },
+        "docs/handoffs/design.md": {
+          "as_of": "2026-09-30",
+          "bytes": 33013,
+          "redactions": {},
+          "stored_as": "quantlay/docs/handoffs/design.md"
+        },
+        "docs/handoffs/distribution-treatment.md": {
+          "as_of": "2026-09-30",
+          "bytes": 3029,
+          "redactions": {},
+          "stored_as": "quantlay/docs/handoffs/distribution-treatment.md"
+        },
+        "docs/handoffs/explorer-card-implementation-audit.md": {
+          "as_of": "2026-09-30",
+          "bytes": 24348,
+          "redactions": {},
+          "stored_as": "quantlay/docs/handoffs/explorer-card-implementation-audit.md"
+        },
+        "docs/handoffs/explorer-card-implementation.md": {
+          "as_of": "2026-09-30",
+          "bytes": 11150,
+          "redactions": {},
+          "stored_as": "quantlay/docs/handoffs/explorer-card-implementation.md"
+        },
+        "docs/handoffs/explorer-carousel-and-matchup-signature.md": {
+          "as_of": "2026-09-30",
+          "bytes": 11208,
+          "redactions": {},
+          "stored_as": "quantlay/docs/handoffs/explorer-carousel-and-matchup-signature.md"
+        },
+        "docs/handoffs/expressive-matchup-cards.md": {
+          "as_of": "2026-09-30",
+          "bytes": 6560,
+          "redactions": {},
+          "stored_as": "quantlay/docs/handoffs/expressive-matchup-cards.md"
+        },
+        "docs/handoffs/featured-game-horizon.md": {
+          "as_of": "2026-09-30",
+          "bytes": 9717,
+          "redactions": {},
+          "stored_as": "quantlay/docs/handoffs/featured-game-horizon.md"
+        },
+        "docs/handoffs/forecast-update-stream.md": {
+          "as_of": "2026-09-30",
+          "bytes": 5610,
+          "redactions": {},
+          "stored_as": "quantlay/docs/handoffs/forecast-update-stream.md"
+        },
+        "docs/handoffs/game-fan-and-week-results.md": {
+          "as_of": "2026-09-30",
+          "bytes": 5847,
+          "redactions": {},
+          "stored_as": "quantlay/docs/handoffs/game-fan-and-week-results.md"
+        },
+        "docs/handoffs/game-page-evidence.md": {
+          "as_of": "2026-09-30",
+          "bytes": 7060,
+          "redactions": {},
+          "stored_as": "quantlay/docs/handoffs/game-page-evidence.md"
+        },
+        "docs/handoffs/guild-editorial.md": {
+          "as_of": "2026-09-30",
+          "bytes": 4780,
+          "redactions": {},
+          "stored_as": "quantlay/docs/handoffs/guild-editorial.md"
+        },
+        "docs/handoffs/hero-questions-and-week.md": {
+          "as_of": "2026-09-30",
+          "bytes": 3849,
+          "redactions": {},
+          "stored_as": "quantlay/docs/handoffs/hero-questions-and-week.md"
+        },
+        "docs/handoffs/homepage-revision-5.md": {
+          "as_of": "2026-09-30",
+          "bytes": 8385,
+          "redactions": {},
+          "stored_as": "quantlay/docs/handoffs/homepage-revision-5.md"
+        },
+        "docs/handoffs/inner-page-format.md": {
+          "as_of": "2026-09-30",
+          "bytes": 6701,
+          "redactions": {},
+          "stored_as": "quantlay/docs/handoffs/inner-page-format.md"
+        },
+        "docs/handoffs/landing-hero-card.md": {
+          "as_of": "2026-10-05",
+          "bytes": 3302,
+          "redactions": {},
+          "stored_as": "quantlay/docs/handoffs/landing-hero-card.md"
+        },
+        "docs/handoffs/live-feed-and-header.md": {
+          "as_of": "2026-09-30",
+          "bytes": 33870,
+          "redactions": {
+            "home-dir": 1,
+            "internal-host": 1,
+            "private-ip": 2
+          },
+          "stored_as": "quantlay/docs/handoffs/live-feed-and-header.md"
+        },
+        "docs/handoffs/loading-performance-audit.md": {
+          "as_of": "2026-09-30",
+          "bytes": 10873,
+          "redactions": {
+            "home-dir": 1
+          },
+          "stored_as": "quantlay/docs/handoffs/loading-performance-audit.md"
+        },
+        "docs/handoffs/market-and-model.md": {
+          "as_of": "2026-09-30",
+          "bytes": 4626,
+          "redactions": {},
+          "stored_as": "quantlay/docs/handoffs/market-and-model.md"
+        },
+        "docs/handoffs/market-filters-and-checkpoints.md": {
+          "as_of": "2026-09-30",
+          "bytes": 10449,
+          "redactions": {
+            "private-ip": 1
+          },
+          "stored_as": "quantlay/docs/handoffs/market-filters-and-checkpoints.md"
+        },
+        "docs/handoffs/masthead-tensor-analysis.md": {
+          "as_of": "2026-09-30",
+          "bytes": 9537,
+          "redactions": {
+            "home-dir": 4
+          },
+          "stored_as": "quantlay/docs/handoffs/masthead-tensor-analysis.md"
+        },
+        "docs/handoffs/matchup-rail.md": {
+          "as_of": "2026-09-30",
+          "bytes": 17275,
+          "redactions": {},
+          "stored_as": "quantlay/docs/handoffs/matchup-rail.md"
+        },
+        "docs/handoffs/matchup-rings.md": {
+          "as_of": "2026-10-01",
+          "bytes": 4388,
+          "redactions": {},
+          "stored_as": "quantlay/docs/handoffs/matchup-rings.md"
+        },
+        "docs/handoffs/material-guideline-followup.md": {
+          "as_of": "2026-09-30",
+          "bytes": 4023,
+          "redactions": {},
+          "stored_as": "quantlay/docs/handoffs/material-guideline-followup.md"
+        },
+        "docs/handoffs/material-transition-audit.md": {
+          "as_of": "2026-09-30",
+          "bytes": 5212,
+          "redactions": {},
+          "stored_as": "quantlay/docs/handoffs/material-transition-audit.md"
+        },
+        "docs/handoffs/mechanical-space.md": {
+          "as_of": "2026-09-30",
+          "bytes": 3251,
+          "redactions": {
+            "home-dir": 1
+          },
+          "stored_as": "quantlay/docs/handoffs/mechanical-space.md"
+        },
+        "docs/handoffs/model-page.md": {
+          "as_of": "2026-09-30",
+          "bytes": 4803,
+          "redactions": {},
+          "stored_as": "quantlay/docs/handoffs/model-page.md"
+        },
+        "docs/handoffs/page-communication-and-loading.md": {
+          "as_of": "2026-09-30",
+          "bytes": 17754,
+          "redactions": {},
+          "stored_as": "quantlay/docs/handoffs/page-communication-and-loading.md"
+        },
+        "docs/handoffs/performance-conventions.md": {
+          "as_of": "2026-09-30",
+          "bytes": 6003,
+          "redactions": {},
+          "stored_as": "quantlay/docs/handoffs/performance-conventions.md"
+        },
+        "docs/handoffs/production-publishing.md": {
+          "as_of": "2026-09-30",
+          "bytes": 40370,
+          "redactions": {
+            "home-dir": 32,
+            "internal-host": 15,
+            "private-ip": 3
+          },
+          "stored_as": "quantlay/docs/handoffs/production-publishing.md"
+        },
+        "docs/handoffs/quantlay-device-adaptation-audit.md": {
+          "as_of": "2026-09-30",
+          "bytes": 20802,
+          "redactions": {
+            "home-dir": 1
+          },
+          "stored_as": "quantlay/docs/handoffs/quantlay-device-adaptation-audit.md"
+        },
+        "docs/handoffs/quantlay-player-sheet-data-audit.md": {
+          "as_of": "2026-09-30",
+          "bytes": 15173,
+          "redactions": {
+            "home-dir": 1,
+            "private-ip": 2
+          },
+          "stored_as": "quantlay/docs/handoffs/quantlay-player-sheet-data-audit.md"
+        },
+        "docs/handoffs/research-builds.md": {
+          "as_of": "2026-09-30",
+          "bytes": 6998,
+          "redactions": {},
+          "stored_as": "quantlay/docs/handoffs/research-builds.md"
+        },
+        "docs/handoffs/scroll-potential.md": {
+          "as_of": "2026-09-30",
+          "bytes": 2474,
+          "redactions": {},
+          "stored_as": "quantlay/docs/handoffs/scroll-potential.md"
+        },
+        "docs/handoffs/selected-game-workspace.md": {
+          "as_of": "2026-09-30",
+          "bytes": 9688,
+          "redactions": {},
+          "stored_as": "quantlay/docs/handoffs/selected-game-workspace.md"
+        },
+        "docs/handoffs/shared-theme-system.md": {
+          "as_of": "2026-09-30",
+          "bytes": 39718,
+          "redactions": {},
+          "stored_as": "quantlay/docs/handoffs/shared-theme-system.md"
+        },
+        "docs/handoffs/slate-rail.md": {
+          "as_of": "2026-09-30",
+          "bytes": 2488,
+          "redactions": {},
+          "stored_as": "quantlay/docs/handoffs/slate-rail.md"
+        },
+        "docs/handoffs/spacing.md": {
+          "as_of": "2026-09-30",
+          "bytes": 4988,
+          "redactions": {},
+          "stored_as": "quantlay/docs/handoffs/spacing.md"
+        },
+        "docs/handoffs/state-and-research-continuity.md": {
+          "as_of": "2026-09-30",
+          "bytes": 10676,
+          "redactions": {},
+          "stored_as": "quantlay/docs/handoffs/state-and-research-continuity.md"
+        },
+        "docs/handoffs/tactile-navigation-matchups.md": {
+          "as_of": "2026-09-30",
+          "bytes": 5876,
+          "redactions": {},
+          "stored_as": "quantlay/docs/handoffs/tactile-navigation-matchups.md"
+        },
+        "docs/handoffs/trajectory-forecasts.md": {
+          "as_of": "2026-09-30",
+          "bytes": 12600,
+          "redactions": {
+            "home-dir": 1
+          },
+          "stored_as": "quantlay/docs/handoffs/trajectory-forecasts.md"
+        },
+        "docs/handoffs/translation-layer-port.md": {
+          "as_of": "2026-09-30",
+          "bytes": 18102,
+          "redactions": {
+            "home-dir": 2
+          },
+          "stored_as": "quantlay/docs/handoffs/translation-layer-port.md"
+        },
+        "docs/handoffs/type-and-action-families.md": {
+          "as_of": "2026-09-30",
+          "bytes": 8326,
+          "redactions": {},
+          "stored_as": "quantlay/docs/handoffs/type-and-action-families.md"
+        },
+        "docs/handoffs/visual-system-v2.md": {
+          "as_of": "2026-09-30",
+          "bytes": 10524,
+          "redactions": {},
+          "stored_as": "quantlay/docs/handoffs/visual-system-v2.md"
+        },
+        "docs/handoffs/walkthrough-and-motion.md": {
+          "as_of": "2026-09-30",
+          "bytes": 9282,
+          "redactions": {},
+          "stored_as": "quantlay/docs/handoffs/walkthrough-and-motion.md"
+        },
+        "docs/handoffs/what-happened.md": {
+          "as_of": "2026-09-30",
+          "bytes": 8767,
+          "redactions": {},
+          "stored_as": "quantlay/docs/handoffs/what-happened.md"
+        },
+        "docs/handoffs/what-if-conversation.md": {
+          "as_of": "2026-09-30",
+          "bytes": 10599,
+          "redactions": {
+            "private-ip": 1
+          },
+          "stored_as": "quantlay/docs/handoffs/what-if-conversation.md"
+        },
+        "docs/handoffs/why-this-game.md": {
+          "as_of": "2026-09-30",
+          "bytes": 4559,
+          "redactions": {},
+          "stored_as": "quantlay/docs/handoffs/why-this-game.md"
+        },
+        "docs/ios_app.md": {
+          "as_of": "2026-10-15",
+          "bytes": 2620,
+          "redactions": {
+            "private-ip": 1
+          },
+          "stored_as": "quantlay/docs/ios_app.md"
+        },
+        "docs/report_templates_v1/DELIVERY.md": {
+          "as_of": "2026-10-11",
+          "bytes": 6798,
+          "redactions": {},
+          "stored_as": "quantlay/docs/report_templates_v1/DELIVERY.md"
+        },
+        "docs/report_templates_v1/EXAMPLES.md": {
+          "as_of": "2026-10-10",
+          "bytes": 13820,
+          "redactions": {},
+          "stored_as": "quantlay/docs/report_templates_v1/EXAMPLES.md"
+        },
+        "docs/report_templates_v1/MATCHUP_BRIEF.md": {
+          "as_of": "2026-10-10",
+          "bytes": 7494,
+          "redactions": {},
+          "stored_as": "quantlay/docs/report_templates_v1/MATCHUP_BRIEF.md"
+        },
+        "docs/report_templates_v1/MATCHUP_EXAMPLE.md": {
+          "as_of": "2026-10-10",
+          "bytes": 12606,
+          "redactions": {},
+          "stored_as": "quantlay/docs/report_templates_v1/MATCHUP_EXAMPLE.md"
+        },
+        "docs/report_templates_v1/PRESENTATION.md": {
+          "as_of": "2026-10-10",
+          "bytes": 5661,
+          "redactions": {},
+          "stored_as": "quantlay/docs/report_templates_v1/PRESENTATION.md"
+        },
+        "docs/report_templates_v1/README.md": {
+          "as_of": "2026-10-10",
+          "bytes": 10792,
+          "redactions": {},
+          "stored_as": "quantlay/docs/report_templates_v1/README.md"
+        },
+        "docs/report_templates_v1/RESEARCH.md": {
+          "as_of": "2026-10-10",
+          "bytes": 21384,
+          "redactions": {},
+          "stored_as": "quantlay/docs/report_templates_v1/RESEARCH.md"
+        },
+        "docs/report_templates_v1/TEMPLATES.md": {
+          "as_of": "2026-10-10",
+          "bytes": 10272,
+          "redactions": {},
+          "stored_as": "quantlay/docs/report_templates_v1/TEMPLATES.md"
+        },
+        "docs/tensorlens_database_v1.md": {
+          "as_of": "2026-10-11",
+          "bytes": 21143,
+          "redactions": {},
+          "stored_as": "quantlay/docs/tensorlens_database_v1.md"
+        },
+        "docs/treatments/quantlay-mobile-game-of-the-week-spec.md": {
+          "as_of": "2026-09-30",
+          "bytes": 20478,
+          "redactions": {},
+          "stored_as": "quantlay/docs/treatments/quantlay-mobile-game-of-the-week-spec.md"
+        },
+        "docs/treatments/weather-scene-implementation.md": {
+          "as_of": "2026-10-05",
+          "bytes": 9875,
+          "redactions": {},
+          "stored_as": "quantlay/docs/treatments/weather-scene-implementation.md"
+        },
+        "renderer/conversation-ui/README.md": {
+          "as_of": "2026-10-01",
+          "bytes": 1377,
+          "redactions": {},
+          "stored_as": "quantlay/renderer/conversation-ui/README.md"
+        },
+        "renderer/tool-ui/README.md": {
+          "as_of": "2026-09-30",
+          "bytes": 670,
+          "redactions": {},
+          "stored_as": "quantlay/renderer/tool-ui/README.md"
+        }
+      },
+      "kept": 76,
+      "redactions": {
+        "home-dir": 47,
+        "internal-host": 22,
+        "private-ip": 23
+      },
+      "repo": "LSAL-Solutions/quantlay",
+      "selected": 76
+    },
+    "quantlay-infra": {
+      "branch": "main",
+      "commit": "8dd8dcd199d017b4a27e17e1bd49aebf7c53f247",
+      "date": "2026-12-08T15:51:44Z",
+      "excluded_by_rule": [
+        {
+          "path": "ci/fixtures/lsal-transfer/README.md",
+          "why": "test fixtures"
+        },
+        {
+          "path": "k3s-ha/netplan/README.md",
+          "why": "superseded by platform/nmstate (it says so itself)"
+        },
+        {
+          "path": "k3s-ha/spark2-no-workloads/README.md",
+          "why": "superseded the day it was last edited and written around a node reset"
+        },
+        {
+          "path": "reference/nemoclaw-workflows/README.md",
+          "why": "reference copies of another repository's workflows, marked not active"
+        }
+      ],
+      "excluded_by_safety": [],
+      "files": {
+        "apps/nflverse-inputs/README.md": {
+          "as_of": "2026-10-11",
+          "bytes": 3022,
+          "redactions": {},
+          "stored_as": "quantlay-infra/apps/nflverse-inputs/README.md"
+        },
+        "apps/quantlay-backend/README.md": {
+          "as_of": "2026-10-22",
+          "bytes": 2541,
+          "redactions": {
+            "internal-host": 1,
+            "openbao-path": 5
+          },
+          "stored_as": "quantlay-infra/apps/quantlay-backend/README.md"
+        },
+        "apps/quantlay-pipeline/README.md": {
+          "as_of": "2026-10-22",
+          "bytes": 2810,
+          "redactions": {
+            "internal-host": 1,
+            "openbao-path": 3
+          },
+          "stored_as": "quantlay-infra/apps/quantlay-pipeline/README.md"
+        },
+        "apps/tensorlens/README.md": {
+          "as_of": "2026-10-11",
+          "bytes": 9801,
+          "redactions": {
+            "internal-host": 2
+          },
+          "stored_as": "quantlay-infra/apps/tensorlens/README.md"
+        },
+        "apps/tensorlens/components/README.md": {
+          "as_of": "2026-10-12",
+          "bytes": 4648,
+          "redactions": {},
+          "stored_as": "quantlay-infra/apps/tensorlens/components/README.md"
+        },
+        "k3s-ha/firewall/README.md": {
+          "as_of": "2026-09-30",
+          "bytes": 1086,
+          "redactions": {
+            "private-ip": 1
+          },
+          "stored_as": "quantlay-infra/k3s-ha/firewall/README.md"
+        },
+        "k3s-ha/wifi-watchdog/README.md": {
+          "as_of": "2026-10-08",
+          "bytes": 1069,
+          "redactions": {},
+          "stored_as": "quantlay-infra/k3s-ha/wifi-watchdog/README.md"
+        },
+        "platform/README.md": {
+          "as_of": "2026-12-07",
+          "bytes": 3825,
+          "redactions": {},
+          "stored_as": "quantlay-infra/platform/README.md"
+        },
+        "platform/agent-sandbox/README.md": {
+          "as_of": "2026-10-10",
+          "bytes": 2800,
+          "redactions": {
+            "internal-host": 1
+          },
+          "stored_as": "quantlay-infra/platform/agent-sandbox/README.md"
+        },
+        "platform/axis-learning/README.md": {
+          "as_of": "2026-10-21",
+          "bytes": 12404,
+          "redactions": {
+            "internal-host": 5,
+            "openbao-path": 10
+          },
+          "stored_as": "quantlay-infra/platform/axis-learning/README.md"
+        },
+        "platform/datalake/README.md": {
+          "as_of": "2026-12-07",
+          "bytes": 4670,
+          "redactions": {
+            "internal-host": 2,
+            "openbao-path": 8,
+            "private-ip": 2
+          },
+          "stored_as": "quantlay-infra/platform/datalake/README.md"
+        },
+        "platform/estate-visitor/README.md": {
+          "as_of": "2026-10-08",
+          "bytes": 4470,
+          "redactions": {
+            "openbao-path": 1
+          },
+          "stored_as": "quantlay-infra/platform/estate-visitor/README.md"
+        },
+        "platform/gateway/README.md": {
+          "as_of": "2026-10-09",
+          "bytes": 4441,
+          "redactions": {
+            "internal-host": 7,
+            "private-ip": 3
+          },
+          "stored_as": "quantlay-infra/platform/gateway/README.md"
+        },
+        "platform/langfuse/README.md": {
+          "as_of": "2026-12-07",
+          "bytes": 17449,
+          "redactions": {
+            "internal-host": 6,
+            "openbao-path": 3
+          },
+          "stored_as": "quantlay-infra/platform/langfuse/README.md"
+        },
+        "platform/linkerd/README.md": {
+          "as_of": "2026-10-02",
+          "bytes": 1527,
+          "redactions": {},
+          "stored_as": "quantlay-infra/platform/linkerd/README.md"
+        },
+        "platform/llm/README.md": {
+          "as_of": "2026-11-05",
+          "bytes": 7356,
+          "redactions": {
+            "internal-host": 11,
+            "private-ip": 9
+          },
+          "stored_as": "quantlay-infra/platform/llm/README.md"
+        },
+        "platform/longhorn/README.md": {
+          "as_of": "2026-10-07",
+          "bytes": 6798,
+          "redactions": {
+            "home-dir": 1,
+            "internal-host": 1
+          },
+          "stored_as": "quantlay-infra/platform/longhorn/README.md"
+        },
+        "platform/ml/README.md": {
+          "as_of": "2026-10-06",
+          "bytes": 3132,
+          "redactions": {
+            "internal-host": 1,
+            "openbao-path": 1
+          },
+          "stored_as": "quantlay-infra/platform/ml/README.md"
+        },
+        "platform/nats/README.md": {
+          "as_of": "2026-10-08",
+          "bytes": 3770,
+          "redactions": {
+            "internal-host": 2,
+            "openbao-path": 5,
+            "private-ip": 2
+          },
+          "stored_as": "quantlay-infra/platform/nats/README.md"
+        },
+        "platform/nemo-gym/README.md": {
+          "as_of": "2026-10-05",
+          "bytes": 5918,
+          "redactions": {
+            "openbao-path": 2
+          },
+          "stored_as": "quantlay-infra/platform/nemo-gym/README.md"
+        },
+        "platform/nmstate/README.md": {
+          "as_of": "2026-10-08",
+          "bytes": 3116,
+          "redactions": {
+            "internal-host": 1,
+            "private-ip": 6
+          },
+          "stored_as": "quantlay-infra/platform/nmstate/README.md"
+        },
+        "platform/shared-services/README.md": {
+          "as_of": "2026-12-07",
+          "bytes": 5476,
+          "redactions": {
+            "openbao-path": 2,
+            "private-ip": 2
+          },
+          "stored_as": "quantlay-infra/platform/shared-services/README.md"
+        }
+      },
+      "kept": 22,
+      "redactions": {
+        "home-dir": 1,
+        "internal-host": 41,
+        "openbao-path": 40,
+        "private-ip": 25
+      },
+      "repo": "LSAL-Solutions/quantlay-infra",
+      "selected": 22
+    }
+  },
+  "totals": {
+    "excluded_by_rule": 31,
+    "excluded_by_safety": 0,
+    "kept": 153,
+    "projects": 7,
+    "redactions": {
+      "email": 11,
+      "home-dir": 60,
+      "internal-host": 78,
+      "openbao-path": 47,
+      "private-ip": 66
+    },
+    "selected": 153
+  }
+}

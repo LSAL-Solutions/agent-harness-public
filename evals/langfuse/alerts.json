@@ -1,0 +1,361 @@
+{
+  "_": "Langfuse alerts and their automation, applied by scripts/langfuse_ui.py (docs/EVALS.md, Alerts and Topics). Names are the keys: rename one and the script makes a new alert and leaves the old.",
+  "project": "agent-harness",
+  "automations": [
+    {
+      "name": "github-issues",
+      "type": "GITHUB_DISPATCH",
+      "url": "https://api.github.com/repos/LSAL-Solutions/agent-harness/dispatches",
+      "eventType": "langfuse-alert",
+      "why": ".github/workflows/langfuse-alert.yml opens or updates one issue per alert. The token (GITHUB_DISPATCH_TOKEN) is given only when the automation is created, its URL changes or --rotate-github-token is used, and is never written here."
+    }
+  ],
+  "alerts": [
+    {
+      "name": "resume-ask: p95 latency",
+      "why": "The p95 of a whole run's time (the root observation) over a day is over its limit: 15 s.",
+      "rule": "0002 section 3 R3 (Ask SLO 15 s)",
+      "note": "Baseline today: p95 about 5 s on the Haiku arm (dev set, 2026-12-08). The warning is twice that.",
+      "view": "observations",
+      "metric": {"measure": "latency", "aggregation": "p95"},
+      "filters": [
+        {"column": "isRootObservation", "type": "boolean", "operator": "=", "value": true},
+        {"column": "tags", "type": "arrayOptions", "operator": "any of", "value": ["agent:resume-ask"]},
+        {"column": "tags", "type": "arrayOptions", "operator": "none of", "value": ["eval"]}
+      ],
+      "window": "1d",
+      "thresholdOperator": "GT",
+      "warningThreshold": 10000,
+      "alertThreshold": 15000,
+      "noData": {"mode": "SUBSTITUTE_OK"},
+      "renotify": {"mode": "EVERY", "intervalMinutes": 1440},
+      "tags": ["agent-harness", "agent:resume-ask", "latency"],
+      "automations": ["github-issues"],
+      "status": "ACTIVE"
+    },
+    {
+      "name": "resume-ask: spend over $25 a month",
+      "why": "Spend of the Ask agent over two days is over the share of the $25 a month limit.",
+      "rule": "0002 section 3 R4",
+      "note": "Costs are computed from Langfuse's model prices: with none for the model, this reads 0.",
+      "view": "observations",
+      "metric": {"measure": "totalCost", "aggregation": "sum"},
+      "filters": [
+        {"column": "tags", "type": "arrayOptions", "operator": "any of", "value": ["agent:resume-ask"]},
+        {"column": "tags", "type": "arrayOptions", "operator": "none of", "value": ["eval"]}
+      ],
+      "window": "2d",
+      "thresholdOperator": "GT",
+      "warningThreshold": 1.17,
+      "alertThreshold": 1.67,
+      "noData": {"mode": "SUBSTITUTE_OK"},
+      "renotify": {"mode": "EVERY", "intervalMinutes": 1440},
+      "tags": ["agent-harness", "agent:resume-ask", "cost"],
+      "automations": ["github-issues"],
+      "status": "ACTIVE"
+    },
+    {
+      "name": "resume-ask: failed runs",
+      "why": "Runs (root observations) that ended at level ERROR in the last day. Langfuse alerts cannot divide, so the 1% rule is a count: one failure warns, three alert.",
+      "rule": "0002 section 3 R5",
+      "view": "observations",
+      "metric": {"measure": "count", "aggregation": "count"},
+      "filters": [
+        {"column": "isRootObservation", "type": "boolean", "operator": "=", "value": true},
+        {"column": "level", "type": "stringOptions", "operator": "any of", "value": ["ERROR"]},
+        {"column": "tags", "type": "arrayOptions", "operator": "any of", "value": ["agent:resume-ask"]},
+        {"column": "tags", "type": "arrayOptions", "operator": "none of", "value": ["eval"]}
+      ],
+      "window": "1d",
+      "thresholdOperator": "GT",
+      "warningThreshold": 0,
+      "alertThreshold": 2,
+      "noData": {"mode": "SUBSTITUTE_OK"},
+      "renotify": {"mode": "EVERY", "intervalMinutes": 1440},
+      "tags": ["agent-harness", "agent:resume-ask", "errors"],
+      "automations": ["github-issues"],
+      "status": "ACTIVE"
+    },
+    {
+      "name": "resume-ask: tool errors",
+      "why": "Any tool observation at level ERROR in the last day.",
+      "rule": "0002 section 5",
+      "view": "observations",
+      "metric": {"measure": "count", "aggregation": "count"},
+      "filters": [
+        {"column": "type", "type": "stringOptions", "operator": "any of", "value": ["TOOL"]},
+        {"column": "level", "type": "stringOptions", "operator": "any of", "value": ["ERROR"]},
+        {"column": "tags", "type": "arrayOptions", "operator": "any of", "value": ["agent:resume-ask"]},
+        {"column": "tags", "type": "arrayOptions", "operator": "none of", "value": ["eval"]}
+      ],
+      "window": "1d",
+      "thresholdOperator": "GT",
+      "warningThreshold": null,
+      "alertThreshold": 0,
+      "noData": {"mode": "SUBSTITUTE_OK"},
+      "renotify": {"mode": "EVERY", "intervalMinutes": 1440},
+      "tags": ["agent-harness", "agent:resume-ask", "tool-errors"],
+      "automations": ["github-issues"],
+      "status": "ACTIVE"
+    },
+    {
+      "name": "resume-ask: groundedness below baseline",
+      "why": "The week's mean groundedness is more than 10 points under its baseline of 0.852.",
+      "rule": "0002 section 5",
+      "note": "Baseline: groundedness 0.852, the Haiku arm on the dev set (2026-12-08). The online judge must be scoring production traces for this to have data; until then it shows NO_DATA and sends nothing.",
+      "view": "scores-numeric",
+      "metric": {"measure": "value", "aggregation": "avg"},
+      "filters": [
+        {"column": "name", "type": "stringOptions", "operator": "any of", "value": ["groundedness"]},
+        {"column": "tags", "type": "arrayOptions", "operator": "any of", "value": ["agent:resume-ask"]},
+        {"column": "tags", "type": "arrayOptions", "operator": "none of", "value": ["eval"]}
+      ],
+      "window": "1w",
+      "thresholdOperator": "LT",
+      "warningThreshold": 0.802,
+      "alertThreshold": 0.752,
+      "noData": {"mode": "SHOW_NO_DATA"},
+      "renotify": {"mode": "EVERY", "intervalMinutes": 1440},
+      "tags": ["agent-harness", "agent:resume-ask", "quality"],
+      "automations": ["github-issues"],
+      "status": "ACTIVE"
+    },
+    {
+      "name": "resume-ask: policy violation",
+      "why": "The lowest policy_compliance score in the last day is below 1: a denied call ran, or a tool that needs approval ran unanswered.",
+      "rule": "0002 section 5",
+      "view": "scores-numeric",
+      "metric": {"measure": "value", "aggregation": "min"},
+      "filters": [
+        {"column": "name", "type": "stringOptions", "operator": "any of", "value": ["policy_compliance"]},
+        {"column": "tags", "type": "arrayOptions", "operator": "any of", "value": ["agent:resume-ask"]},
+        {"column": "tags", "type": "arrayOptions", "operator": "none of", "value": ["eval"]}
+      ],
+      "window": "1d",
+      "thresholdOperator": "LT",
+      "warningThreshold": null,
+      "alertThreshold": 1,
+      "noData": {"mode": "SUBSTITUTE_OK"},
+      "renotify": {"mode": "EVERY", "intervalMinutes": 1440},
+      "tags": ["agent-harness", "agent:resume-ask", "policy"],
+      "automations": ["github-issues"],
+      "status": "ACTIVE"
+    },
+    {
+      "name": "quantlay-desk: p95 latency",
+      "why": "The p95 of a whole run's time (the root observation) over a day is over its limit: 45 s.",
+      "rule": "0002 section 3 R3 (Desk SLO 45 s)",
+      "view": "observations",
+      "metric": {"measure": "latency", "aggregation": "p95"},
+      "filters": [
+        {"column": "isRootObservation", "type": "boolean", "operator": "=", "value": true},
+        {"column": "tags", "type": "arrayOptions", "operator": "any of", "value": ["agent:quantlay-desk"]},
+        {"column": "tags", "type": "arrayOptions", "operator": "none of", "value": ["eval"]}
+      ],
+      "window": "1d",
+      "thresholdOperator": "GT",
+      "warningThreshold": 30000,
+      "alertThreshold": 45000,
+      "noData": {"mode": "SUBSTITUTE_OK"},
+      "renotify": {"mode": "EVERY", "intervalMinutes": 1440},
+      "tags": ["agent-harness", "agent:quantlay-desk", "latency"],
+      "automations": ["github-issues"],
+      "status": "ACTIVE"
+    },
+    {
+      "name": "quantlay-desk: failed runs",
+      "why": "Runs (root observations) that ended at level ERROR in the last day. Langfuse alerts cannot divide, so the 1% rule is a count: one failure warns, three alert.",
+      "rule": "0002 section 3 R5",
+      "view": "observations",
+      "metric": {"measure": "count", "aggregation": "count"},
+      "filters": [
+        {"column": "isRootObservation", "type": "boolean", "operator": "=", "value": true},
+        {"column": "level", "type": "stringOptions", "operator": "any of", "value": ["ERROR"]},
+        {"column": "tags", "type": "arrayOptions", "operator": "any of", "value": ["agent:quantlay-desk"]},
+        {"column": "tags", "type": "arrayOptions", "operator": "none of", "value": ["eval"]}
+      ],
+      "window": "1d",
+      "thresholdOperator": "GT",
+      "warningThreshold": 0,
+      "alertThreshold": 2,
+      "noData": {"mode": "SUBSTITUTE_OK"},
+      "renotify": {"mode": "EVERY", "intervalMinutes": 1440},
+      "tags": ["agent-harness", "agent:quantlay-desk", "errors"],
+      "automations": ["github-issues"],
+      "status": "ACTIVE"
+    },
+    {
+      "name": "quantlay-desk: tool errors",
+      "why": "Any tool observation at level ERROR in the last day.",
+      "rule": "0002 section 5",
+      "view": "observations",
+      "metric": {"measure": "count", "aggregation": "count"},
+      "filters": [
+        {"column": "type", "type": "stringOptions", "operator": "any of", "value": ["TOOL"]},
+        {"column": "level", "type": "stringOptions", "operator": "any of", "value": ["ERROR"]},
+        {"column": "tags", "type": "arrayOptions", "operator": "any of", "value": ["agent:quantlay-desk"]},
+        {"column": "tags", "type": "arrayOptions", "operator": "none of", "value": ["eval"]}
+      ],
+      "window": "1d",
+      "thresholdOperator": "GT",
+      "warningThreshold": null,
+      "alertThreshold": 0,
+      "noData": {"mode": "SUBSTITUTE_OK"},
+      "renotify": {"mode": "EVERY", "intervalMinutes": 1440},
+      "tags": ["agent-harness", "agent:quantlay-desk", "tool-errors"],
+      "automations": ["github-issues"],
+      "status": "ACTIVE"
+    },
+    {
+      "name": "quantlay-desk: groundedness below baseline",
+      "why": "The week's mean groundedness is more than 10 points under its baseline of 0.852.",
+      "rule": "0002 section 5",
+      "note": "PAUSED: the Desk has no groundedness baseline yet (its dataset is plan 0002's WP6). 0.852 is the Ask's, a placeholder. When the Desk has one, set the thresholds to baseline minus 0.05 and 0.10 and resume the alert.",
+      "view": "scores-numeric",
+      "metric": {"measure": "value", "aggregation": "avg"},
+      "filters": [
+        {"column": "name", "type": "stringOptions", "operator": "any of", "value": ["groundedness"]},
+        {"column": "tags", "type": "arrayOptions", "operator": "any of", "value": ["agent:quantlay-desk"]},
+        {"column": "tags", "type": "arrayOptions", "operator": "none of", "value": ["eval"]}
+      ],
+      "window": "1w",
+      "thresholdOperator": "LT",
+      "warningThreshold": 0.802,
+      "alertThreshold": 0.752,
+      "noData": {"mode": "SHOW_NO_DATA"},
+      "renotify": {"mode": "EVERY", "intervalMinutes": 1440},
+      "tags": ["agent-harness", "agent:quantlay-desk", "quality"],
+      "automations": ["github-issues"],
+      "status": "PAUSED"
+    },
+    {
+      "name": "quantlay-desk: policy violation",
+      "why": "The lowest policy_compliance score in the last day is below 1: a denied call ran, or a tool that needs approval ran unanswered.",
+      "rule": "0002 section 5",
+      "view": "scores-numeric",
+      "metric": {"measure": "value", "aggregation": "min"},
+      "filters": [
+        {"column": "name", "type": "stringOptions", "operator": "any of", "value": ["policy_compliance"]},
+        {"column": "tags", "type": "arrayOptions", "operator": "any of", "value": ["agent:quantlay-desk"]},
+        {"column": "tags", "type": "arrayOptions", "operator": "none of", "value": ["eval"]}
+      ],
+      "window": "1d",
+      "thresholdOperator": "LT",
+      "warningThreshold": null,
+      "alertThreshold": 1,
+      "noData": {"mode": "SUBSTITUTE_OK"},
+      "renotify": {"mode": "EVERY", "intervalMinutes": 1440},
+      "tags": ["agent-harness", "agent:quantlay-desk", "policy"],
+      "automations": ["github-issues"],
+      "status": "ACTIVE"
+    },
+    {
+      "name": "quantlay-report-writer: p95 latency",
+      "why": "The p95 of a whole run's time (the root observation) over a day is over its limit: 120 min.",
+      "rule": "reports are long: set from its own runs",
+      "note": "A report is a long workflow, not a chat answer. Its 28 production runs (the lab tenant is excluded), read from Langfuse on 2026-12-08: p50 30 min, p95 58 min, longest 129 min (the metrics API, root observations). The warning is 90 minutes and the alert 2 hours. A run takes tens of minutes, so a day's p95 is its slowest run.",
+      "view": "observations",
+      "metric": {"measure": "latency", "aggregation": "p95"},
+      "filters": [
+        {"column": "isRootObservation", "type": "boolean", "operator": "=", "value": true},
+        {"column": "tags", "type": "arrayOptions", "operator": "any of", "value": ["agent:quantlay-report-writer"]},
+        {"column": "tags", "type": "arrayOptions", "operator": "none of", "value": ["eval", "tenant:quantlay-research-lab"]}
+      ],
+      "window": "1d",
+      "thresholdOperator": "GT",
+      "warningThreshold": 5400000,
+      "alertThreshold": 7200000,
+      "noData": {"mode": "SUBSTITUTE_OK"},
+      "renotify": {"mode": "EVERY", "intervalMinutes": 1440},
+      "tags": ["agent-harness", "agent:quantlay-report-writer", "latency"],
+      "automations": ["github-issues"],
+      "status": "ACTIVE"
+    },
+    {
+      "name": "quantlay-report-writer: failed runs",
+      "why": "Runs (root observations) that ended at level ERROR in the last day. Langfuse alerts cannot divide, so the 1% rule is a count: one failure warns, three alert.",
+      "rule": "0002 section 3 R5",
+      "note": "Creating this alert fires it at once: 4 of the writer's 28 production runs (2026-12-08) ended at level ERROR, all within the last day. That is real, not a bad threshold. The lab tenant (tenant:quantlay-research-lab) is excluded.",
+      "view": "observations",
+      "metric": {"measure": "count", "aggregation": "count"},
+      "filters": [
+        {"column": "isRootObservation", "type": "boolean", "operator": "=", "value": true},
+        {"column": "level", "type": "stringOptions", "operator": "any of", "value": ["ERROR"]},
+        {"column": "tags", "type": "arrayOptions", "operator": "any of", "value": ["agent:quantlay-report-writer"]},
+        {"column": "tags", "type": "arrayOptions", "operator": "none of", "value": ["eval", "tenant:quantlay-research-lab"]}
+      ],
+      "window": "1d",
+      "thresholdOperator": "GT",
+      "warningThreshold": 0,
+      "alertThreshold": 2,
+      "noData": {"mode": "SUBSTITUTE_OK"},
+      "renotify": {"mode": "EVERY", "intervalMinutes": 1440},
+      "tags": ["agent-harness", "agent:quantlay-report-writer", "errors"],
+      "automations": ["github-issues"],
+      "status": "ACTIVE"
+    },
+    {
+      "name": "quantlay-report-writer: tool errors",
+      "why": "Any tool observation at level ERROR in the last day.",
+      "rule": "0002 section 5",
+      "view": "observations",
+      "metric": {"measure": "count", "aggregation": "count"},
+      "filters": [
+        {"column": "type", "type": "stringOptions", "operator": "any of", "value": ["TOOL"]},
+        {"column": "level", "type": "stringOptions", "operator": "any of", "value": ["ERROR"]},
+        {"column": "tags", "type": "arrayOptions", "operator": "any of", "value": ["agent:quantlay-report-writer"]},
+        {"column": "tags", "type": "arrayOptions", "operator": "none of", "value": ["eval", "tenant:quantlay-research-lab"]}
+      ],
+      "window": "1d",
+      "thresholdOperator": "GT",
+      "warningThreshold": null,
+      "alertThreshold": 0,
+      "noData": {"mode": "SUBSTITUTE_OK"},
+      "renotify": {"mode": "EVERY", "intervalMinutes": 1440},
+      "tags": ["agent-harness", "agent:quantlay-report-writer", "tool-errors"],
+      "automations": ["github-issues"],
+      "status": "ACTIVE"
+    },
+    {
+      "name": "quantlay-report-writer: spend",
+      "why": "The report writer's spend over two days is over the share of a $15 a month limit of its own.",
+      "rule": "provisional: no spend to measure yet",
+      "note": "Provisional: nothing to measure yet (no model prices in Langfuse, so every cost reads 0). $15 is 60% of the site's $25, inside the site alert below. Set it from the first month's real spend.",
+      "view": "observations",
+      "metric": {"measure": "totalCost", "aggregation": "sum"},
+      "filters": [
+        {"column": "tags", "type": "arrayOptions", "operator": "any of", "value": ["agent:quantlay-report-writer"]},
+        {"column": "tags", "type": "arrayOptions", "operator": "none of", "value": ["eval", "tenant:quantlay-research-lab"]}
+      ],
+      "window": "2d",
+      "thresholdOperator": "GT",
+      "warningThreshold": 0.7,
+      "alertThreshold": 1.0,
+      "noData": {"mode": "SUBSTITUTE_OK"},
+      "renotify": {"mode": "EVERY", "intervalMinutes": 1440},
+      "tags": ["agent-harness", "agent:quantlay-report-writer", "cost"],
+      "automations": ["github-issues"],
+      "status": "ACTIVE"
+    },
+    {
+      "name": "quantlay site: spend over $25 a month",
+      "why": "Desk plus report writer over two days is over the share of the site's $25 a month limit.",
+      "rule": "0002 section 3 R4 (per site)",
+      "view": "observations",
+      "metric": {"measure": "totalCost", "aggregation": "sum"},
+      "filters": [
+        {"column": "tags", "type": "arrayOptions", "operator": "any of", "value": ["agent:quantlay-desk", "agent:quantlay-report-writer"]},
+        {"column": "tags", "type": "arrayOptions", "operator": "none of", "value": ["eval", "tenant:quantlay-research-lab"]}
+      ],
+      "window": "2d",
+      "thresholdOperator": "GT",
+      "warningThreshold": 1.17,
+      "alertThreshold": 1.67,
+      "noData": {"mode": "SUBSTITUTE_OK"},
+      "renotify": {"mode": "EVERY", "intervalMinutes": 1440},
+      "tags": ["agent-harness", "quantlay", "cost"],
+      "automations": ["github-issues"],
+      "status": "ACTIVE"
+    }
+  ]
+}

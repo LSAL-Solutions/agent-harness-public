@@ -1,0 +1,51 @@
+{
+  "agent-protocol": {
+    "branch": "main",
+    "commit": "8f7dcd9a9323113ef8593d7356b1e11154371855",
+    "date": "2026-12-08T15:43:11Z",
+    "files": 6,
+    "repo": "LSAL-Solutions/agent-protocol"
+  },
+  "axis": {
+    "branch": "main",
+    "commit": "02cfe5e95ac80e2dc8a758ef6981056bafa4e42d",
+    "date": "2026-10-21T19:21:31Z",
+    "files": 12,
+    "repo": "LSAL-Solutions/axis-study"
+  },
+  "estate": {
+    "branch": "main",
+    "commit": "ce0dbed357376851023ae6fc29da479f8bc371a1",
+    "date": "2026-12-07T19:19:37Z",
+    "files": 4,
+    "repo": "LSAL-Solutions/estate-dashboard"
+  },
+  "harness": {
+    "branch": "main",
+    "commit": "e284d11858809497b142dea0dd9e5fb3c8fb769a",
+    "date": "2026-12-08T15:50:38Z",
+    "files": 28,
+    "repo": "LSAL-Solutions/agent-harness"
+  },
+  "live-resume": {
+    "branch": "main",
+    "commit": "154e5db1c8417fd1756ba55a256910d5ab4f2893",
+    "date": "2026-12-07T20:22:43Z",
+    "files": 5,
+    "repo": "LSAL-Solutions/live-resume"
+  },
+  "quantlay": {
+    "branch": "main",
+    "commit": "e36c88547ee3b9c2b3e637087e96a9178506542a",
+    "date": "2026-11-08T16:59:03Z",
+    "files": 76,
+    "repo": "LSAL-Solutions/quantlay"
+  },
+  "quantlay-infra": {
+    "branch": "main",
+    "commit": "8dd8dcd199d017b4a27e17e1bd49aebf7c53f247",
+    "date": "2026-12-08T15:51:44Z",
+    "files": 22,
+    "repo": "LSAL-Solutions/quantlay-infra"
+  }
+}

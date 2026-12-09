@@ -1,0 +1,66 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "agent-harness"
+version = "0.2.0"
+description = "The harness's agents: records, builder, backends, workers and middleware on Deep Agents and LangChain"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = []
+
+[project.optional-dependencies]
+postgres = ["psycopg[binary]==3.3.6"]
+dev = ["pytest==9.1.1"]
+langgraph = ["langgraph==1.2.14"]
+langgraph-postgres = ["langgraph==1.2.14", "langgraph-checkpoint-postgres==3.1.2"]
+deepagents = ["deepagents==0.7.23", "langchain==1.4.3"]
+# Code sandboxes claimed from kubernetes-sigs/agent-sandbox, reached through sandboxd (agent_harness.backend).
+# Without the client's grpc extra: its stubs need protobuf 7, and the retriever extra's nvidia-riva-client pins
+# protobuf 6, so backend/sandbox.py encodes sandboxd's Execute call itself over grpcio.
+sandbox = ["k8s-agent-sandbox==1.0.6", "grpcio==1.84.0"]
+openai = ["langchain-openai==1.6.7", "openai==3.26.0"]
+# brotli 1.2 or later: httpx2 (the anthropic SDK's client) asks for brotli whenever any brotli is installed, and only
+# 1.2's decoder takes its output limit; an older one fails every reply with "Connection error" (seen 2026-12-07).
+anthropic = ["langchain-anthropic==1.7.5", "brotli>=1.2.0"]
+# What agent-protocol's server image takes from this one (deploy/platform), members' threads (langgraph-sdk), the
+# tuning loop's GitHub App token (pyjwt), the text of attached PDFs (pypdf), and the A2A client harness.agents and the
+# board's dispatcher use (a2a-sdk, the server's own pin and extra).
+platform = ["starlette==1.7.0", "uvicorn==0.54.0", "langgraph-sdk==0.4.6", "httpx==0.28.1", "pyjwt[crypto]==2.15.1",
+            "pypdf==6.19.0", "a2a-sdk[http-server]==1.2.2"]
+# Per-turn routing between an efficient and a capable model (pre-1.0; pinned).
+switchyard = ["nemo-switchyard==0.3.0"]
+# MCP servers as LangChain tools (agent_harness.tools): LangChain's MCPAdapter on FastMCP.
+mcp = ["langchain[mcp]==1.4.3", "fastmcp==4.0.11", "mcp==2.3.0"]
+# The NVIDIA RAG Blueprint's /v1/search as a LangChain retriever (agent_harness.retrieval).
+nvidia = ["langchain-nvidia-ai-endpoints==1.4.3", "httpx==0.28.1"]
+# A tensor store (zarr v3 arrays) as the /tensors/ mount and its tools (agent_harness.backend.tensors, tools.tensors).
+tensors = ["tensorstore==0.1.76", "numpy==2.5.3", "ml-dtypes==0.6.0"]
+# read_documents (harness.documents): NVIDIA's NeMo Retriever Library extracts documents' text in-process
+# (agent_harness.tools.documents). It supports Python 3.12 only.
+retriever = ["nemo-retriever==26.8.2; python_version < '3.13'"]
+# Spectra and coherence for the retrieval monitor (Welch, cross-spectra, Lomb–Scargle: scipy.signal), on the same NumPy
+# as the tensors extra, so the two resolve together. Imported where it is used, not at start-up.
+signals = ["numpy==2.5.3", "scipy==1.18.1"]
+
+[tool.setuptools]
+# Preserve attribution with the locally available setuptools 68 build profile.
+license-files = ["licenses/*.txt", "THIRD_PARTY_NOTICES.md"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+"agent_harness" = ["skills/**/*", "workflows/**/*", "platforms/**/*", "agent_profiles/*.md", "agent_profiles/*.json",
+                   "agent_profiles/prompts/*.md", "agent_profiles/memory/*.md",
+                   "agent_profiles/contexts/*.md", "agent_profiles/campaigns/*.md"]
+"agent_harness.backend" = ["board.sql"]
+
+[tool.setuptools.exclude-package-data]
+"*" = ["**/__pycache__/*", "**/*.pyc"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+addopts = "-ra"

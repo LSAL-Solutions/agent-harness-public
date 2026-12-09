@@ -1,0 +1,78 @@
+{
+  "name": "ask-trajectory",
+  "version": "1",
+  "created": "2026-12-08",
+  "agent": "resume-ask",
+  "description": "Does an evidence ranker that follows links between passages put every passage a chain of facts needs in front of resume-ask, and does the answer rest on what the corpus says today? Four kinds of question: one fact (the control), what changed, a path through several passages, and a trap (the nearest passage invites a wrong answer). Scored on complete retrieval, right / partly / wrong, and turnovers.",
+  "source": {
+    "questions": {
+      "written": "2026-12-08",
+      "copy": "evals/datasets/_sources/trajectory-questions.yaml",
+      "note": "written by Claude from the corpus snapshots, never from a ranker's results; the split was assigned once, by a hash of the id (docs/EVALS.md, ask-trajectory); the held-out rows are a provisional set until the owner's chain_heldout_v1 replaces them; Leo has not reviewed them"
+    },
+    "corpora": [
+      {
+        "library": "resume",
+        "path": "evals/corpora/resume-2026-12-08",
+        "source": "evals/corpora/resume-2026-12-08.SOURCE.json",
+        "mount": "/library/resume/",
+        "snapshot": "2026-12-08",
+        "image": "registry.local:5000/personal/resume-corpus@sha256:8c46250a1e00cbea96f947f523c95dba1270092dc2062e7b261550fd75a33382"
+      },
+      {
+        "library": "resume-docs",
+        "path": "evals/corpora/resume-docs-2026-12-08",
+        "source": "evals/corpora/resume-docs-2026-12-08.SOURCE.json",
+        "mount": "/library/resume-docs/",
+        "snapshot": "2026-12-08",
+        "image": "registry.local:5000/personal/resume-corpus@sha256:8c46250a1e00cbea96f947f523c95dba1270092dc2062e7b261550fd75a33382"
+      }
+    ],
+    "budget": {
+      "passages": 8,
+      "documents": 4,
+      "tokens": 6000,
+      "per": "mount"
+    }
+  },
+  "method": "Each question was written from the two corpus snapshots (the notes, library `resume`, and the projects' documentation, library `resume-docs`, as deployed in the image named below) with the exact lines that make every passage required, and checked by `python evals/datasets/ask_trajectory.py check`: every path is in the snapshot and public, every quote is in its file, the answer key is right by its own `says` and no turnover by its own `forbidden`. Retrieval is measured in-process on both mounts in order (/library/resume/ then /library/resume-docs/) with retrieve-first's budget (8 passages, 4 documents, 6,000 tokens per mount); `retrieved` is the documents of the admitted passages. Answers come from real runs of resume-ask on the agent server.",
+  "evaluators": [
+    "complete_retrieval",
+    "retrieval",
+    "answer_graded",
+    "answer_correct",
+    "turnover"
+  ],
+  "judges": [
+    "answer_key",
+    "turnover_judge",
+    "groundedness"
+  ],
+  "retrieval": true,
+  "lower_is_better": [
+    "turnover",
+    "turnover_judge"
+  ],
+  "counts": {
+    "total": 102,
+    "by_split": {
+      "dev": 32,
+      "heldout": 70
+    },
+    "by_split_kind": {
+      "dev": {
+        "single_fact": 8,
+        "what_changed": 8,
+        "multi_step": 8,
+        "turnover_trap": 8
+      },
+      "heldout": {
+        "single_fact": 10,
+        "what_changed": 25,
+        "multi_step": 25,
+        "turnover_trap": 10
+      }
+    }
+  },
+  "examples_sha256": "544e34ee8b170d5995224608a7808754adbf572600983b692a8076ca425a95b0"
+}

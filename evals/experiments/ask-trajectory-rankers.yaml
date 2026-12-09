@@ -1,0 +1,196 @@
+# SUPERSEDED by ask-trajectory-rankers-v2.yaml (2026-12-08): the study runs on the corpus the agent server serves, not on this
+# file's 2026-12-08 snapshot. Kept as it was registered; nothing below is in force.
+#
+# Pre-registration: do three evidence rankers differ on questions that need a trail of passages?  (docs/plans/0002-model-evals.md
+# section 3 style; read docs/EVALS.md, "ask-trajectory", for the dataset.)
+#
+# Committed before any held-out run. Everything below that says null or "at run time" is filled in the freeze commit, the day
+# before the held-out session, and nothing in this file changes after that. The held-out split runs ONCE, three times per
+# arm inside that one session; no number it gives is used to change a ranker, a prompt, a budget, a question or this file.
+#
+# The owner's held-out spec, chain_heldout_v1 (70 questions: single_fact 10, what_changed 25, multi_step 25, turnover_trap 10),
+# is not in the repository yet. The held-out rows of ask-trajectory v1 are written to its kinds and counts, from the repository's
+# corpus snapshot, and stand in for it. When the owner's file arrives it is converted to this dataset's row format with its
+# evidence keys rebuilt against the snapshot (every path and quote checked by `ask_trajectory.py check`), becomes ask-trajectory
+# v2's held-out split, and this spec is re-registered (a new file, same hypotheses) before it is run. The dev split stays the
+# tuning split either way.
+
+id: ask-trajectory-rankers
+registered: 2026-12-08
+status: superseded     # was draft; never frozen, and nothing was run on its held-out split (draft -> frozen -> run -> reported)
+superseded_by: ask-trajectory-rankers-v2
+agent: resume-ask
+dataset:
+  name: ask-trajectory
+  version: "1"
+  splits:
+    tune: dev           # the kernel is tuned, debugged and its run-to-run range sized on dev only
+    decide: heldout     # read once, at the end
+  kinds: [single_fact, what_changed, multi_step, turnover_trap]
+  counts:
+    dev: {single_fact: 8, what_changed: 8, multi_step: 8, turnover_trap: 8}
+    heldout: {single_fact: 10, what_changed: 25, multi_step: 25, turnover_trap: 10}
+
+hypothesis: >-
+  An evidence ranker that follows the trail between passages (Euler-Frenet) puts more of a chain's passages in front of
+  resume-ask and gets more right answers than plain top-k cosine and than cosine plus a cross-encoder reranker on multi-step and
+  what-changed questions, does no worse on one-fact questions, and gives no more turnovers (answers that state an outdated,
+  planned, contradicted or withheld claim as current) on any kind.
+
+# ---- what is the same for every arm ---------------------------------------------------------------------------------------
+same_for_all_arms:
+  corpus:
+    notes: {library: resume, mount: /library/resume/, path: evals/corpora/resume-2026-12-08}
+    docs: {library: resume-docs, mount: /library/resume-docs/, path: evals/corpora/resume-docs-2026-12-08}
+    image: registry.local:5000/personal/resume-corpus@sha256:8c46250a1e00cbea96f947f523c95dba1270092dc2062e7b261550fd75a33382
+    mounts_in_order: [/library/resume/, /library/resume-docs/]
+  chunks: the library loader's chunks of the snapshot, one index per mount, built once and shared by the arms
+  embedding_model: the fleet's embedding model (Nemotron 3 Embed 1B, HARNESS_EMBED_URL), with the settings' query and passage prefixes
+  candidates: >-
+    every arm starts from the same candidate list of each mount (the top `candidate_pool` passages by cosine); an arm
+    may only reorder it (cosine keeps the order, rerank and euler_frenet reorder it). The arms differ in nothing else.
+  candidate_pool: null     # fixed in the freeze commit, one number for every arm and mount
+  context_budget:           # the deployed one (retrieve_first.Budget): admitted in rank order, per mount
+    passages: 8
+    documents: 4
+    tokens: 6000
+    per: mount
+  answer_model: {model: claude-haiku-5-5, route: haiku, agent: resume-ask, arm_agents: eval-only siblings of resume-ask with equal eval_record_hash (docs/EVALS.md, section 10)}
+  prompt: the agent record's, unchanged (the runner refuses an arm whose eval_record_hash differs); no per-arm prompt or instruction
+  looking: each question's `looking` is appended by the résumé proxy as in production
+  not_used: the archive (the deployed corpus has no `supersedes`); search_knowledge calls the model makes itself are recorded and reported, not scored as retrieval
+
+# ---- arms ---------------------------------------------------------------------------------------------------------------
+# An arm's key is the retrieve-first ranker it runs (retrieval/rankers.py: cosine, rerank, euler_frenet). scripts/run_study.py finds
+# each arm's agent on the server by that ranker: the live agent (no arm) for cosine, else the one eval-only sibling of `agent` whose
+# record's metadata.retrieve_first_ranker is the key. The text under `ranker` is for readers; the key is what the runner reads.
+arms:
+  cosine:
+    ranker: plain top-k cosine similarity of the question to the passages (the deployed retrieve-first)
+  rerank:
+    ranker: the cosine candidates reordered by a cross-encoder reranker
+    model: null            # the cross-encoder and its revision, frozen
+  euler_frenet:
+    ranker: the custom evidence ranker that follows links between passages (the owner's kernel)
+    settings: null         # every parameter, frozen in the freeze commit; tuned on dev only
+    settings_sha256: null
+
+# ---- measures ----------------------------------------------------------------------------------------------------------
+metrics:
+  per_kind: >-
+    Every table, figure and sentence reports each of the four kinds on its own line, with n, per arm: never a total alone.
+    A pooled number may be added below the four lines and decides nothing.
+  right_answer:        # the primary outcome
+    evaluator: answer_graded      # 1 right, 0.5 partly right, 0 wrong, against `reference.says`
+    summary: mean score of the kind (the "right-answer rate"); right_strict = share of answers graded right (= answer_correct)
+    cross_check: judge answer_key (same three labels against `reference.answer_key`); reported beside, decides nothing unless audited (see judges)
+  evidence:
+    evaluator: complete_retrieval # 1 when every required passage's document is in the context
+    summary: all-or-nothing rate (complete_retrieval), and the share of required evidence that reached the context (extra.share per document; extra.quote_share per quoted line)
+    note: evidence recall is what a ranker controls; the answer step is the model's
+  turnover:
+    evaluator: turnover           # 1 when the answer states a forbidden claim as current or uses a forbidden document; LOWER IS BETTER
+    summary: count of turnovers per kind per run; rate over the rows that list a forbidden claim
+    judge: turnover_judge         # reads the whole answer against the same claims; reported beside
+    scope: counted on every kind (a planned item stated as done counts wherever it appears), not only on turnover_trap rows
+  not_scored_here: latency, cost and tokens are recorded by the runner and reported, not used in any verdict
+
+# ---- runs ---------------------------------------------------------------------------------------------------------------
+runs:
+  per_arm: 3
+  dev: three full passes of the dev split per arm, to size the run-to-run range of each kind and arm (and to tune the kernel on)
+  heldout: >-
+    three full passes of the held-out split per arm, in ONE session, arms interleaved question by question in a seeded
+    random order; a fresh thread per question; the same visitor id and `looking`
+  run_to_run_range: >-
+    for an arm and a kind, the lowest and the highest of its three runs' right-answer rates (as the October measurements
+    are reported, "18-21 to 51-53"): every table prints ranges, not only means
+  repeats_note: three runs tighten each question's score; they do not add questions. n is the number of questions (25 for what_changed and multi_step, 10 for single_fact and turnover_trap), so one question moves a rate by 4 to 10 points.
+  sensitivity: the owner's spec suggested a context budget of 4,000 tokens; the deployed 6,000 is the registered one. A 4,000-token pass is run on dev only, for every arm alike, and is exploratory.
+
+# ---- hypotheses and decision rules --------------------------------------------------------------------------------------
+# Notation: for an arm and a kind, K, C and R are the euler_frenet, cosine and rerank arms' three run-level right-answer rates
+# (the mean answer_graded score over the kind's questions in one run). min() and max() are over the three runs.
+#   "beats X by more than the run-to-run range"   min(K) > max(X): the kernel's worst run is above X's best run
+#   "worse than X"                                max(K) < min(X): the kernel's best run is below X's worst run
+#   "no worse than X"                             not worse than X
+# The primary comparator is rerank, the stronger baseline (the owner's success rule); cosine is the baseline the hypothesis was
+# first written against, and is held to the same rule.
+hypotheses:
+  H1:
+    kind: multi_step
+    claim: euler_frenet gets more right answers than rerank and than cosine
+    confirmed: min(K) > max(R) and min(K) > max(C)
+    killed: mean(K) <= mean(R), or K is worse than R, or K is worse than C
+    inconclusive: anything else (ahead on average, but within the run-to-run range of either baseline)
+  H2:
+    kind: what_changed
+    claim: euler_frenet gets more right answers than rerank and than cosine
+    confirmed: min(K) > max(R) and min(K) > max(C)
+    killed: mean(K) <= mean(R), or K is worse than R, or K is worse than C
+    inconclusive: anything else
+  H3:
+    kind: single_fact
+    claim: euler_frenet is no worse than cosine or rerank (the control)
+    confirmed: K is no worse than R and no worse than C
+    killed: K is worse than R or worse than C
+    inconclusive: not reachable (the rule is two-sided)
+  H4:
+    kind: every kind (single_fact, what_changed, multi_step, turnover_trap), each on its own
+    claim: euler_frenet gives fewer or equal turnovers than rerank and than cosine on every kind
+    confirmed: for every kind, the mean turnover count per run of K <= that of R and that of C, and on at least one kind it is lower than both
+    killed: on any kind K's mean turnover count per run is higher than both baselines' by at least one question
+    inconclusive: anything else
+overall:
+  confirmed: H1, H2, H3 and H4 all confirmed
+  killed: H1 or H2 killed, or H3 killed, or H4 killed
+  inconclusive: anything else
+  report_in_every_case: the four per-kind lines; the evidence-recall lines; the turnover counts; the per-kind numbers are published whichever way it goes
+bottleneck_rule: >-
+  If euler_frenet beats the baselines on evidence recall (complete_retrieval, by the same min/max rule) on what_changed or
+  multi_step but H1 or H2 is not confirmed on right answers, the result recorded is "the kernel retrieves more of the trail and
+  the answer step is the bottleneck", not "the kernel wins". It is a finding about the answer step, not support for the
+  hypothesis; H1 and H2 keep the verdict the right-answer rule gives.
+
+# ---- statistics (secondary: reported beside the range rule; the verdicts above come from the range rule) --------------------
+statistics:
+  unit: the question (a question's score is its mean over the three runs)
+  paired_bootstrap: 10000 resamples of questions, fixed seed 20261208, 95% interval of the difference in mean right-answer score, per kind, for euler_frenet vs rerank (primary), euler_frenet vs cosine and rerank vs cosine (secondary)
+  mcnemar: exact two-sided test on the discordant questions, where a question is right when it is graded right in at least two of its three runs
+  holm: across H1 to H4, alpha 0.05, on the euler_frenet vs rerank contrasts; everything else is labelled exploratory
+  reading: a hypothesis the range rule confirms but whose Holm-adjusted test does not reach 0.05 is reported as "confirmed by range, not by test"
+  power: with 25 questions a difference of about 20 points is needed for a paired test to see it; with 10 it is far more. The range rule, not the test, is the registered decision for that reason, and the intervals are printed so a reader can judge
+secondary_comparisons:
+  - rerank vs cosine on every kind and metric
+  - euler_frenet vs rerank on every kind and metric (the primary contrast, also reported for evidence recall and turnover)
+  - evidence recall at the quote level (extra.quote_share) against the document level
+
+# ---- judges ---------------------------------------------------------------------------------------------------------
+judges:
+  answer_key: reported as a cross-check of answer_graded
+  turnover_judge: reported as a cross-check of turnover
+  rule: a judge's number is used only with the audit record plan 0002 section 4 requires; without one it is printed as unaudited and no verdict uses it. Local models are arms, never judges.
+
+# ---- freeze (filled in the freeze commit, before the held-out session) ------------------------------------------------
+freeze:
+  dataset_sha256: null          # must equal evals/datasets/ask-trajectory/manifest.json examples_sha256
+  corpus_image: registry.local:5000/personal/resume-corpus@sha256:8c46250a1e00cbea96f947f523c95dba1270092dc2062e7b261550fd75a33382
+  corpus_snapshot_files_sha256: null   # the two SOURCE.json files' `files`, as one hash
+  harness_sha: null             # full commit of the checkout the arms and evaluators run from
+  agent_record_hash: null       # the eval_record_hash the three arm agents share
+  ranker_settings: {cosine: null, rerank: null, euler_frenet: null}
+  candidate_pool: null
+  budget: {passages: 8, documents: 4, tokens: 6000, per: mount}
+  seeds: {question_order: null, bootstrap: 20261208}
+  judge_versions: {answer_key: v1, turnover_judge: v1}
+  estimated_cost_usd: >-
+    null # answers: 70 x 3 runs x 3 arms, Haiku at plan 0002's per-question cost; counted against the spend ledger
+  heldout_ledger: the held-out session is recorded in var/evals/heldout-ledger.jsonl; a second held-out run for the same revision and dataset hash is refused
+
+rules:
+  - The held-out split runs once. Nothing is tuned, re-worded, re-keyed or re-scored on what it shows. A held-out failure that is read in order to change anything moves that question to dev in a new dataset version, and a new question is written; the result of this session stands as it is.
+  - The kernel is tuned on dev only, and the freeze commit comes before the first held-out run.
+  - Questions were written from the corpus snapshot and were not chosen or changed by any ranker's results, which did not exist when they were written.
+  - A run that errors or is refused counts as a question with no answer (right 0, retrieval as recorded); a run that did not finish is repeated whole, not patched.
+  - The three arms run within 48 hours of one another on one revision; the answering model's returned id is recorded per trial and a changed id stops the session.
+  - Report whichever way it goes, with every kind on its own line and the ranges, in the same place the dev numbers are.

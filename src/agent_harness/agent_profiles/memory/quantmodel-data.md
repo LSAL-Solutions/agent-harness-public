@@ -1,0 +1,3 @@
+# Scientific data plane context
+
+`/home/leoc619/quantmodel-data` is an external data plane, not a Git application repository. It contains raw, canonical, derived, experimental, runtime, model, cache and reproduction artifacts. Quantmodel code and provider contracts define admission and interpretation. Keep bytes, manifests, receipts and run state with their owners; memory carries bounded references. Raw data, experiments and canonical products have different authority. Existence, size or a digest alone cannot establish freshness or scientific validity. Read `/memories/project/context.md` for source and provenance requirements. Do not put agent documentation inside canonical or raw datasets.

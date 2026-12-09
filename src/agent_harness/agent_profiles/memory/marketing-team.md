@@ -1,0 +1,3 @@
+# Shared campaign memory
+
+The director and specialists share campaign briefs, source indexes, approved claim references, draft decisions, asset manifests and measured lessons here. Use a campaign id and product id on every file. Keep `/memories/team/AGENTS.md` a short index; put detailed research and drafts in campaign files. A review records evidence and a decision, not publishing permission. Publication receipts and analytics are added only after actual tool results. Do not store personal leads, credentials, household context or private visitor conversations in shared files. Nothing has been published or measured by this seed.

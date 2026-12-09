@@ -1,0 +1,3 @@
+# Quantmodel context
+
+`/home/leoc619/quantmodel` is the clean source authority for sport-generic canonical data, lineage, storage, cluster runtime and NFL semantic contracts. Scientific data is external to Git. Reproducible execution binds the exact code commit, provider registry digest, provider manifest/content-part digests and runtime configuration digest. UI repositories consume these contracts. Neural/model recurrent memory is scientific state and is distinct from this agent's conversational memory. Agent notes do not certify data, model correctness, calibration or native execution. Read `/memories/project/context.md` for source owners and operating needs.

@@ -1,0 +1,97 @@
+{
+  "schema": "axis.study-guide/v1",
+  "id": "w42-water-cycle-week",
+  "title": "Week of Oct 12: Water Cycle",
+  "subtitle": "The water cycle and this week’s -ight words.",
+  "subject": "Science",
+  "week": "2026-W42",
+  "due": "2026-10-16",
+  "createdAt": "2026-10-11T18:00:00Z",
+  "author": "Mom",
+  "source": "Written by nemotron-3-nano-omni from a photo of a class newsletter",
+  "directions": ["Spelling test on Friday.", "Tap the speaker to hear each word."],
+  "images": {
+    "photo-1": {"src": "images/photo-1-1791748800000.jpg", "slot": "photo", "caption": "Photo 1", "alt": "Page 1 of the class newsletter"}
+  },
+  "sections": [
+    {
+      "id": "learn",
+      "kind": "learn",
+      "kicker": "Part 1",
+      "title": "Learn it",
+      "questions": [
+        {
+          "id": "q1",
+          "number": "1",
+          "title": "The water cycle",
+          "parts": [
+            {"id": "q1.evaporation", "type": "note", "tone": "remember", "prompt": "**Evaporation**: the sun warms water and it rises as vapor."},
+            {"id": "q1.condensation", "type": "note", "tone": "remember", "prompt": "**Condensation**: vapor cools into drops and makes clouds."},
+            {"id": "q1.precipitation", "type": "note", "tone": "remember", "prompt": "**Precipitation**: drops get heavy and fall as rain or snow."}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "kind": "practice",
+      "kicker": "Part 2",
+      "title": "Practice",
+      "questions": [
+        {
+          "id": "q2",
+          "number": "2",
+          "title": "In order",
+          "parts": [
+            {"id": "q2.a", "type": "list", "count": 3, "prompt": "Write the three steps in order.", "key": "evaporation, condensation, precipitation"}
+          ]
+        },
+        {
+          "id": "q3",
+          "number": "3",
+          "title": "Clouds",
+          "parts": [
+            {"id": "q3.a", "type": "text", "lines": 2, "prompt": "How does a **cloud** form?", "key": "Water vapor cools and condenses into tiny drops."},
+            {"id": "q3.because", "type": "text", "style": "because", "lines": 2, "prompt": "I know because…"}
+          ]
+        },
+        {
+          "id": "q4",
+          "number": "4",
+          "title": "Words to know",
+          "parts": [
+            {"id": "q4.a", "type": "fill", "prompt": "A puddle drying in the sun is {{blank}}.", "key": "evaporation"},
+            {"id": "q4.b", "type": "fill", "prompt": "Drops on a cold glass are {{blank}}.", "key": "condensation"}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "spelling",
+      "kind": "practice",
+      "kicker": "Spelling",
+      "title": "This week’s words",
+      "questions": [
+        {
+          "id": "q5",
+          "number": "5",
+          "title": "Spelling test",
+          "parts": [
+            {
+              "id": "q5.words",
+              "type": "spell",
+              "prompt": "Listen to each word, then spell it.",
+              "words": [
+                {"word": "light", "sentence": "Turn on the light so we can read."},
+                {"word": "night", "sentence": "Owls hunt at night."},
+                {"word": "bright", "sentence": "The sun is bright today."},
+                {"word": "flight", "sentence": "Our flight leaves in the morning."}
+              ]
+            },
+            {"id": "q5.use", "type": "text", "lines": 2, "prompt": "Use two of your words in one sentence."}
+          ]
+        }
+      ]
+    }
+  ]
+}

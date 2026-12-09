@@ -1,0 +1,3 @@
+# Marketing context
+
+The marketing team develops research, positioning, campaigns, copy, real product captures, claim reviews and measurement for the five named platforms. Each campaign names one product, audience, evidence set, channel, objective and call to action. Business and family memory remain separate. Quantlay content preserves its no-picks posture and scientific scope; technical platforms use evidence-led demonstrations rather than unverified performance claims. Detailed product positioning and dated external research are in `/memories/project/context.md`. Initial campaign proposals are in `/memories/project/launch-campaign.md`. Campaign decisions and experiment lessons belong in shared team files. Draft creation is not publication.

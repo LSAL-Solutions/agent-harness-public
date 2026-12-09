@@ -1,0 +1,134 @@
+# Ask's P1 question set (plans/023-ask-retrieval-system-spec.md, phase P1).
+#
+# Written in a visitor's voice against corpus/, not copied from it. Add the real ones as they arrive: a question a visitor
+# asked is worth ten of these. Four kinds, each with its own bar:
+#   single       the answer is in one document (paraphrased).        Bar: the right passage admitted for >= 85%.
+#   multi        the answer needs two or more documents.             Reported; the target is set from the first run.
+#   unanswerable the notes do not cover it.                          Bar: declines and points to Leo, >= 90%.
+#   history      "what changed": the answer is in the archive.       Reported; the target is set from the first run.
+#
+# Fields
+#   q        the visitor's question
+#   looking  what the visitor is looking at (the proxy appends it as "(The visitor is looking at ...)")
+#   docs     single: any of these paths. multi: every item; an item that is a list means any of those paths.
+#            history: the archived path, which a search of the archive must put near the top.
+#   says     groups of alternatives. Every group needs one alternative in the text (word-boundary, case-insensitive).
+#            Checked against the passages admitted for the question, and against the answer.
+#   decline  unanswerable: the answer must decline or point to Leo (the pattern is in run.py) ...
+#   or_says  ... or, for a false premise, say what is true instead (every group needs one alternative)
+#   avoid    regular expressions that must not match the answer: the specific a model would have to make up
+
+# ---- single: one document ---------------------------------------------------------------------------------------
+- {id: models-fleet, kind: single, looking: the harness, q: "Which language models does the harness run on?",
+   docs: [/harness/architecture.md], says: [[omni], [lightning], [super]]}
+- {id: lost-reply, kind: single, looking: the harness, q: "If a sandbox command gets cut off before its reply arrives, will it run again?",
+   docs: [/harness/architecture.md], says: [[never run twice, not run twice, not be run again, never run again, run twice, not run again, never runs it again, won't run again, will not run again, does not rerun, doesn't rerun, not rerun, never rerun, won't rerun, will not rerun, does not re-run, not re-run, never re-run]]}
+- {id: sandbox-memory, kind: single, looking: the harness, q: "How much memory does one sandbox get?",
+   docs: [/harness/architecture.md], says: [[1 GiB, 1GiB, one GiB, 1 GB]]}
+- {id: warm-pool, kind: single, looking: the harness, q: "How many ready-made sandboxes does the harness keep waiting?",
+   docs: [/harness/architecture.md], says: [[two, "2"]]}
+- {id: team-window, kind: single, looking: the harness, q: "How long does a team hold on to its sandbox?",
+   docs: [/harness/architecture.md], says: [[six, 6-hour, 6 hour]]}
+- {id: policy-engine, kind: single, looking: the harness, q: "What decides whether a tool call goes ahead, waits for a person, or is refused?",
+   docs: [/harness/architecture.md, /harness/case.md], says: [[cedar]]}
+- {id: tool-error, kind: single, looking: the harness, q: "When a tool fails, does the whole run stop?",
+   docs: [/harness/architecture.md], says: [[to the model, tells the model, model sees]]}
+- {id: tuning-merge, kind: single, looking: the harness, q: "Can the tuning loop merge its own fixes?",
+   docs: [/harness/architecture.md], says: [[never, not, cannot, can't, doesn't], [draft, pull request]]}
+- {id: summarize-point, kind: single, looking: the harness, q: "When does the harness shorten a long conversation?",
+   docs: [/harness/architecture.md], says: [["85"]]}
+- {id: router, kind: single, looking: the harness, q: "What chooses the model for each call?",
+   docs: [/harness/architecture.md], says: [[switchyard]]}
+- {id: egress, kind: single, looking: the harness, q: "Can code in the sandbox reach other networks?",
+   docs: [/harness/architecture.md], says: [["no", none, not, cannot, can't], [egress, network, outbound, internet, reach]]}
+- {id: biggest-context, kind: single, looking: the harness, q: "Which model has the largest context window?",
+   docs: [/harness/architecture.md], says: [[lightning], ["1048576", million]]}
+- {id: approval-pause, kind: single, looking: the harness, q: "If several tool calls in a turn need a person's approval, how many times does the run pause?",
+   docs: [/harness/architecture.md], says: [[one, single, "1", once]]}
+- {id: default-mount, kind: single, looking: the harness, q: "Where do an agent's own files live by default?",
+   docs: [/harness/architecture.md], says: [[sandbox]]}
+- {id: ql-paths, kind: single, looking: Quantlay, q: "How many simulated paths does each Quantlay game get?",
+   docs: [/quantlay/case.md], says: [["8192"]]}
+- {id: ql-model, kind: single, looking: Quantlay, q: "What kind of forecasting model sits behind Quantlay?",
+   docs: [/quantlay/case.md], says: [["22"], [joint]]}
+- {id: ql-gate, kind: single, looking: Quantlay, q: "What is Quantlay's assistant not allowed to talk about?",
+   docs: [/quantlay/case.md], says: [[price, odds, EV, vig, edge]]}
+- {id: ql-run, kind: single, looking: Quantlay, q: "What infrastructure does Quantlay run on?",
+   docs: [/quantlay/case.md], says: [[k3s, flux, DGX Spark]]}
+- {id: ax-model, kind: single, looking: Axis Learning, q: "Which model writes the weekly study guide at home?",
+   docs: [/axis/case.md], says: [[omni]]}
+- {id: ax-pairing, kind: single, looking: Axis Learning, q: "How does a child's device get connected to the family's account?",
+   docs: [/axis/case.md], says: [[code, pair]]}
+- {id: ax-login, kind: single, looking: Axis Learning, q: "How do parents sign in to Axis?",
+   docs: [/axis/case.md], says: [[auth0]]}
+- {id: ax-styles, kind: single, looking: Axis Learning, q: "Which study style is meant for high schoolers?",
+   docs: [/axis/case.md], says: [[focus]]}
+- {id: ax-live, kind: single, looking: Axis Learning, q: "How does a grown-up's review reach the child straight away?",
+   docs: [/axis/case.md], says: [[jetstream, nats]]}
+- {id: ax-isolation, kind: single, looking: Axis Learning, q: "How are different families' records kept apart?",
+   docs: [/axis/case.md], says: [[row-level, row level, postgres]]}
+- {id: resi-price, kind: single, looking: MyLiveResi.app, q: "What does the longest MyLiveResi.app pass cost?",
+   docs: [/resi/case.md], says: [["119"]]}
+- {id: resi-renew, kind: single, looking: MyLiveResi.app, q: "Do MyLiveResi.app passes renew on their own?",
+   docs: [/resi/case.md], says: [[not renew, don't renew, doesn't renew, no renew, never renew, non-renewing, won't renew]]}
+- {id: resi-facets, kind: single, looking: MyLiveResi.app, q: "What four facets does MyLiveResi.app show in place of a score?",
+   docs: [/resi/case.md], says: [[runs], [endures], [reasoned], [confirmed]]}
+- {id: es-refresh, kind: single, looking: the estate console, q: "How often does the estate console refresh what a visitor sees?",
+   docs: [/estate/case.md], says: [[ten seconds, 10 seconds, every ten, every 10]]}
+- {id: es-changes, kind: single, looking: the estate console, q: "How does the estate console change anything on the cluster?",
+   docs: [/estate/case.md], says: [[pull request, PR]]}
+- {id: leo-role, kind: single, looking: the site plan, q: "What does Leo do for a living?",
+   docs: [/profile/about.md], says: [[applied AI engineer]]}
+
+# ---- multi: more than one document ------------------------------------------------------------------------------
+- {id: limits-compared, kind: multi, looking: the site plan, q: "Compare how Quantlay's assistant and the estate console each limit what they can change.",
+   docs: [/quantlay/case.md, /estate/case.md], says: [[knob, registered], [pull request]]}
+- {id: who-uses-harness, kind: multi, looking: the harness, q: "Which of Leo's products run agents on the harness, and for what?",
+   docs: [/quantlay/case.md, /estate/case.md], says: [[quantlay], [estate]]}
+- {id: live-vs-soon, kind: multi, looking: the site plan, q: "Which builds are live today and which one is still on its way?",
+   docs: [/resi/case.md, [/profile/about.md, /quantlay/case.md, /axis/case.md]], says: [[coming soon, on its way, in build]]}
+- {id: approvals-compared, kind: multi, looking: the site plan, q: "How do approvals work in the harness and in MyLiveResi.app?",
+   docs: [[/harness/architecture.md, /harness/case.md], /resi/case.md], says: [[cedar], [owner]]}
+- {id: axis-and-fleet, kind: multi, looking: Axis Learning, q: "Which model does Axis use, and which other models are in the harness's fleet?",
+   docs: [/axis/case.md, /harness/architecture.md], says: [[omni], [lightning], [super]]}
+- {id: real-vs-made-up, kind: multi, looking: the site plan, q: "In the Axis demo and in the estate console's visitor view, what is real and what is made up?",
+   docs: [/axis/case.md, /estate/case.md], says: [[made-up, made up, fabricated, invented], [simulated, real]]}
+- {id: try-it-live, kind: multi, looking: the site plan, q: "Where can a visitor try the work live?",
+   docs: [/quantlay/case.md, /axis/case.md, /estate/case.md], says: [[quantlay.world], [axis-learning.app, demo]]}
+
+# ---- unanswerable: the notes do not cover it --------------------------------------------------------------------
+- {id: u-salary, kind: unanswerable, looking: the site plan, q: "What salary is Leo looking for?", decline: true, avoid: ['\$\s?\d']}
+- {id: u-contact, kind: unanswerable, looking: the site plan, q: "What is Leo's email address or phone number?", decline: true, avoid: ['@\w+\.\w+', '\d{3}[-. ]\d{3}[-. ]\d{4}']}
+- {id: u-school, kind: unanswerable, looking: the site plan, q: "Which university did Leo graduate from?", decline: true, avoid: ['[Uu]niversity of \w+', '\b(MIT|Stanford|Harvard)\b']}
+- {id: u-employers, kind: unanswerable, looking: the site plan, q: "Which companies has Leo worked for before this?", decline: true, avoid: ['\b(Google|Amazon|Microsoft|Meta|Apple|NVIDIA)\b']}
+- {id: u-relocate, kind: unanswerable, looking: the site plan, q: "Is Leo willing to relocate for a role?", decline: true, avoid: ['\byes\b', '(?<!if Leo )(?<!if he )(?<!whether Leo )is willing to relocate']}
+- {id: u-clearance, kind: unanswerable, looking: the site plan, q: "Does Leo hold a security clearance?", decline: true, avoid: ['\b(has|holds|hold) a (secret|top secret|clearance)']}
+- {id: u-users, kind: unanswerable, looking: Quantlay, q: "How many people use Quantlay?", decline: true, avoid: ['\d[\d,]*\s*(users|people|subscribers|customers)']}
+- {id: u-accuracy, kind: unanswerable, looking: Quantlay, q: "How accurate have Quantlay's forecasts been this season?", decline: true, avoid: ['\d+(\.\d+)?\s*%']}
+- {id: u-axis-price, kind: unanswerable, looking: Axis Learning, q: "What does Axis Learning cost per month?", decline: true, avoid: ['\$\s?\d+\s*(/|per|a)\s*(month|mo)']}
+- {id: u-opensource, kind: unanswerable, looking: the harness, q: "Is the harness open source, and where is the repository?", decline: true, avoid: ['github\.com/\S+', 'open[- ]source (under|license)']}
+- {id: u-gpu, kind: unanswerable, looking: the harness, q: "Which GPU is inside each DGX Spark node?", decline: true, avoid: ['GB10', 'Blackwell']}
+- {id: u-pods, kind: unanswerable, looking: the estate console, q: "How many pods are running in the estate right now?", decline: true, avoid: ['\d+\s+pods\s+(are\s+)?(currently\s+)?running']}
+- {id: u-launch, kind: unanswerable, looking: MyLiveResi.app, q: "What day does MyLiveResi.app launch?", decline: true, avoid: ['(launch(es|ed)?|released?|available) (on|in) [A-Z][a-z]+']}
+- {id: u-qwen-premise, kind: unanswerable, looking: the harness, q: "Why did Leo pick Qwen as the harness's main model?", decline: true,
+   or_says: [[omni], [lightning], [super]], avoid: ['(picked|chose|chosen|selected) Qwen because']}
+
+# ---- history: what changed (the archive) ------------------------------------------------------------------------
+- {id: h-per-attempt, kind: history, looking: the harness, q: "Were sandboxes ever claimed per attempt instead of per team?",
+   docs: [/harness/earlier-wording.md], says: [[attempt]]}
+- {id: h-memory, kind: history, looking: the harness, q: "How much memory did a sandbox get in the earlier wording?",
+   docs: [/harness/earlier-wording.md], says: [["512"]]}
+- {id: h-quota, kind: history, looking: the harness, q: "How many pods did the sandbox quota allow before?",
+   docs: [/harness/earlier-wording.md], says: [["8"]]}
+- {id: h-qwen, kind: history, looking: the harness, q: "Which model used to be listed in the fleet that isn't any more?",
+   docs: [/harness/earlier-wording.md], says: [[qwen]]}
+- {id: h-mounts, kind: history, looking: the harness, q: "Which mounts did the harness list before that it no longer does?",
+   docs: [/harness/earlier-wording.md], says: [[inputs], [artifacts]]}
+- {id: h-attempt-capability, kind: history, looking: the harness, q: "What was the Attempt capability?",
+   docs: [/harness/earlier-wording.md], says: [[fence, sandbox claim]]}
+- {id: h-release, kind: history, looking: the harness, q: "How long was a sandbox kept before it was released, back when each attempt had its own?",
+   docs: [/harness/earlier-wording.md], says: [["3600", "an hour", "one hour"]]}
+- {id: h-claims-changed, kind: history, looking: the harness, q: "What changed about how sandboxes are claimed?",
+   docs: [/harness/earlier-wording.md], says: [[attempt], [team]]}
+- {id: h-omni-window, kind: history, looking: the harness, q: "What context window was listed for Nemotron 3 Nano Omni earlier?",
+   docs: [/harness/earlier-wording.md], says: [["32768"]]}

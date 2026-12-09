@@ -1,0 +1,99 @@
+{
+  "contract_id": "axis-learning.check",
+  "reply_slot": "completeness",
+  "margin_floor": 2.5,
+  "mass_floor": 0.013,
+  "slots": [
+    {
+      "name": "completeness",
+      "cue": "Completeness (complete, partial or missing):",
+      "choices": [
+        [
+          "complete",
+          " complete"
+        ],
+        [
+          "partial",
+          " partial"
+        ],
+        [
+          "missing",
+          " missing"
+        ]
+      ]
+    },
+    {
+      "name": "understanding",
+      "cue": "\nShows she understands (yes, partly or no):",
+      "choices": [
+        [
+          "yes",
+          " yes"
+        ],
+        [
+          "partly",
+          " partly"
+        ],
+        [
+          "no",
+          " no"
+        ]
+      ]
+    },
+    {
+      "name": "own_words",
+      "cue": "\nIn her own words for her grade (yes or no):",
+      "choices": [
+        [
+          "yes",
+          " yes"
+        ],
+        [
+          "no",
+          " no"
+        ]
+      ]
+    }
+  ],
+  "replies": {
+    "complete": {
+      "body": {
+        "completeness": {
+          "$cell": "completeness"
+        },
+        "understanding": {
+          "$cell": "understanding"
+        },
+        "own_words": {
+          "$cell": "own_words"
+        }
+      }
+    },
+    "partial": {
+      "body": {
+        "completeness": {
+          "$cell": "completeness"
+        },
+        "understanding": {
+          "$cell": "understanding"
+        },
+        "own_words": {
+          "$cell": "own_words"
+        }
+      }
+    },
+    "missing": {
+      "body": {
+        "completeness": {
+          "$cell": "completeness"
+        },
+        "understanding": {
+          "$cell": "understanding"
+        },
+        "own_words": {
+          "$cell": "own_words"
+        }
+      }
+    }
+  }
+}

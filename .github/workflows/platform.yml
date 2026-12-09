@@ -1,0 +1,85 @@
+# Every pull request and every push to development or main runs the suite on the cluster's own runners (ARC scale
+# set "agent-harness", spark1/spark3; quantlay-infra platform/arc/runner-agent-harness.values.yaml). Work lands on
+# development; a pull request from development to main releases it. Only a push to main builds the platform image
+# with the shared buildkitd and commits its digest to quantlay-infra platform/agent-harness/kustomization.yaml
+# (ci/promote.py); Flux applies it. Nothing is built or pushed by hand.
+name: platform
+
+on:
+  pull_request:
+    branches: [development, main]
+  push:
+    branches: [development, main]
+  workflow_dispatch: {}   # Actions tab → Run workflow (on main: build and promote)
+
+concurrency:
+  group: platform-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+env:
+  PLATFORM_IMAGE: registry.local:5000/agent-harness/platform
+  OVERLAY: platform/agent-harness/kustomization.yaml
+  BUILDKIT_HOST: tcp://buildkitd.arc-runners.svc.cluster.local:1234
+
+jobs:
+  pytest:
+    runs-on: agent-harness
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: true    # the vendored skill library: src/agent_harness/skills/nvidia = NVIDIA/skills
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      # The skill libraries' Node scripts (make-video): `node --check` and an offline import, with Node's own
+      # proxy support (NODE_USE_ENV_PROXY) holding them to no network.
+      # Pinned: on 2026-11-30 lts/* resolved to Node 26.13.1, whose binary exits 127 on the cluster's arm64 runners
+      # (the last green runs, 2026-10-29, had the LTS before it).
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "24"
+      # read_documents' Word and PowerPoint tests need LibreOffice's Writer and Impress (the platform image has them);
+      # without them, those tests say so and skip.
+      - name: LibreOffice
+        run: |
+          (sudo apt-get update -qq && sudo apt-get install -y -qq --no-install-recommends libreoffice-writer-nogui \
+             libreoffice-impress-nogui) || echo "LibreOffice isn't installed: the Word and PowerPoint tests skip"
+      - name: Dependencies
+        run: python -m pip install --disable-pip-version-check -q -e ".[dev,postgres,langgraph,langgraph-postgres,deepagents,openai,anthropic,platform,switchyard,mcp,nvidia,tensors,retriever,sandbox]"
+      - name: Tests (SQLite; the PostgreSQL variants need HARNESS_TEST_POSTGRES_DSN)
+        run: python -m pytest -q
+
+  images:
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    needs: pytest
+    runs-on: agent-harness
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: true    # the image ships the vendored NVIDIA skills
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Tools (BuildKit's client and PyJWT; the plain runner image has neither)
+        run: |
+          curl -fsSL https://github.com/moby/buildkit/releases/download/v0.25.1/buildkit-v0.25.1.linux-arm64.tar.gz | tar -xz -C "$RUNNER_TEMP" bin/buildctl
+          echo "$RUNNER_TEMP/bin" >> "$GITHUB_PATH"
+          python -m pip install --disable-pip-version-check -q "pyjwt[crypto]"
+      - name: Platform image
+        id: platform
+        run: |
+          buildctl build --frontend dockerfile.v0 --local context=. --local dockerfile=deploy/platform --opt filename=Dockerfile \
+            --opt build-arg:REVISION=${{ github.sha }} \
+            --output type=image,name=${PLATFORM_IMAGE}:${{ github.sha }},push=true,registry.insecure=true \
+            --metadata-file platform.json
+          echo "digest=$(python -c "import json;print(json.load(open('platform.json'))['containerimage.digest'])")" >> "$GITHUB_OUTPUT"
+      - name: Promote to the platform
+        run: |
+          TREE=$(git rev-parse HEAD^{tree})
+          python ci/promote.py --app agent-harness --image "$PLATFORM_IMAGE" --env shared --overlay "$OVERLAY" \
+            --digest ${{ steps.platform.outputs.digest }} --tree "$TREE"

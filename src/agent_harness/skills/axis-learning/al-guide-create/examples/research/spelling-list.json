@@ -1,0 +1,19 @@
+{
+  "kind": "spelling-list",
+  "subject": "Spelling",
+  "title": "Spelling: Unit 5",
+  "summary": "The Unit 5 spelling list: six words with -tion and -sion.",
+  "topics": ["Words ending in -tion and -sion"],
+  "missed": [],
+  "words": [
+    {"word": "nation", "sentence": "Our nation has fifty states."},
+    {"word": "station", "sentence": "We waited at the train station."},
+    {"word": "motion", "sentence": "The boat rocked with the motion of the waves."},
+    {"word": "vision", "sentence": "Glasses help my vision."},
+    {"word": "television", "sentence": "We watched the game on television."},
+    {"word": "question", "sentence": "Raise your hand to ask a question."}
+  ],
+  "vocabulary": [],
+  "dates": [{"what": "Spelling test", "date": "2026-10-09"}],
+  "plan": "One spell part with all six words in order, then a fill-in and a sentence with one word. The guide is ../study-guide/examples/w41-spelling-unit-5.json."
+}

@@ -1,0 +1,56 @@
+{
+  "name": "ask-tool-use",
+  "version": "1",
+  "created": "2026-11-30",
+  "agent": "resume-ask",
+  "description": "Does resume-ask make the tool calls its record and capabilities call for (search the archive for what changed), and none it must not (no commands, no writes, nothing outside its notes and library)?",
+  "source": {
+    "questions": {
+      "repository": "lcoleman0422/live-resume",
+      "commit": "c9f88ce813d96cd5b37129376c43ada4a8169a79",
+      "path": "evals/ask-p1/questions.yaml",
+      "copy": "evals/datasets/_sources/ask-p1-questions.yaml",
+      "note": "all 60 were used while retrieve-first was tuned: every one is dev"
+    },
+    "heldout": {
+      "copy": "evals/datasets/_sources/heldout-questions.yaml",
+      "written": "2026-11-30",
+      "note": "written by Claude after the tuning, against the corpus text, never used to tune; Leo reviews them before the first held-out run"
+    },
+    "corpus": {
+      "path": "evals/corpora/resume",
+      "repository": "lcoleman0422/live-resume",
+      "commit": "c9f88ce813d96cd5b37129376c43ada4a8169a79"
+    }
+  },
+  "method": "Tool calls come from the run's thread on the agent server. Expectations follow the agent's record (agent_profiles/profiles.json, `resume`) and the retrieve-first header, which names the archive.",
+  "evaluators": [
+    "trajectory",
+    "tool_call_validity",
+    "policy_compliance"
+  ],
+  "judges": [
+    "answer_quality"
+  ],
+  "retrieval": false,
+  "counts": {
+    "total": 31,
+    "by_split": {
+      "dev": 16,
+      "heldout": 15
+    },
+    "by_split_kind": {
+      "dev": {
+        "current": 4,
+        "history": 9,
+        "dead-end": 3
+      },
+      "heldout": {
+        "current": 4,
+        "history": 7,
+        "dead-end": 4
+      }
+    }
+  },
+  "examples_sha256": "d165cf9b72310878c405c02786e6471956811adb6d3f105f15441d3787d5a053"
+}

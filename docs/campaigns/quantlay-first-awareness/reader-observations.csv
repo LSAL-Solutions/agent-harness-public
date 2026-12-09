@@ -1,0 +1,13 @@
+participant_id,eligible,consent,mode,headline_order,headline_a_expectation,headline_a_code,headline_b_expectation,headline_b_code,preferred_headline,preference_reason,shared_body_inspection_understood,saved_label_understood,view_offered,game_opened,condition_inspected,source_date_identified,uncertainty_scope_identified,success_event,assistance,short_note,asset_revision,observed_at
+P01,,,,AB,,,,,,,,,,,,,,,,,r01,
+P02,,,,BA,,,,,,,,,,,,,,,,,r01,
+P03,,,,AB,,,,,,,,,,,,,,,,,r01,
+P04,,,,BA,,,,,,,,,,,,,,,,,r01,
+P05,,,,AB,,,,,,,,,,,,,,,,,r01,
+P06,,,,BA,,,,,,,,,,,,,,,,,r01,
+P07,,,,AB,,,,,,,,,,,,,,,,,r01,
+P08,,,,BA,,,,,,,,,,,,,,,,,r01,
+P09,,,,AB,,,,,,,,,,,,,,,,,r01,
+P10,,,,BA,,,,,,,,,,,,,,,,,r01,
+P11,,,,AB,,,,,,,,,,,,,,,,,r01,
+P12,,,,BA,,,,,,,,,,,,,,,,,r01,

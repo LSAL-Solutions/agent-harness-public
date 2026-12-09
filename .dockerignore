@@ -1,0 +1,26 @@
+.git
+.venv
+var
+tests
+# eval datasets hold the expected answers: never in an image an agent runs from (docs/EVALS.md)
+evals
+docs/*
+!docs/THIRD_PARTY_NOTICES.md
+__pycache__
+**/__pycache__
+*.pyc
+**/*.pyc
+.env
+*.env
+.pytest_cache
+# The vendored NVIDIA/skills submodule: the image takes its skills and licenses, not its docs site, plugin
+# packaging or CI (src/agent_harness/skills/nvidia; scripts/skill_libraries.py vendored)
+src/agent_harness/skills/nvidia/*
+!src/agent_harness/skills/nvidia/skills
+!src/agent_harness/skills/nvidia/LICENSE-APACHE
+!src/agent_harness/skills/nvidia/LICENSE-CC-BY-4.0
+# The vendored fluxcd/agent-skills submodule, the same way: its skills and license only (src/agent_harness/skills/flux)
+src/agent_harness/skills/flux/*
+!src/agent_harness/skills/flux/skills
+!src/agent_harness/skills/flux/LICENSE
+**/.git

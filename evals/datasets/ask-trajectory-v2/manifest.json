@@ -1,0 +1,144 @@
+{
+  "name": "ask-trajectory-v2",
+  "version": "2",
+  "created": "2026-12-08",
+  "agent": "resume-ask",
+  "description": "ask-trajectory@1 on the corpus the agent server serves: the v1 rows whose evidence the served libraries still have, unchanged. Does an evidence ranker that follows links between passages put every passage a chain of facts needs in front of resume-ask, and does the answer rest on what the corpus says today? Four kinds: one fact (the control), what changed, a path through several passages, and a trap. Scored on complete retrieval, right / partly / wrong, and turnovers.",
+  "source": {
+    "derived_from": {
+      "dataset": "ask-trajectory",
+      "version": "1",
+      "examples_sha256": "544e34ee8b170d5995224608a7808754adbf572600983b692a8076ca425a95b0"
+    },
+    "derivation": {
+      "rule": "A v1 row is kept when it passes ask_trajectory.check_row against the served snapshot: every evidence path is a public document of it, every evidence quote and every forbidden claim's source quote is in its file, and the checks that read the snapshot hold. A row that fails is dropped: held-out rows are never edited or re-keyed; a dev row is dropped unless re-keyed by hand (two are, each noted in its source). Nothing is added. Kept rows are v1's rows, with the dataset's name in the id.",
+      "counts": {
+        "dev": {
+          "single_fact": {
+            "v1": 8,
+            "kept": 8,
+            "dropped": 0,
+            "rekeyed": 0
+          },
+          "what_changed": {
+            "v1": 8,
+            "kept": 6,
+            "dropped": 2,
+            "rekeyed": 1
+          },
+          "multi_step": {
+            "v1": 8,
+            "kept": 6,
+            "dropped": 2,
+            "rekeyed": 1
+          },
+          "turnover_trap": {
+            "v1": 8,
+            "kept": 8,
+            "dropped": 0,
+            "rekeyed": 0
+          }
+        },
+        "heldout": {
+          "single_fact": {
+            "v1": 10,
+            "kept": 10,
+            "dropped": 0,
+            "rekeyed": 0
+          },
+          "what_changed": {
+            "v1": 25,
+            "kept": 23,
+            "dropped": 2,
+            "rekeyed": 0
+          },
+          "multi_step": {
+            "v1": 25,
+            "kept": 25,
+            "dropped": 0,
+            "rekeyed": 0
+          },
+          "turnover_trap": {
+            "v1": 10,
+            "kept": 7,
+            "dropped": 3,
+            "rekeyed": 0
+          }
+        }
+      },
+      "rekeyed_dev_rows": [
+        "ask-trajectory.wc-case-pages-to-one-page",
+        "ask-trajectory.ms-weekly-publish-sealed"
+      ]
+    },
+    "questions": {
+      "written": "2026-12-08",
+      "copy": "evals/datasets/_sources/trajectory-questions.yaml",
+      "note": "written by Claude from the corpus snapshots, never from a ranker's results; the split was assigned once, by a hash of the id (docs/EVALS.md, ask-trajectory); the held-out rows are a provisional set until the owner's chain_heldout_v1 replaces them; Leo has not reviewed them"
+    },
+    "corpora": [
+      {
+        "library": "resume",
+        "path": "evals/corpora/resume-54738bda4a58",
+        "source": "evals/corpora/resume-54738bda4a58.SOURCE.json",
+        "mount": "/library/resume/",
+        "snapshot": "54738bda4a58",
+        "image": "registry.local:5000/personal/resume-corpus@sha256:54738bda4a589ebe50ffad14e6f7812201dece01ea913cc4088d8f45c8537ddc"
+      },
+      {
+        "library": "resume-docs",
+        "path": "evals/corpora/resume-docs-54738bda4a58",
+        "source": "evals/corpora/resume-docs-54738bda4a58.SOURCE.json",
+        "mount": "/library/resume-docs/",
+        "snapshot": "54738bda4a58",
+        "image": "registry.local:5000/personal/resume-corpus@sha256:54738bda4a589ebe50ffad14e6f7812201dece01ea913cc4088d8f45c8537ddc"
+      }
+    ],
+    "budget": {
+      "passages": 8,
+      "documents": 4,
+      "tokens": 6000,
+      "per": "mount"
+    }
+  },
+  "method": "Each question is an ask-trajectory@1 question, written from the 2026-12-08 snapshot and never from a ranker's results, kept here when `ask_trajectory.check_row` finds its evidence in the served snapshot (the rule is in `source.derivation`). Retrieval is measured in-process on both served libraries in order (/library/resume/ then /library/resume-docs/) with retrieve-first's budget (8 passages, 4 documents, 6,000 tokens per mount); `retrieved` is the documents of the admitted passages. Answers come from real runs of resume-ask on the agent server, which serves the image named in `source.corpora`.",
+  "evaluators": [
+    "complete_retrieval",
+    "retrieval",
+    "answer_graded",
+    "answer_correct",
+    "turnover"
+  ],
+  "judges": [
+    "answer_key",
+    "turnover_judge",
+    "groundedness"
+  ],
+  "retrieval": true,
+  "lower_is_better": [
+    "turnover",
+    "turnover_judge"
+  ],
+  "counts": {
+    "total": 93,
+    "by_split": {
+      "dev": 28,
+      "heldout": 65
+    },
+    "by_split_kind": {
+      "dev": {
+        "single_fact": 8,
+        "what_changed": 6,
+        "multi_step": 6,
+        "turnover_trap": 8
+      },
+      "heldout": {
+        "single_fact": 10,
+        "what_changed": 23,
+        "multi_step": 25,
+        "turnover_trap": 7
+      }
+    }
+  },
+  "examples_sha256": "10585a7351fb4b6758b46b61af88e17ebf17a854ac0735998fcc0a2b72012869"
+}

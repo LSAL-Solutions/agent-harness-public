@@ -1,0 +1,537 @@
+{
+ "name": "Retrieval (RAG)",
+ "description": "Retrieve-first metrics from the eval runner: in-process (retrieval), over the whole candidate list (retrieval_candidates) and read back from what the served agent gave the model (served_retrieval). See docs/DASHBOARDS.md.",
+ "widgets": [
+  {
+   "name": "Retrieval · In-process metrics by arm and dataset",
+   "description": "",
+   "view": "scores-numeric",
+   "chartType": "PIVOT_TABLE",
+   "dimensions": [
+    {
+     "field": "name"
+    },
+    {
+     "field": "tags"
+    }
+   ],
+   "metrics": [
+    {
+     "measure": "value",
+     "agg": "avg"
+    },
+    {
+     "measure": "count",
+     "agg": "count"
+    }
+   ],
+   "filters": [
+    {
+     "column": "name",
+     "operator": "any of",
+     "type": "stringOptions",
+     "value": [
+      "retrieval.recall_at_1",
+      "retrieval.recall_at_3",
+      "retrieval.recall_at_5",
+      "retrieval.recall_at_8",
+      "retrieval.hit_at_1",
+      "retrieval.hit_at_k",
+      "retrieval.mrr",
+      "retrieval.ndcg_at_k",
+      "retrieval.precision_at_k"
+     ]
+    }
+   ],
+   "chartConfig": {
+    "type": "PIVOT_TABLE",
+    "row_limit": 200,
+    "defaultSort": {
+     "column": "avg_value",
+     "order": "DESC"
+    }
+   },
+   "layout": {
+    "width": 12,
+    "height": 8
+   }
+  },
+  {
+   "name": "Retrieval · Served metrics by arm and dataset",
+   "description": "What the model was actually given, read back from Langfuse after the run.",
+   "view": "scores-numeric",
+   "chartType": "PIVOT_TABLE",
+   "dimensions": [
+    {
+     "field": "name"
+    },
+    {
+     "field": "tags"
+    }
+   ],
+   "metrics": [
+    {
+     "measure": "value",
+     "agg": "avg"
+    },
+    {
+     "measure": "count",
+     "agg": "count"
+    }
+   ],
+   "filters": [
+    {
+     "column": "name",
+     "operator": "any of",
+     "type": "stringOptions",
+     "value": [
+      "served_retrieval.recall_at_1",
+      "served_retrieval.recall_at_3",
+      "served_retrieval.recall_at_5",
+      "served_retrieval.recall_at_8",
+      "served_retrieval.hit_at_1",
+      "served_retrieval.hit_at_k",
+      "served_retrieval.mrr",
+      "served_retrieval.ndcg_at_k",
+      "served_retrieval.precision_at_k"
+     ]
+    }
+   ],
+   "chartConfig": {
+    "type": "PIVOT_TABLE",
+    "row_limit": 200,
+    "defaultSort": {
+     "column": "avg_value",
+     "order": "DESC"
+    }
+   },
+   "layout": {
+    "width": 12,
+    "height": 8
+   }
+  },
+  {
+   "name": "Retrieval · Candidates before the budget cut, by arm and dataset",
+   "description": "The search itself, apart from the budget that cuts it to four documents.",
+   "view": "scores-numeric",
+   "chartType": "PIVOT_TABLE",
+   "dimensions": [
+    {
+     "field": "name"
+    },
+    {
+     "field": "tags"
+    }
+   ],
+   "metrics": [
+    {
+     "measure": "value",
+     "agg": "avg"
+    },
+    {
+     "measure": "count",
+     "agg": "count"
+    }
+   ],
+   "filters": [
+    {
+     "column": "name",
+     "operator": "any of",
+     "type": "stringOptions",
+     "value": [
+      "retrieval_candidates.recall_at_1",
+      "retrieval_candidates.recall_at_3",
+      "retrieval_candidates.recall_at_5",
+      "retrieval_candidates.recall_at_8",
+      "retrieval_candidates.hit_at_1",
+      "retrieval_candidates.hit_at_k",
+      "retrieval_candidates.mrr",
+      "retrieval_candidates.ndcg_at_k",
+      "retrieval_candidates.precision_at_k"
+     ]
+    }
+   ],
+   "chartConfig": {
+    "type": "PIVOT_TABLE",
+    "row_limit": 200,
+    "defaultSort": {
+     "column": "avg_value",
+     "order": "DESC"
+    }
+   },
+   "layout": {
+    "width": 12,
+    "height": 8
+   }
+  },
+  {
+   "name": "Retrieval · recall@5 by arm and dataset",
+   "description": "",
+   "view": "scores-numeric",
+   "chartType": "HORIZONTAL_BAR",
+   "dimensions": [
+    {
+     "field": "tags"
+    }
+   ],
+   "metrics": [
+    {
+     "measure": "value",
+     "agg": "avg"
+    }
+   ],
+   "filters": [
+    {
+     "column": "name",
+     "operator": "=",
+     "type": "string",
+     "value": "retrieval.recall_at_5"
+    }
+   ],
+   "chartConfig": {
+    "type": "HORIZONTAL_BAR",
+    "row_limit": 20
+   },
+   "layout": {
+    "width": 6,
+    "height": 6
+   }
+  },
+  {
+   "name": "Retrieval · hit@1 by arm and dataset",
+   "description": "",
+   "view": "scores-numeric",
+   "chartType": "HORIZONTAL_BAR",
+   "dimensions": [
+    {
+     "field": "tags"
+    }
+   ],
+   "metrics": [
+    {
+     "measure": "value",
+     "agg": "avg"
+    }
+   ],
+   "filters": [
+    {
+     "column": "name",
+     "operator": "=",
+     "type": "string",
+     "value": "retrieval.hit_at_1"
+    }
+   ],
+   "chartConfig": {
+    "type": "HORIZONTAL_BAR",
+    "row_limit": 20
+   },
+   "layout": {
+    "width": 6,
+    "height": 6
+   }
+  },
+  {
+   "name": "Retrieval · MRR by arm and dataset",
+   "description": "",
+   "view": "scores-numeric",
+   "chartType": "HORIZONTAL_BAR",
+   "dimensions": [
+    {
+     "field": "tags"
+    }
+   ],
+   "metrics": [
+    {
+     "measure": "value",
+     "agg": "avg"
+    }
+   ],
+   "filters": [
+    {
+     "column": "name",
+     "operator": "=",
+     "type": "string",
+     "value": "retrieval.mrr"
+    }
+   ],
+   "chartConfig": {
+    "type": "HORIZONTAL_BAR",
+    "row_limit": 20
+   },
+   "layout": {
+    "width": 6,
+    "height": 6
+   }
+  },
+  {
+   "name": "Retrieval · nDCG@k by arm and dataset",
+   "description": "",
+   "view": "scores-numeric",
+   "chartType": "HORIZONTAL_BAR",
+   "dimensions": [
+    {
+     "field": "tags"
+    }
+   ],
+   "metrics": [
+    {
+     "measure": "value",
+     "agg": "avg"
+    }
+   ],
+   "filters": [
+    {
+     "column": "name",
+     "operator": "=",
+     "type": "string",
+     "value": "retrieval.ndcg_at_k"
+    }
+   ],
+   "chartConfig": {
+    "type": "HORIZONTAL_BAR",
+    "row_limit": 20
+   },
+   "layout": {
+    "width": 6,
+    "height": 6
+   }
+  },
+  {
+   "name": "Retrieval · precision@k by arm and dataset",
+   "description": "",
+   "view": "scores-numeric",
+   "chartType": "HORIZONTAL_BAR",
+   "dimensions": [
+    {
+     "field": "tags"
+    }
+   ],
+   "metrics": [
+    {
+     "measure": "value",
+     "agg": "avg"
+    }
+   ],
+   "filters": [
+    {
+     "column": "name",
+     "operator": "=",
+     "type": "string",
+     "value": "retrieval.precision_at_k"
+    }
+   ],
+   "chartConfig": {
+    "type": "HORIZONTAL_BAR",
+    "row_limit": 20
+   },
+   "layout": {
+    "width": 6,
+    "height": 6
+   }
+  },
+  {
+   "name": "Retrieval · recall@k per example, in-process",
+   "description": "The right-most bar is complete retrieval: every group of required documents is in the first k.",
+   "view": "scores-numeric",
+   "chartType": "HISTOGRAM",
+   "dimensions": [],
+   "metrics": [
+    {
+     "measure": "value",
+     "agg": "histogram"
+    }
+   ],
+   "filters": [
+    {
+     "column": "name",
+     "operator": "=",
+     "type": "string",
+     "value": "retrieval.recall_at_k"
+    }
+   ],
+   "chartConfig": {
+    "type": "HISTOGRAM",
+    "bins": 10
+   },
+   "layout": {
+    "width": 6,
+    "height": 6
+   }
+  },
+  {
+   "name": "Retrieval · recall@k per example, served",
+   "description": "",
+   "view": "scores-numeric",
+   "chartType": "HISTOGRAM",
+   "dimensions": [],
+   "metrics": [
+    {
+     "measure": "value",
+     "agg": "histogram"
+    }
+   ],
+   "filters": [
+    {
+     "column": "name",
+     "operator": "=",
+     "type": "string",
+     "value": "served_retrieval.recall_at_k"
+    }
+   ],
+   "chartConfig": {
+    "type": "HISTOGRAM",
+    "bins": 10
+   },
+   "layout": {
+    "width": 6,
+    "height": 6
+   }
+  },
+  {
+   "name": "Retrieval · Examples scored, in-process",
+   "description": "",
+   "view": "scores-numeric",
+   "chartType": "NUMBER",
+   "dimensions": [],
+   "metrics": [
+    {
+     "measure": "count",
+     "agg": "count"
+    }
+   ],
+   "filters": [
+    {
+     "column": "name",
+     "operator": "=",
+     "type": "string",
+     "value": "retrieval.recall_at_k"
+    }
+   ],
+   "layout": {
+    "width": 3,
+    "height": 3
+   }
+  },
+  {
+   "name": "Retrieval · Complete retrievals, in-process (recall@k = 1)",
+   "description": "",
+   "view": "scores-numeric",
+   "chartType": "NUMBER",
+   "dimensions": [],
+   "metrics": [
+    {
+     "measure": "count",
+     "agg": "count"
+    }
+   ],
+   "filters": [
+    {
+     "column": "name",
+     "operator": "=",
+     "type": "string",
+     "value": "retrieval.recall_at_k"
+    },
+    {
+     "column": "value",
+     "operator": "=",
+     "type": "number",
+     "value": 1
+    }
+   ],
+   "layout": {
+    "width": 3,
+    "height": 3
+   }
+  },
+  {
+   "name": "Retrieval · Examples scored, served",
+   "description": "",
+   "view": "scores-numeric",
+   "chartType": "NUMBER",
+   "dimensions": [],
+   "metrics": [
+    {
+     "measure": "count",
+     "agg": "count"
+    }
+   ],
+   "filters": [
+    {
+     "column": "name",
+     "operator": "=",
+     "type": "string",
+     "value": "served_retrieval.recall_at_k"
+    }
+   ],
+   "layout": {
+    "width": 3,
+    "height": 3
+   }
+  },
+  {
+   "name": "Retrieval · Complete retrievals, served (recall@k = 1)",
+   "description": "",
+   "view": "scores-numeric",
+   "chartType": "NUMBER",
+   "dimensions": [],
+   "metrics": [
+    {
+     "measure": "count",
+     "agg": "count"
+    }
+   ],
+   "filters": [
+    {
+     "column": "name",
+     "operator": "=",
+     "type": "string",
+     "value": "served_retrieval.recall_at_k"
+    },
+    {
+     "column": "value",
+     "operator": "=",
+     "type": "number",
+     "value": 1
+    }
+   ],
+   "layout": {
+    "width": 3,
+    "height": 3
+   }
+  },
+  {
+   "name": "Retrieval · Key metrics per day",
+   "description": "",
+   "view": "scores-numeric",
+   "chartType": "LINE_TIME_SERIES",
+   "dimensions": [
+    {
+     "field": "name"
+    }
+   ],
+   "metrics": [
+    {
+     "measure": "value",
+     "agg": "avg"
+    }
+   ],
+   "filters": [
+    {
+     "column": "name",
+     "operator": "any of",
+     "type": "stringOptions",
+     "value": [
+      "retrieval.recall_at_5",
+      "retrieval.ndcg_at_k",
+      "retrieval.mrr",
+      "served_retrieval.recall_at_5"
+     ]
+    }
+   ],
+   "layout": {
+    "width": 6,
+    "height": 6
+   }
+  }
+ ]
+}

@@ -1,0 +1,893 @@
+{
+ "name": "Agents: production",
+ "description": "Live agents (resume-ask, quantlay-desk, quantlay-report-writer): volume, latency, time to first token, tokens, cost and errors. Eval runs are left out (tag eval; metadata aps_platform evals). See docs/DASHBOARDS.md.",
+ "widgets": [
+  {
+   "name": "Production · Agent runs per day by agent",
+   "description": "One run = the agent's root observation (a CHAIN named for the agent).",
+   "view": "observations",
+   "chartType": "BAR_TIME_SERIES",
+   "dimensions": [
+    {
+     "field": "name"
+    }
+   ],
+   "metrics": [
+    {
+     "measure": "count",
+     "agg": "count"
+    }
+   ],
+   "filters": [
+    {
+     "column": "type",
+     "operator": "=",
+     "type": "string",
+     "value": "CHAIN"
+    },
+    {
+     "column": "isRootObservation",
+     "operator": "=",
+     "type": "boolean",
+     "value": true
+    },
+    {
+     "column": "tags",
+     "operator": "none of",
+     "type": "arrayOptions",
+     "value": [
+      "eval"
+     ]
+    }
+   ],
+   "layout": {
+    "width": 6,
+    "height": 6
+   }
+  },
+  {
+   "name": "Production · Agent runs per day by level",
+   "description": "DEFAULT vs ERROR: the error share of runs. Langfuse widgets have no ratio measure, so the rate is read off the stack.",
+   "view": "observations",
+   "chartType": "BAR_TIME_SERIES",
+   "dimensions": [
+    {
+     "field": "level"
+    }
+   ],
+   "metrics": [
+    {
+     "measure": "count",
+     "agg": "count"
+    }
+   ],
+   "filters": [
+    {
+     "column": "type",
+     "operator": "=",
+     "type": "string",
+     "value": "CHAIN"
+    },
+    {
+     "column": "isRootObservation",
+     "operator": "=",
+     "type": "boolean",
+     "value": true
+    },
+    {
+     "column": "tags",
+     "operator": "none of",
+     "type": "arrayOptions",
+     "value": [
+      "eval"
+     ]
+    }
+   ],
+   "layout": {
+    "width": 6,
+    "height": 6
+   }
+  },
+  {
+   "name": "Production · Run duration by agent (ms)",
+   "description": "Count and p50 / p95 / p99 of the root observation's duration, per agent.",
+   "view": "observations",
+   "chartType": "PIVOT_TABLE",
+   "dimensions": [
+    {
+     "field": "name"
+    }
+   ],
+   "metrics": [
+    {
+     "measure": "count",
+     "agg": "count"
+    },
+    {
+     "measure": "latency",
+     "agg": "p50"
+    },
+    {
+     "measure": "latency",
+     "agg": "p95"
+    },
+    {
+     "measure": "latency",
+     "agg": "p99"
+    }
+   ],
+   "filters": [
+    {
+     "column": "type",
+     "operator": "=",
+     "type": "string",
+     "value": "CHAIN"
+    },
+    {
+     "column": "isRootObservation",
+     "operator": "=",
+     "type": "boolean",
+     "value": true
+    },
+    {
+     "column": "tags",
+     "operator": "none of",
+     "type": "arrayOptions",
+     "value": [
+      "eval"
+     ]
+    }
+   ],
+   "layout": {
+    "width": 12,
+    "height": 5
+   }
+  },
+  {
+   "name": "Production · Run duration p95 by agent (ms)",
+   "description": "",
+   "view": "observations",
+   "chartType": "LINE_TIME_SERIES",
+   "dimensions": [
+    {
+     "field": "name"
+    }
+   ],
+   "metrics": [
+    {
+     "measure": "latency",
+     "agg": "p95"
+    }
+   ],
+   "filters": [
+    {
+     "column": "type",
+     "operator": "=",
+     "type": "string",
+     "value": "CHAIN"
+    },
+    {
+     "column": "isRootObservation",
+     "operator": "=",
+     "type": "boolean",
+     "value": true
+    },
+    {
+     "column": "tags",
+     "operator": "none of",
+     "type": "arrayOptions",
+     "value": [
+      "eval"
+     ]
+    }
+   ],
+   "layout": {
+    "width": 6,
+    "height": 6
+   }
+  },
+  {
+   "name": "Production · Run duration p50 by agent (ms)",
+   "description": "",
+   "view": "observations",
+   "chartType": "LINE_TIME_SERIES",
+   "dimensions": [
+    {
+     "field": "name"
+    }
+   ],
+   "metrics": [
+    {
+     "measure": "latency",
+     "agg": "p50"
+    }
+   ],
+   "filters": [
+    {
+     "column": "type",
+     "operator": "=",
+     "type": "string",
+     "value": "CHAIN"
+    },
+    {
+     "column": "isRootObservation",
+     "operator": "=",
+     "type": "boolean",
+     "value": true
+    },
+    {
+     "column": "tags",
+     "operator": "none of",
+     "type": "arrayOptions",
+     "value": [
+      "eval"
+     ]
+    }
+   ],
+   "layout": {
+    "width": 6,
+    "height": 6
+   }
+  },
+  {
+   "name": "Production · Model calls by model: latency (ms)",
+   "description": "One model call = one GENERATION from the agent's own LangChain trace (the duplicate anthropic.messages.create span is left out: it double-counts tokens and cost and carries no agent metadata).",
+   "view": "observations",
+   "chartType": "PIVOT_TABLE",
+   "dimensions": [
+    {
+     "field": "providedModelName"
+    }
+   ],
+   "metrics": [
+    {
+     "measure": "count",
+     "agg": "count"
+    },
+    {
+     "measure": "latency",
+     "agg": "p50"
+    },
+    {
+     "measure": "latency",
+     "agg": "p95"
+    },
+    {
+     "measure": "latency",
+     "agg": "p99"
+    }
+   ],
+   "filters": [
+    {
+     "column": "type",
+     "operator": "=",
+     "type": "string",
+     "value": "GENERATION"
+    },
+    {
+     "column": "name",
+     "operator": "none of",
+     "type": "stringOptions",
+     "value": [
+      "anthropic.messages.create"
+     ]
+    },
+    {
+     "column": "metadata",
+     "operator": "does not contain",
+     "type": "stringObject",
+     "value": "evals",
+     "key": "aps_platform"
+    }
+   ],
+   "layout": {
+    "width": 12,
+    "height": 5
+   }
+  },
+  {
+   "name": "Production · Time to first token by model (ms)",
+   "description": "Streaming calls only: completion start minus start.",
+   "view": "observations",
+   "chartType": "PIVOT_TABLE",
+   "dimensions": [
+    {
+     "field": "providedModelName"
+    }
+   ],
+   "metrics": [
+    {
+     "measure": "count",
+     "agg": "count"
+    },
+    {
+     "measure": "timeToFirstToken",
+     "agg": "p50"
+    },
+    {
+     "measure": "timeToFirstToken",
+     "agg": "p95"
+    },
+    {
+     "measure": "timeToFirstToken",
+     "agg": "p99"
+    }
+   ],
+   "filters": [
+    {
+     "column": "type",
+     "operator": "=",
+     "type": "string",
+     "value": "GENERATION"
+    },
+    {
+     "column": "name",
+     "operator": "none of",
+     "type": "stringOptions",
+     "value": [
+      "anthropic.messages.create"
+     ]
+    },
+    {
+     "column": "metadata",
+     "operator": "does not contain",
+     "type": "stringObject",
+     "value": "evals",
+     "key": "aps_platform"
+    }
+   ],
+   "layout": {
+    "width": 12,
+    "height": 5
+   }
+  },
+  {
+   "name": "Production · Time to first token p95 by model (ms)",
+   "description": "",
+   "view": "observations",
+   "chartType": "LINE_TIME_SERIES",
+   "dimensions": [
+    {
+     "field": "providedModelName"
+    }
+   ],
+   "metrics": [
+    {
+     "measure": "timeToFirstToken",
+     "agg": "p95"
+    }
+   ],
+   "filters": [
+    {
+     "column": "type",
+     "operator": "=",
+     "type": "string",
+     "value": "GENERATION"
+    },
+    {
+     "column": "name",
+     "operator": "none of",
+     "type": "stringOptions",
+     "value": [
+      "anthropic.messages.create"
+     ]
+    },
+    {
+     "column": "metadata",
+     "operator": "does not contain",
+     "type": "stringObject",
+     "value": "evals",
+     "key": "aps_platform"
+    }
+   ],
+   "layout": {
+    "width": 6,
+    "height": 6
+   }
+  },
+  {
+   "name": "Production · Time to first token p50 by model (ms)",
+   "description": "",
+   "view": "observations",
+   "chartType": "LINE_TIME_SERIES",
+   "dimensions": [
+    {
+     "field": "providedModelName"
+    }
+   ],
+   "metrics": [
+    {
+     "measure": "timeToFirstToken",
+     "agg": "p50"
+    }
+   ],
+   "filters": [
+    {
+     "column": "type",
+     "operator": "=",
+     "type": "string",
+     "value": "GENERATION"
+    },
+    {
+     "column": "name",
+     "operator": "none of",
+     "type": "stringOptions",
+     "value": [
+      "anthropic.messages.create"
+     ]
+    },
+    {
+     "column": "metadata",
+     "operator": "does not contain",
+     "type": "stringObject",
+     "value": "evals",
+     "key": "aps_platform"
+    }
+   ],
+   "layout": {
+    "width": 6,
+    "height": 6
+   }
+  },
+  {
+   "name": "Production · Input tokens per day by model",
+   "description": "All input tokens: new, cache reads and cache writes.",
+   "view": "observations",
+   "chartType": "BAR_TIME_SERIES",
+   "dimensions": [
+    {
+     "field": "providedModelName"
+    }
+   ],
+   "metrics": [
+    {
+     "measure": "inputTokens",
+     "agg": "sum"
+    }
+   ],
+   "filters": [
+    {
+     "column": "type",
+     "operator": "=",
+     "type": "string",
+     "value": "GENERATION"
+    },
+    {
+     "column": "name",
+     "operator": "none of",
+     "type": "stringOptions",
+     "value": [
+      "anthropic.messages.create"
+     ]
+    },
+    {
+     "column": "metadata",
+     "operator": "does not contain",
+     "type": "stringObject",
+     "value": "evals",
+     "key": "aps_platform"
+    }
+   ],
+   "layout": {
+    "width": 6,
+    "height": 6
+   }
+  },
+  {
+   "name": "Production · Output tokens per day by model",
+   "description": "",
+   "view": "observations",
+   "chartType": "BAR_TIME_SERIES",
+   "dimensions": [
+    {
+     "field": "providedModelName"
+    }
+   ],
+   "metrics": [
+    {
+     "measure": "outputTokens",
+     "agg": "sum"
+    }
+   ],
+   "filters": [
+    {
+     "column": "type",
+     "operator": "=",
+     "type": "string",
+     "value": "GENERATION"
+    },
+    {
+     "column": "name",
+     "operator": "none of",
+     "type": "stringOptions",
+     "value": [
+      "anthropic.messages.create"
+     ]
+    },
+    {
+     "column": "metadata",
+     "operator": "does not contain",
+     "type": "stringObject",
+     "value": "evals",
+     "key": "aps_platform"
+    }
+   ],
+   "layout": {
+    "width": 6,
+    "height": 6
+   }
+  },
+  {
+   "name": "Production · Cost per day by model (USD)",
+   "description": "Needs a model price (evals/langfuse/models.json); generations ingested before a price existed stay at 0.",
+   "view": "observations",
+   "chartType": "BAR_TIME_SERIES",
+   "dimensions": [
+    {
+     "field": "providedModelName"
+    }
+   ],
+   "metrics": [
+    {
+     "measure": "totalCost",
+     "agg": "sum"
+    }
+   ],
+   "filters": [
+    {
+     "column": "type",
+     "operator": "=",
+     "type": "string",
+     "value": "GENERATION"
+    },
+    {
+     "column": "name",
+     "operator": "none of",
+     "type": "stringOptions",
+     "value": [
+      "anthropic.messages.create"
+     ]
+    },
+    {
+     "column": "metadata",
+     "operator": "does not contain",
+     "type": "stringObject",
+     "value": "evals",
+     "key": "aps_platform"
+    }
+   ],
+   "layout": {
+    "width": 6,
+    "height": 6
+   }
+  },
+  {
+   "name": "Production · Total cost (USD)",
+   "description": "",
+   "view": "observations",
+   "chartType": "NUMBER",
+   "dimensions": [],
+   "metrics": [
+    {
+     "measure": "totalCost",
+     "agg": "sum"
+    }
+   ],
+   "filters": [
+    {
+     "column": "type",
+     "operator": "=",
+     "type": "string",
+     "value": "GENERATION"
+    },
+    {
+     "column": "name",
+     "operator": "none of",
+     "type": "stringOptions",
+     "value": [
+      "anthropic.messages.create"
+     ]
+    },
+    {
+     "column": "metadata",
+     "operator": "does not contain",
+     "type": "stringObject",
+     "value": "evals",
+     "key": "aps_platform"
+    }
+   ],
+   "layout": {
+    "width": 3,
+    "height": 3
+   }
+  },
+  {
+   "name": "Production · Cost and tokens by model",
+   "description": "avg totalCost is the cost per model call.",
+   "view": "observations",
+   "chartType": "PIVOT_TABLE",
+   "dimensions": [
+    {
+     "field": "providedModelName"
+    }
+   ],
+   "metrics": [
+    {
+     "measure": "count",
+     "agg": "count"
+    },
+    {
+     "measure": "totalCost",
+     "agg": "sum"
+    },
+    {
+     "measure": "totalCost",
+     "agg": "avg"
+    },
+    {
+     "measure": "inputTokens",
+     "agg": "sum"
+    },
+    {
+     "measure": "outputTokens",
+     "agg": "sum"
+    }
+   ],
+   "filters": [
+    {
+     "column": "type",
+     "operator": "=",
+     "type": "string",
+     "value": "GENERATION"
+    },
+    {
+     "column": "name",
+     "operator": "none of",
+     "type": "stringOptions",
+     "value": [
+      "anthropic.messages.create"
+     ]
+    },
+    {
+     "column": "metadata",
+     "operator": "does not contain",
+     "type": "stringObject",
+     "value": "evals",
+     "key": "aps_platform"
+    }
+   ],
+   "layout": {
+    "width": 12,
+    "height": 5
+   }
+  },
+  {
+   "name": "Production · Cost per day by model: resume-ask (USD)",
+   "description": "",
+   "view": "observations",
+   "chartType": "BAR_TIME_SERIES",
+   "dimensions": [
+    {
+     "field": "providedModelName"
+    }
+   ],
+   "metrics": [
+    {
+     "measure": "totalCost",
+     "agg": "sum"
+    }
+   ],
+   "filters": [
+    {
+     "column": "type",
+     "operator": "=",
+     "type": "string",
+     "value": "GENERATION"
+    },
+    {
+     "column": "name",
+     "operator": "none of",
+     "type": "stringOptions",
+     "value": [
+      "anthropic.messages.create"
+     ]
+    },
+    {
+     "column": "metadata",
+     "operator": "=",
+     "type": "stringObject",
+     "value": "resume-ask",
+     "key": "aps_agent"
+    },
+    {
+     "column": "metadata",
+     "operator": "does not contain",
+     "type": "stringObject",
+     "value": "evals",
+     "key": "aps_platform"
+    }
+   ],
+   "layout": {
+    "width": 6,
+    "height": 6
+   }
+  },
+  {
+   "name": "Production · Cost per day by model: quantlay-desk (USD)",
+   "description": "",
+   "view": "observations",
+   "chartType": "BAR_TIME_SERIES",
+   "dimensions": [
+    {
+     "field": "providedModelName"
+    }
+   ],
+   "metrics": [
+    {
+     "measure": "totalCost",
+     "agg": "sum"
+    }
+   ],
+   "filters": [
+    {
+     "column": "type",
+     "operator": "=",
+     "type": "string",
+     "value": "GENERATION"
+    },
+    {
+     "column": "name",
+     "operator": "none of",
+     "type": "stringOptions",
+     "value": [
+      "anthropic.messages.create"
+     ]
+    },
+    {
+     "column": "metadata",
+     "operator": "=",
+     "type": "stringObject",
+     "value": "quantlay-desk",
+     "key": "aps_agent"
+    },
+    {
+     "column": "metadata",
+     "operator": "does not contain",
+     "type": "stringObject",
+     "value": "evals",
+     "key": "aps_platform"
+    }
+   ],
+   "layout": {
+    "width": 6,
+    "height": 6
+   }
+  },
+  {
+   "name": "Production · Model calls per day by level",
+   "description": "DEFAULT vs ERROR: the error share of model calls.",
+   "view": "observations",
+   "chartType": "BAR_TIME_SERIES",
+   "dimensions": [
+    {
+     "field": "level"
+    }
+   ],
+   "metrics": [
+    {
+     "measure": "count",
+     "agg": "count"
+    }
+   ],
+   "filters": [
+    {
+     "column": "type",
+     "operator": "=",
+     "type": "string",
+     "value": "GENERATION"
+    },
+    {
+     "column": "name",
+     "operator": "none of",
+     "type": "stringOptions",
+     "value": [
+      "anthropic.messages.create"
+     ]
+    },
+    {
+     "column": "metadata",
+     "operator": "does not contain",
+     "type": "stringObject",
+     "value": "evals",
+     "key": "aps_platform"
+    }
+   ],
+   "layout": {
+    "width": 6,
+    "height": 6
+   }
+  },
+  {
+   "name": "Production · Tool calls per day by level",
+   "description": "DEFAULT vs ERROR: the error share of tool calls.",
+   "view": "observations",
+   "chartType": "BAR_TIME_SERIES",
+   "dimensions": [
+    {
+     "field": "level"
+    }
+   ],
+   "metrics": [
+    {
+     "measure": "count",
+     "agg": "count"
+    }
+   ],
+   "filters": [
+    {
+     "column": "type",
+     "operator": "=",
+     "type": "string",
+     "value": "TOOL"
+    },
+    {
+     "column": "metadata",
+     "operator": "does not contain",
+     "type": "stringObject",
+     "value": "evals",
+     "key": "aps_platform"
+    }
+   ],
+   "layout": {
+    "width": 6,
+    "height": 6
+   }
+  },
+  {
+   "name": "Production · Tool errors by tool",
+   "description": "",
+   "view": "observations",
+   "chartType": "HORIZONTAL_BAR",
+   "dimensions": [
+    {
+     "field": "name"
+    }
+   ],
+   "metrics": [
+    {
+     "measure": "count",
+     "agg": "count"
+    }
+   ],
+   "filters": [
+    {
+     "column": "type",
+     "operator": "=",
+     "type": "string",
+     "value": "TOOL"
+    },
+    {
+     "column": "level",
+     "operator": "=",
+     "type": "string",
+     "value": "ERROR"
+    },
+    {
+     "column": "metadata",
+     "operator": "does not contain",
+     "type": "stringObject",
+     "value": "evals",
+     "key": "aps_platform"
+    }
+   ],
+   "chartConfig": {
+    "type": "HORIZONTAL_BAR",
+    "row_limit": 20
+   },
+   "layout": {
+    "width": 6,
+    "height": 6
+   }
+  }
+ ]
+}

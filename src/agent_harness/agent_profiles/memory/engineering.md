@@ -1,0 +1,3 @@
+# Engineering context
+
+The engineering manager supports the estate's engineering work: the agent harness and agent server, the estate console, Quantlay, Quantmodel and its data plane, and the live résumé site. Each repository and its owners decide current facts. Read `/memories/project/context.md` for the source map, the default standards to propose and the useful workflows. Team decisions, estimates with their actuals, risks and sprint records belong in shared team memory with a date, owner and status. No coverage, latency, velocity or budget figure is recorded by this seed. Reviews recommend; the accountable person approves.

@@ -1,0 +1,167 @@
+{
+ "name": "Evals: human review",
+ "description": "Leo's labels from the annotation queues (scripts/langfuse_queue.py): how many, and what they say. Source ANNOTATION only. See docs/DASHBOARDS.md.",
+ "widgets": [
+  {
+   "name": "Review · Boolean labels",
+   "description": "",
+   "view": "scores-boolean",
+   "chartType": "NUMBER",
+   "dimensions": [],
+   "metrics": [
+    {
+     "measure": "count",
+     "agg": "count"
+    }
+   ],
+   "filters": [
+    {
+     "column": "source",
+     "operator": "any of",
+     "type": "stringOptions",
+     "value": [
+      "ANNOTATION"
+     ]
+    }
+   ],
+   "layout": {
+    "width": 3,
+    "height": 3
+   }
+  },
+  {
+   "name": "Review · Categorical labels",
+   "description": "",
+   "view": "scores-categorical",
+   "chartType": "NUMBER",
+   "dimensions": [],
+   "metrics": [
+    {
+     "measure": "count",
+     "agg": "count"
+    }
+   ],
+   "filters": [
+    {
+     "column": "source",
+     "operator": "any of",
+     "type": "stringOptions",
+     "value": [
+      "ANNOTATION"
+     ]
+    }
+   ],
+   "layout": {
+    "width": 3,
+    "height": 3
+   }
+  },
+  {
+   "name": "Review · Labels per day by rubric",
+   "description": "",
+   "view": "scores-boolean",
+   "chartType": "BAR_TIME_SERIES",
+   "dimensions": [
+    {
+     "field": "name"
+    }
+   ],
+   "metrics": [
+    {
+     "measure": "count",
+     "agg": "count"
+    }
+   ],
+   "filters": [
+    {
+     "column": "source",
+     "operator": "any of",
+     "type": "stringOptions",
+     "value": [
+      "ANNOTATION"
+     ]
+    }
+   ],
+   "layout": {
+    "width": 6,
+    "height": 6
+   }
+  },
+  {
+   "name": "Review · Pass rate by rubric",
+   "description": "The share of labelled answers Leo passed, per rubric (turnover and evidence_complete: the share where the flag is true).",
+   "view": "scores-boolean",
+   "chartType": "HORIZONTAL_BAR",
+   "dimensions": [
+    {
+     "field": "name"
+    }
+   ],
+   "metrics": [
+    {
+     "measure": "value",
+     "agg": "avg"
+    }
+   ],
+   "filters": [
+    {
+     "column": "source",
+     "operator": "any of",
+     "type": "stringOptions",
+     "value": [
+      "ANNOTATION"
+     ]
+    }
+   ],
+   "chartConfig": {
+    "type": "HORIZONTAL_BAR",
+    "row_limit": 20
+   },
+   "layout": {
+    "width": 6,
+    "height": 6
+   }
+  },
+  {
+   "name": "Review · answer_correctness verdicts",
+   "description": "",
+   "view": "scores-categorical",
+   "chartType": "PIE",
+   "dimensions": [
+    {
+     "field": "stringValue"
+    }
+   ],
+   "metrics": [
+    {
+     "measure": "count",
+     "agg": "count"
+    }
+   ],
+   "filters": [
+    {
+     "column": "source",
+     "operator": "any of",
+     "type": "stringOptions",
+     "value": [
+      "ANNOTATION"
+     ]
+    },
+    {
+     "column": "name",
+     "operator": "=",
+     "type": "string",
+     "value": "answer_correctness"
+    }
+   ],
+   "chartConfig": {
+    "type": "PIE",
+    "row_limit": 10
+   },
+   "layout": {
+    "width": 6,
+    "height": 6
+   }
+  }
+ ]
+}

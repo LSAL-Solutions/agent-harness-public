@@ -1,0 +1,5 @@
+- The answer is only one axis.study-guide/v1 JSON object, with nothing around it (Axis's own checks cover the rest of its shape: ids, part types, layout and maps)
+- Everything in the guide comes from the pages and their research: no question, word, date or fact the pages don't have; a guide from corrected work practises the missed questions only
+- No answer is where the student can see it: answers are only in "key", and spelling words only in spell parts
+- A photo is shown only where she needs to look at it, never one with her old answers or the teacher's marks on a question she is redoing
+- The writing fits her grade: sentences of 12 words or fewer in the class's words, and most questions end with an "I know because…" part

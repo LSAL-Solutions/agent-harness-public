@@ -1,0 +1,23 @@
+{
+  "kind": "newsletter",
+  "subject": "Science",
+  "title": "Week of Oct 12: Water Cycle",
+  "summary": "The class newsletter for the week of October 12: the water cycle in science, -ight spelling words, and a spelling test Friday.",
+  "topics": ["Science: the water cycle (evaporation, condensation, precipitation)"],
+  "missed": [],
+  "words": [
+    {"word": "light", "sentence": "Turn on the light so we can read."},
+    {"word": "night", "sentence": "Owls hunt at night."},
+    {"word": "bright", "sentence": "The sun is bright today."},
+    {"word": "flight", "sentence": "Our flight leaves in the morning."}
+  ],
+  "vocabulary": [
+    {"word": "evaporation", "meaning": "when water heats up and turns into vapor"},
+    {"word": "condensation", "meaning": "when vapor cools and turns back into drops"}
+  ],
+  "dates": [
+    {"what": "Spelling test", "date": "2026-10-16"},
+    {"what": "Picture day (not schoolwork)", "date": "2026-10-14"}
+  ],
+  "plan": "Learn it: a note on each step of the water cycle. Practice: put the steps in order, explain condensation, use the vocabulary. Spelling: the four -ight words read aloud, then a sentence."
+}

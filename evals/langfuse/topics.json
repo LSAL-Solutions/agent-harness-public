@@ -1,0 +1,39 @@
+{
+  "_": "Langfuse Topics on the local models, applied by scripts/langfuse_ui.py (docs/EVALS.md, Alerts and Topics). Connections go through Langfuse's public API, the setup through its UI API. Local models cost nothing, and the connections' key is not a secret: vLLM does not check it.",
+  "project": "agent-harness",
+  "connections": [
+    {
+      "provider": "local-super",
+      "adapter": "openai",
+      "baseURL": "http://vllm-super.llm.internal:8602/v1",
+      "customModels": ["nemotron-3-super"],
+      "withDefaultModels": false,
+      "config": {"useResponsesApi": true},
+      "why": "Super (platform/llm/32-vllm-super.yaml): the summaries and the topic names. Langfuse reaches it by the egress rule in quantlay-infra platform/langfuse and the LANGFUSE_LLM_CONNECTION_WHITELISTED_HOST allowlist. useResponsesApi is true on purpose: Super thinks before it answers, Topics cannot turn that off through a chat-completions endpoint (a summary of a long trace then outlasts its 60 s timeout, seen 2026-12-08: 9 of 9 traces with content failed), and over the Responses API Topics sends reasoning effort none, which vLLM honours (0 reasoning tokens in a test call)."
+    },
+    {
+      "provider": "local-embed",
+      "adapter": "openai",
+      "baseURL": "http://vllm-embed.llm.internal:8604/v1",
+      "customModels": ["nemotron-3-embed-1b"],
+      "withDefaultModels": false,
+      "config": {"useResponsesApi": false},
+      "why": "Nemotron-3-Embed-1B (platform/llm/34-vllm-embed.yaml), Matryoshka 2048, 1024 and 512. Its card wants 'query: ' and 'passage: ' prefixes, which Topics cannot add: the summaries are embedded as plain text."
+    }
+  ],
+  "topics": {
+    "map": "Production agents",
+    "summary": {"provider": "local-super", "model": "nemotron-3-super"},
+    "embedding": {"provider": "local-embed", "model": "nemotron-3-embed-1b"},
+    "embeddingDimensions": 1024,
+    "clustering": {"provider": "local-super", "model": "nemotron-3-super"},
+    "traceIdleMs": 600000,
+    "facets": ["Intent", "Sentiment", "Outcome", "Issues"],
+    "filter": [
+      {"column": "tags", "type": "arrayOptions", "operator": "any of", "value": ["agent:resume-ask", "agent:quantlay-desk", "agent:quantlay-report-writer"]},
+      {"column": "tags", "type": "arrayOptions", "operator": "any of", "value": ["platform:resume", "platform:quantlay", "platform:events"]}
+    ],
+    "sampling": 1,
+    "why": "The production agents only. Two exact tag matches that must both hold: the agent (so the eval siblings, agent:resume-ask-eval-haiku and the like, are out) and a production platform (platform:resume, platform:quantlay, platform:events: the server's tags on the three sites' traffic as of 2026-12-08; a run of a dataset against the live agent itself is platform:evals and is out). A rule filter takes positive operators only, so 'not eval' cannot be said. A new site or platform needs its tag added here."
+  }
+}

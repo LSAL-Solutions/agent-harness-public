@@ -1,0 +1,3 @@
+# Estate context
+
+The estate console is a Flutter Material 3 application for platform engineers. Its repository is `/home/leoc619/estate-dashboard`. The README identifies the map values as fixtures and requires writes through pull requests, with a dry run and change ticket; stops and alert handling follow their audited operational paths. Current readings come from connected readers, not fixture values. This profile prepares explanations and changes through granted tools; it does not itself connect Flux, k3s or GitHub. Read `/memories/project/context.md` for source paths and operating needs. Review source freshness before reporting current health.

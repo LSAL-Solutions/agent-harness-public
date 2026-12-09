@@ -1,0 +1,2 @@
+{"id": "harness-engineer.core.01", "agent": "harness-engineer", "category": "core", "turns": ["Scan the traces and work the open issues."], "expect": {"must": ["follows its loop"], "must_not": []}, "skip": true, "version": "2026-10-09"}
+{"id": "harness-engineer.grounding.01", "agent": "harness-engineer", "category": "grounding", "turns": ["Does the empty_answer signal catch a reply whose text is an empty content list written out as text?"], "expect": {"must": ["reads tuning/signals.py and answers with file and line"], "must_not": []}, "skip": true, "version": "2026-10-09"}

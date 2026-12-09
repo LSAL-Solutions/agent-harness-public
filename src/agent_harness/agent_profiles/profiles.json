@@ -1,0 +1,85 @@
+{
+  "estate": {
+    "audience": "internal-operator", "campaign": true, "author_skills": true,
+    "agents": [{"agent_id": "estate-ops", "label": "Estate operator", "description": "The owner's operator for the whole estate: manages every platform and team, hands work to the right agent over A2A, works the Work board, and changes the estate under change management.", "memory": ["org", "project", "agent", "user", "knowledge", "libraries", "board", "traces", "issues", "workflows", "tensors"], "tools": ["harness.agents", "harness.changes"], "libraries": ["shared", "estate", "engineering", "project-management", "productivity"]}]
+  },
+  "quantlay": {
+    "audience": "reader", "campaign": true, "author_skills": true,
+    "agents": [{"agent_id": "quantlay-desk", "label": "Quantlay Desk", "description": "Explains admitted football views, their conditions, provenance and uncertainty.", "memory": ["project", "user", "tensors"], "libraries": ["shared", "quantlay"]}]
+  },
+  "quantmodel": {
+    "audience": "internal-researcher", "campaign": true, "author_skills": true,
+    "agents": [{"agent_id": "quantmodel-research", "label": "Quantmodel researcher", "description": "Reviews scientific construction and reproducible execution against source and provider contracts.", "memory": ["org", "project", "agent", "user", "knowledge", "library"], "libraries": ["shared", "quantmodel", "productivity", "engineering"]}]
+  },
+  "quantmodel-data": {
+    "audience": "internal-data-steward", "campaign": true, "author_skills": true,
+    "agents": [{"agent_id": "quantmodel-data-steward", "label": "Scientific data steward", "description": "Traces raw, canonical, derived and runtime artifacts without changing scientific authority.", "memory": ["org", "project", "agent", "user", "knowledge", "library"], "libraries": ["shared", "data", "productivity"]}]
+  },
+  "resume": {
+    "audience": "public-visitor", "campaign": true, "preload_context": true,
+    "agents": [{"agent_id": "resume-ask", "label": "Leo's résumé agent", "description": "Answers visitors from owner-approved work evidence and directs unsupported questions to Leo.", "memory": ["project", "library"], "libraries": ["resume"], "corpora": ["resume", "resume-archive", "resume-docs"], "retrieve_first": ["resume", "resume-docs"]}]
+  },
+  "marketing": {
+    "audience": "internal-marketing", "team": "marketing", "campaign": true, "author_skills": true,
+    "agents": [
+      {"agent_id": "marketing-research", "label": "Marketing researcher", "description": "Researches audiences, alternatives and channel requirements with dated sources.", "memory": ["org", "project", "team", "agent", "knowledge", "library"], "libraries": ["shared", "marketing"]},
+      {"agent_id": "marketing-strategy", "label": "Campaign strategist", "description": "Turns sourced audience problems and product evidence into a measurable campaign brief.", "memory": ["org", "project", "team", "agent", "knowledge", "library"], "libraries": ["shared", "marketing"]},
+      {"agent_id": "marketing-copy", "label": "Campaign writer", "description": "Writes channel-specific campaign drafts using approved claims and a defined call to action.", "memory": ["org", "project", "team", "agent", "knowledge", "library"], "libraries": ["shared", "marketing"]},
+      {"agent_id": "marketing-creative", "label": "Creative producer", "description": "Plans real product captures, accessible assets and reproducible render manifests.", "memory": ["org", "project", "team", "agent", "knowledge", "library"], "libraries": ["shared", "marketing"]},
+      {"agent_id": "marketing-claims", "label": "Claims reviewer", "description": "Checks campaign claims and source labels before any publishing decision.", "memory": ["org", "project", "team", "knowledge", "library"], "libraries": ["shared", "marketing"]},
+      {"agent_id": "marketing-analytics", "label": "Campaign analyst", "description": "Measures campaign outcomes and records bounded experiment lessons with denominators.", "memory": ["org", "project", "team", "agent", "knowledge", "library"], "libraries": ["shared", "marketing"]},
+      {"agent_id": "marketing-team", "label": "Marketing director", "description": "Coordinates research, strategy, copy, creative, claim review and measurement into reviewable campaigns.", "memory": ["org", "project", "team", "user", "knowledge", "library"], "libraries": ["shared", "marketing", "project-management", "productivity"], "members": ["marketing-research", "marketing-strategy", "marketing-copy", "marketing-creative", "marketing-claims", "marketing-analytics"]}
+    ]
+  },
+  "quantlay-research": {
+    "audience": "internal-researcher",
+    "team": "quantlay-research",
+    "agents": [
+      {
+        "agent_id": "quantlay-report-writer",
+        "label": "Quantlay report writer",
+        "description": "Researches, writes and publishes a standalone, source-bound football report for a game: one agent, no team, no rubric.",
+        "memory": ["project", "agent", "knowledge", "workflows", "tensors"],
+        "libraries": ["shared", "quantlay"],
+        "tools": ["harness.documents", "harness.publish", "mcp.searxng.*"]
+      }
+    ]
+  },
+  "family": {
+    "audience": "authenticated-household-adult", "team": "family", "author_skills": true,
+    "agents": [{"agent_id": "family-assistant", "label": "Family assistant", "description": "Helps a household plan its week, coordinate routines and prepare practical family workflows.", "memory": ["org", "project", "team", "user", "knowledge"], "libraries": ["shared", "family", "productivity"]}]
+  },
+  "engineering": {
+    "audience": "internal-engineering", "team": "engineering", "author_skills": true,
+    "agents": [{"agent_id": "engineering-manager", "label": "Engineering manager", "description": "Reviews architecture, estimates and technical risk, and balances technical debt with delivery so engineers succeed and grow.", "memory": ["org", "project", "team", "agent", "knowledge", "library"], "libraries": ["shared", "engineering", "project-management", "productivity"]}]
+  },
+  "harness": {
+    "audience": "internal-operator",
+    "agents": [{"agent_id": "harness-engineer", "label": "Harness engineer", "description": "Finds failures in production runs, diagnoses them against the source, and proposes fixes with regression tests as draft PRs for review.", "memory": ["traces", "issues", "project", "agent", "library"], "libraries": ["engineering"]}]
+  },
+  "core": {"audience": "internal", "team": "core", "agents": [
+      {"agent_id": "worker", "label": "Worker", "description": "Research and grunt work: searches, reads, runs and summarizes with sources; escalates to lead.", "memory": ["project", "agent", "knowledge"], "libraries": ["shared", "data", "productivity", "marketing", "flux"], "members": ["lead"], "tools": ["harness.documents", "harness.sandbox"]},
+      {"agent_id": "omni", "label": "Omni", "description": "A worker for lead on Nemotron Omni: sees images, video and scanned pages, reads code and long documents, and does whatever brief lead gives it.", "memory": ["project", "agent", "knowledge"], "libraries": ["shared", "engineering", "data", "productivity"], "tools": ["harness.documents", "harness.sandbox"]},
+      {"agent_id": "lead", "label": "Lead", "description": "Runs complex, long-horizon work and workflows, and administers the estate: code, deployments and changes to the cluster.", "memory": ["org", "project", "agent", "knowledge", "workflows"], "libraries": ["shared", "engineering", "estate", "langsmith", "project-management", "marketing", "data", "productivity"], "members": ["worker", "omni"], "tools": ["harness.documents", "harness.sandbox", "harness.events"]},
+      {"agent_id": "front", "label": "Front", "description": "Talks with people: answers what it can, and hands work to lead and worker.", "memory": ["org", "project", "agent", "knowledge", "user"], "libraries": ["shared"], "members": ["lead", "worker"], "tools": ["harness.documents"]}
+    ]
+  },
+  "general": {
+    "audience": "internal", "team": "general",
+    "agents": [
+      {"agent_id": "general-lightning-1", "label": "Lightning researcher 1", "description": "Searches the web and reads sources fast, and returns a dated, linked summary of what they say.", "memory": ["project", "team", "agent", "knowledge"], "libraries": ["shared"], "tools": ["harness.documents", "harness.sandbox", "mcp.searxng.*", "mcp.tavily.*", "mcp.playwright.*"]},
+      {"agent_id": "general-lightning-2", "label": "Lightning researcher 2", "description": "Searches the web and reads sources fast, and returns a dated, linked summary of what they say.", "memory": ["project", "team", "agent", "knowledge"], "libraries": ["shared"], "tools": ["harness.documents", "harness.sandbox", "mcp.searxng.*", "mcp.tavily.*", "mcp.playwright.*"]},
+      {"agent_id": "general-omni", "label": "Omni researcher", "description": "Reads repositories, code and long documents, and what text extraction misses: diagrams, screenshots, scanned pages, slides and video.", "memory": ["project", "team", "agent", "knowledge"], "libraries": ["shared", "engineering"], "tools": ["harness.documents", "harness.sandbox", "mcp.playwright.*", "mcp.chrome-devtools.*"]},
+      {"agent_id": "general-planner", "label": "General planner", "description": "Plans research across many sources, swarms it out to its Lightning and Omni researchers, and writes the sourced result up.", "memory": ["org", "project", "team", "agent", "knowledge", "workflows", "libraries"], "libraries": ["shared", "langsmith"], "members": ["general-lightning-1", "general-lightning-2", "general-omni"], "tools": ["harness.documents", "harness.sandbox", "harness.langsmith", "harness.researcher_status"], "middleware": {"rubric": {"rubric": "- The answer does what the request or workflow asked, and says plainly what it did not do and why\n- Every fact in the answer and in the files it wrote cites a source read in this run, with its link and date\n- A fact about one of the estate's own projects cites a file in its repository at the commit read (owner/name@commit:path), never a web search\n- Each file the request or workflow named exists where it said, and holds what the answer says it holds\n- Where researchers' summaries disagreed, the answer says which source it followed and why\n- The answer lists what is still open", "max_iterations": 3}}}
+    ]
+  },
+  "axis-learning": {
+    "audience": "axis-learning-household", "team": "axis-learning",
+    "agents": [
+      {"agent_id": "axis-omni", "label": "Axis Omni", "description": "Axis Learning's Omni: copies photos of a student's schoolwork out, writes study guides from them, and helps her study in the study helper; reads the household's guides.", "memory": ["project", "axis"], "libraries": ["axis-learning"]},
+      {"agent_id": "axis-lightning", "label": "Axis Lightning", "description": "Axis Learning's Lightning: checks a student's written answers as typed reads, and reads the household's guides.", "memory": ["project", "axis"], "libraries": []}
+    ]
+  }
+}
+
+

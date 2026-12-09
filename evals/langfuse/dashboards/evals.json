@@ -1,0 +1,626 @@
+{
+ "name": "Evals: A/B and experiments",
+ "description": "Eval runs pushed by scripts/langfuse_push.py: each score by arm and dataset (the run name carries dataset, arm and ranker), latency, tokens, and the cost of the eval runs' model calls by model. See docs/DASHBOARDS.md.",
+ "widgets": [
+  {
+   "name": "Evals · Mean quality score by arm and dataset",
+   "description": "A row is one tag set: the agent (an arm is an eval-only agent: resume-ask-eval-haiku, -super, -rerank, -euler), the arm and the dataset, averaged over every run of it. Widgets cannot group by experiment run (experimentName is a metrics-API dimension only); the Experiments page compares single runs.",
+   "view": "scores-numeric",
+   "chartType": "PIVOT_TABLE",
+   "dimensions": [
+    {
+     "field": "name"
+    },
+    {
+     "field": "tags"
+    }
+   ],
+   "metrics": [
+    {
+     "measure": "value",
+     "agg": "avg"
+    },
+    {
+     "measure": "count",
+     "agg": "count"
+    }
+   ],
+   "filters": [
+    {
+     "column": "name",
+     "operator": "any of",
+     "type": "stringOptions",
+     "value": [
+      "answer_correct",
+      "declined",
+      "number_grounding",
+      "tool_call_validity",
+      "groundedness",
+      "answer_quality"
+     ]
+    }
+   ],
+   "chartConfig": {
+    "type": "PIVOT_TABLE",
+    "row_limit": 200,
+    "defaultSort": {
+     "column": "avg_value",
+     "order": "DESC"
+    }
+   },
+   "layout": {
+    "width": 12,
+    "height": 8
+   }
+  },
+  {
+   "name": "Evals · answer_correct by arm and dataset",
+   "description": "",
+   "view": "scores-numeric",
+   "chartType": "HORIZONTAL_BAR",
+   "dimensions": [
+    {
+     "field": "tags"
+    }
+   ],
+   "metrics": [
+    {
+     "measure": "value",
+     "agg": "avg"
+    }
+   ],
+   "filters": [
+    {
+     "column": "name",
+     "operator": "=",
+     "type": "string",
+     "value": "answer_correct"
+    }
+   ],
+   "chartConfig": {
+    "type": "HORIZONTAL_BAR",
+    "row_limit": 20
+   },
+   "layout": {
+    "width": 6,
+    "height": 6
+   }
+  },
+  {
+   "name": "Evals · groundedness by arm and dataset",
+   "description": "",
+   "view": "scores-numeric",
+   "chartType": "HORIZONTAL_BAR",
+   "dimensions": [
+    {
+     "field": "tags"
+    }
+   ],
+   "metrics": [
+    {
+     "measure": "value",
+     "agg": "avg"
+    }
+   ],
+   "filters": [
+    {
+     "column": "name",
+     "operator": "=",
+     "type": "string",
+     "value": "groundedness"
+    }
+   ],
+   "chartConfig": {
+    "type": "HORIZONTAL_BAR",
+    "row_limit": 20
+   },
+   "layout": {
+    "width": 6,
+    "height": 6
+   }
+  },
+  {
+   "name": "Evals · answer_quality by arm and dataset",
+   "description": "",
+   "view": "scores-numeric",
+   "chartType": "HORIZONTAL_BAR",
+   "dimensions": [
+    {
+     "field": "tags"
+    }
+   ],
+   "metrics": [
+    {
+     "measure": "value",
+     "agg": "avg"
+    }
+   ],
+   "filters": [
+    {
+     "column": "name",
+     "operator": "=",
+     "type": "string",
+     "value": "answer_quality"
+    }
+   ],
+   "chartConfig": {
+    "type": "HORIZONTAL_BAR",
+    "row_limit": 20
+   },
+   "layout": {
+    "width": 6,
+    "height": 6
+   }
+  },
+  {
+   "name": "Evals · number_grounding by arm and dataset",
+   "description": "",
+   "view": "scores-numeric",
+   "chartType": "HORIZONTAL_BAR",
+   "dimensions": [
+    {
+     "field": "tags"
+    }
+   ],
+   "metrics": [
+    {
+     "measure": "value",
+     "agg": "avg"
+    }
+   ],
+   "filters": [
+    {
+     "column": "name",
+     "operator": "=",
+     "type": "string",
+     "value": "number_grounding"
+    }
+   ],
+   "chartConfig": {
+    "type": "HORIZONTAL_BAR",
+    "row_limit": 20
+   },
+   "layout": {
+    "width": 6,
+    "height": 6
+   }
+  },
+  {
+   "name": "Evals · Mean quality score per day",
+   "description": "Dated by the result file's date.",
+   "view": "scores-numeric",
+   "chartType": "LINE_TIME_SERIES",
+   "dimensions": [
+    {
+     "field": "name"
+    }
+   ],
+   "metrics": [
+    {
+     "measure": "value",
+     "agg": "avg"
+    }
+   ],
+   "filters": [
+    {
+     "column": "name",
+     "operator": "any of",
+     "type": "stringOptions",
+     "value": [
+      "answer_correct",
+      "number_grounding",
+      "groundedness",
+      "answer_quality"
+     ]
+    }
+   ],
+   "layout": {
+    "width": 6,
+    "height": 6
+   }
+  },
+  {
+   "name": "Evals · answer_correct per day by arm and dataset",
+   "description": "",
+   "view": "scores-numeric",
+   "chartType": "LINE_TIME_SERIES",
+   "dimensions": [
+    {
+     "field": "tags"
+    }
+   ],
+   "metrics": [
+    {
+     "measure": "value",
+     "agg": "avg"
+    }
+   ],
+   "filters": [
+    {
+     "column": "name",
+     "operator": "=",
+     "type": "string",
+     "value": "answer_correct"
+    }
+   ],
+   "layout": {
+    "width": 6,
+    "height": 6
+   }
+  },
+  {
+   "name": "Evals · groundedness per day by arm and dataset",
+   "description": "",
+   "view": "scores-numeric",
+   "chartType": "LINE_TIME_SERIES",
+   "dimensions": [
+    {
+     "field": "tags"
+    }
+   ],
+   "metrics": [
+    {
+     "measure": "value",
+     "agg": "avg"
+    }
+   ],
+   "filters": [
+    {
+     "column": "name",
+     "operator": "=",
+     "type": "string",
+     "value": "groundedness"
+    }
+   ],
+   "layout": {
+    "width": 6,
+    "height": 6
+   }
+  },
+  {
+   "name": "Evals · Latency per example by arm and dataset (s)",
+   "description": "latency_s: the run end to end; ttft_s: first token of the answer; model_ttft_s and model_s: the model call alone.",
+   "view": "scores-numeric",
+   "chartType": "PIVOT_TABLE",
+   "dimensions": [
+    {
+     "field": "name"
+    },
+    {
+     "field": "tags"
+    }
+   ],
+   "metrics": [
+    {
+     "measure": "value",
+     "agg": "p50"
+    },
+    {
+     "measure": "value",
+     "agg": "p95"
+    },
+    {
+     "measure": "value",
+     "agg": "p99"
+    },
+    {
+     "measure": "count",
+     "agg": "count"
+    }
+   ],
+   "filters": [
+    {
+     "column": "name",
+     "operator": "any of",
+     "type": "stringOptions",
+     "value": [
+      "latency_s",
+      "ttft_s",
+      "model_ttft_s",
+      "model_s"
+     ]
+    }
+   ],
+   "chartConfig": {
+    "type": "PIVOT_TABLE",
+    "row_limit": 200,
+    "defaultSort": {
+     "column": "p50_value",
+     "order": "DESC"
+    }
+   },
+   "layout": {
+    "width": 12,
+    "height": 8
+   }
+  },
+  {
+   "name": "Evals · Tokens per example by arm and dataset",
+   "description": "",
+   "view": "scores-numeric",
+   "chartType": "PIVOT_TABLE",
+   "dimensions": [
+    {
+     "field": "name"
+    },
+    {
+     "field": "tags"
+    }
+   ],
+   "metrics": [
+    {
+     "measure": "value",
+     "agg": "avg"
+    },
+    {
+     "measure": "value",
+     "agg": "p95"
+    },
+    {
+     "measure": "count",
+     "agg": "count"
+    }
+   ],
+   "filters": [
+    {
+     "column": "name",
+     "operator": "any of",
+     "type": "stringOptions",
+     "value": [
+      "input_tokens",
+      "output_tokens"
+     ]
+    }
+   ],
+   "chartConfig": {
+    "type": "PIVOT_TABLE",
+    "row_limit": 200,
+    "defaultSort": {
+     "column": "avg_value",
+     "order": "DESC"
+    }
+   },
+   "layout": {
+    "width": 12,
+    "height": 6
+   }
+  },
+  {
+   "name": "Evals · Model calls in eval runs, by model",
+   "description": "Haiku and Super side by side: calls, tokens, cost, latency and time to first token (ms) of the eval runs' model calls.",
+   "view": "observations",
+   "chartType": "PIVOT_TABLE",
+   "dimensions": [
+    {
+     "field": "providedModelName"
+    }
+   ],
+   "metrics": [
+    {
+     "measure": "count",
+     "agg": "count"
+    },
+    {
+     "measure": "inputTokens",
+     "agg": "sum"
+    },
+    {
+     "measure": "outputTokens",
+     "agg": "sum"
+    },
+    {
+     "measure": "totalCost",
+     "agg": "sum"
+    },
+    {
+     "measure": "totalCost",
+     "agg": "avg"
+    },
+    {
+     "measure": "latency",
+     "agg": "p50"
+    },
+    {
+     "measure": "latency",
+     "agg": "p95"
+    },
+    {
+     "measure": "timeToFirstToken",
+     "agg": "p50"
+    },
+    {
+     "measure": "timeToFirstToken",
+     "agg": "p95"
+    }
+   ],
+   "filters": [
+    {
+     "column": "type",
+     "operator": "=",
+     "type": "string",
+     "value": "GENERATION"
+    },
+    {
+     "column": "name",
+     "operator": "none of",
+     "type": "stringOptions",
+     "value": [
+      "anthropic.messages.create"
+     ]
+    },
+    {
+     "column": "metadata",
+     "operator": "=",
+     "type": "stringObject",
+     "value": "evals",
+     "key": "aps_platform"
+    }
+   ],
+   "layout": {
+    "width": 12,
+    "height": 5
+   }
+  },
+  {
+   "name": "Evals · Cost per day by model, eval runs (USD)",
+   "description": "",
+   "view": "observations",
+   "chartType": "BAR_TIME_SERIES",
+   "dimensions": [
+    {
+     "field": "providedModelName"
+    }
+   ],
+   "metrics": [
+    {
+     "measure": "totalCost",
+     "agg": "sum"
+    }
+   ],
+   "filters": [
+    {
+     "column": "type",
+     "operator": "=",
+     "type": "string",
+     "value": "GENERATION"
+    },
+    {
+     "column": "name",
+     "operator": "none of",
+     "type": "stringOptions",
+     "value": [
+      "anthropic.messages.create"
+     ]
+    },
+    {
+     "column": "metadata",
+     "operator": "=",
+     "type": "stringObject",
+     "value": "evals",
+     "key": "aps_platform"
+    }
+   ],
+   "layout": {
+    "width": 6,
+    "height": 6
+   }
+  },
+  {
+   "name": "Evals · Input tokens per day by model, eval runs",
+   "description": "",
+   "view": "observations",
+   "chartType": "BAR_TIME_SERIES",
+   "dimensions": [
+    {
+     "field": "providedModelName"
+    }
+   ],
+   "metrics": [
+    {
+     "measure": "inputTokens",
+     "agg": "sum"
+    }
+   ],
+   "filters": [
+    {
+     "column": "type",
+     "operator": "=",
+     "type": "string",
+     "value": "GENERATION"
+    },
+    {
+     "column": "name",
+     "operator": "none of",
+     "type": "stringOptions",
+     "value": [
+      "anthropic.messages.create"
+     ]
+    },
+    {
+     "column": "metadata",
+     "operator": "=",
+     "type": "stringObject",
+     "value": "evals",
+     "key": "aps_platform"
+    }
+   ],
+   "layout": {
+    "width": 6,
+    "height": 6
+   }
+  },
+  {
+   "name": "Evals · Output tokens per day by model, eval runs",
+   "description": "",
+   "view": "observations",
+   "chartType": "BAR_TIME_SERIES",
+   "dimensions": [
+    {
+     "field": "providedModelName"
+    }
+   ],
+   "metrics": [
+    {
+     "measure": "outputTokens",
+     "agg": "sum"
+    }
+   ],
+   "filters": [
+    {
+     "column": "type",
+     "operator": "=",
+     "type": "string",
+     "value": "GENERATION"
+    },
+    {
+     "column": "name",
+     "operator": "none of",
+     "type": "stringOptions",
+     "value": [
+      "anthropic.messages.create"
+     ]
+    },
+    {
+     "column": "metadata",
+     "operator": "=",
+     "type": "stringObject",
+     "value": "evals",
+     "key": "aps_platform"
+    }
+   ],
+   "layout": {
+    "width": 6,
+    "height": 6
+   }
+  },
+  {
+   "name": "Evals · Experiment items per day by level",
+   "description": "ERROR = an example whose run failed (the push marks it).",
+   "view": "observations",
+   "chartType": "BAR_TIME_SERIES",
+   "dimensions": [
+    {
+     "field": "level"
+    }
+   ],
+   "metrics": [
+    {
+     "measure": "count",
+     "agg": "count"
+    }
+   ],
+   "filters": [
+    {
+     "column": "name",
+     "operator": "=",
+     "type": "string",
+     "value": "experiment-item-run"
+    }
+   ],
+   "layout": {
+    "width": 6,
+    "height": 6
+   }
+  }
+ ]
+}

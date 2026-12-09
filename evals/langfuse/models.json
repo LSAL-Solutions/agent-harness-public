@@ -1,0 +1,127 @@
+{
+ "comment": "Model prices in USD per million tokens (the script converts to Langfuse's per token). Langfuse prices a usage key only if the tier names it, and the keys below are the ones the platform's traces carry: LangChain's (input, output, input_cache_read, input_cache_creation, output_reasoning) and the Anthropic OTel instrumentation's (input_cached_tokens, input_cache_creation_5m, input_cache_creation_1h, output_reasoning_tokens). Output reasoning tokens are billed as output. docs/DASHBOARDS.md has the sources.",
+ "models": [
+  {
+   "modelName": "claude-haiku-5-5",
+   "matchPattern": "(?i)^(anthropic[./])?claude-haiku-5-5(-[0-9]{8})?$",
+   "unit": "TOKENS",
+   "tiers": [
+    {
+     "name": "Standard",
+     "isDefault": true,
+     "priority": 0,
+     "conditions": [],
+     "prices_per_million": {
+      "input": 0.1,
+      "output": 0.5,
+      "input_cache_read": 0.01,
+      "input_cached_tokens": 0.01,
+      "input_cache_creation": 0.125,
+      "input_cache_creation_5m": 0.125,
+      "input_cache_creation_1h": 0.2,
+      "output_reasoning": 0.5,
+      "output_reasoning_tokens": 0.5
+     }
+    },
+    {
+     "name": "Over 100K prompt tokens",
+     "isDefault": false,
+     "priority": 1,
+     "conditions": [
+      {
+       "usageDetailPattern": "^input",
+       "operator": "gt",
+       "value": 100000
+      }
+     ],
+     "prices_per_million": {
+      "input": 0.5,
+      "output": 2.5,
+      "input_cache_read": 0.05,
+      "input_cached_tokens": 0.05,
+      "input_cache_creation": 0.625,
+      "input_cache_creation_5m": 0.625,
+      "input_cache_creation_1h": 1.0,
+      "output_reasoning": 2.5,
+      "output_reasoning_tokens": 2.5
+     }
+    }
+   ]
+  },
+  {
+   "modelName": "claude-sonnet-5-5",
+   "matchPattern": "(?i)^(anthropic[./])?claude-sonnet-5-5(-[0-9]{8})?$",
+   "unit": "TOKENS",
+   "tiers": [
+    {
+     "name": "Standard",
+     "isDefault": true,
+     "priority": 0,
+     "conditions": [],
+     "prices_per_million": {
+      "input": 2.0,
+      "output": 10.0,
+      "input_cache_read": 0.1,
+      "input_cached_tokens": 0.1,
+      "input_cache_creation": 2.5,
+      "input_cache_creation_5m": 2.5,
+      "input_cache_creation_1h": 4.0,
+      "output_reasoning": 10.0,
+      "output_reasoning_tokens": 10.0
+     }
+    }
+   ]
+  },
+  {
+   "modelName": "nemotron-3-super",
+   "matchPattern": "(?i)^(nvidia/)?nemotron-3-super$",
+   "unit": "TOKENS",
+   "tiers": [
+    {
+     "name": "Local",
+     "isDefault": true,
+     "priority": 0,
+     "conditions": [],
+     "prices_per_million": {
+      "input": 0,
+      "output": 0
+     }
+    }
+   ]
+  },
+  {
+   "modelName": "nemotron-3-nano-omni",
+   "matchPattern": "(?i)^(nvidia/)?nemotron-3-nano-omni$",
+   "unit": "TOKENS",
+   "tiers": [
+    {
+     "name": "Local",
+     "isDefault": true,
+     "priority": 0,
+     "conditions": [],
+     "prices_per_million": {
+      "input": 0,
+      "output": 0
+     }
+    }
+   ]
+  },
+  {
+   "modelName": "nemotron-3.5-lightning",
+   "matchPattern": "(?i)^(nvidia/)?nemotron-3\\.5-lightning$",
+   "unit": "TOKENS",
+   "tiers": [
+    {
+     "name": "Local",
+     "isDefault": true,
+     "priority": 0,
+     "conditions": [],
+     "prices_per_million": {
+      "input": 0,
+      "output": 0
+     }
+    }
+   ]
+  }
+ ]
+}

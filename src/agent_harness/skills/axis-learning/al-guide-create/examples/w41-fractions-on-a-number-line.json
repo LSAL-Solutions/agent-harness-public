@@ -1,0 +1,122 @@
+{
+  "schema": "axis.study-guide/v1",
+  "id": "w41-fractions-on-a-number-line",
+  "title": "Fractions on a Number Line",
+  "subtitle": "Placing fractions between 0 and 1, and reading a bar graph",
+  "subject": "Math",
+  "week": "2026-W41",
+  "due": "2026-10-09",
+  "createdAt": "2026-10-04T18:00:00Z",
+  "author": "local-model",
+  "source": "Math worksheet 4.3, Mrs. Patel",
+  "directions": [
+    "Read the **Learn it** part first.",
+    "Show your thinking in “I know because…”."
+  ],
+  "images": {},
+  "sections": [
+    {
+      "id": "learn",
+      "kind": "learn",
+      "kicker": "Part 1",
+      "title": "Learn it",
+      "questions": [
+        {
+          "id": "q1",
+          "number": "1",
+          "title": "Quarters between 0 and 1",
+          "intro": "A number line split into **4 equal parts** counts in quarters.",
+          "parts": [
+            { "id": "q1.note", "type": "note", "tone": "remember", "prompt": "The bottom number says how many equal parts. The top number says how many parts you count." },
+            {
+              "id": "q1.line",
+              "type": "numberline",
+              "mode": "show",
+              "prompt": "",
+              "min": 0, "max": 1, "step": 1, "ticks": 4, "fractions": true,
+              "marks": [{ "label": "A", "value": 0.25 }, { "label": "B", "value": 0.75 }]
+            },
+            { "id": "q1.a", "type": "choice", "prompt": "What fraction is point **B**?", "options": ["1/4", "2/4", "3/4"], "key": "3/4" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "kind": "practice",
+      "kicker": "Part 2",
+      "title": "Practice",
+      "questions": [
+        {
+          "id": "q2",
+          "number": "2",
+          "title": "Mark the fraction",
+          "parts": [
+            {
+              "id": "q2.a",
+              "type": "numberline",
+              "prompt": "Mark **2/4** on the number line.",
+              "min": 0, "max": 1, "step": 1, "ticks": 4, "fractions": true,
+              "key": "2/4 (the middle)"
+            },
+            { "id": "q2.b", "type": "fill", "prompt": "2/4 is the same as {{blank}}/2.", "key": "1" }
+          ]
+        },
+        {
+          "id": "q3",
+          "number": "3",
+          "title": "Pizza votes",
+          "intro": "The class voted for a pizza topping: cheese 8, pepperoni 6, veggie 3.",
+          "parts": [
+            {
+              "id": "q3.a",
+              "type": "chart",
+              "chart": "bar",
+              "mode": "fill",
+              "prompt": "Make a bar graph of the votes.",
+              "xLabel": "Topping", "yLabel": "Votes", "max": 10, "step": 2,
+              "data": [{ "label": "Cheese", "value": 8 }, { "label": "Pepperoni", "value": 6 }, { "label": "Veggie", "value": 3 }]
+            },
+            { "id": "q3.b", "type": "number", "prompt": "How many more votes did cheese get than veggie?", "key": "5" },
+            { "id": "q3.because", "type": "text", "style": "because", "prompt": "I know because…", "lines": 2, "key": "8 − 3 = 5" }
+          ]
+        },
+        {
+          "id": "q4",
+          "number": "4",
+          "title": "Plot the corners",
+          "parts": [
+            {
+              "id": "q4.a",
+              "type": "graph",
+              "prompt": "Plot (2, 1), (2, 4) and (5, 4). Then name the shape the three points make with (5, 1).",
+              "x": [0, 6], "y": [0, 5],
+              "points": [{ "label": "D", "x": 5, "y": 1 }],
+              "count": 3,
+              "connect": false,
+              "key": "A (2,1), B (2,4), C (5,4)"
+            },
+            { "id": "q4.b", "type": "choice", "prompt": "The four points make a…", "options": ["triangle", "square", "rectangle"], "key": "rectangle" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "show",
+      "kind": "show",
+      "kicker": "Part 3",
+      "title": "Show what you know",
+      "questions": [
+        {
+          "id": "q5",
+          "number": "5",
+          "title": "Explain it",
+          "parts": [
+            { "id": "q5.a", "type": "text", "prompt": "Which is bigger, 1/4 or 3/4? Use the number line.", "lines": 2, "key": "3/4 — it is farther from 0" },
+            { "id": "q5.because", "type": "text", "style": "because", "prompt": "I know because…", "lines": 2 }
+          ]
+        }
+      ]
+    }
+  ]
+}

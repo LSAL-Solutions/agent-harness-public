@@ -1,0 +1,53 @@
+{
+  "schema": "axis.study-guide/v1",
+  "id": "w41-spelling-unit-5",
+  "title": "Spelling: Unit 5",
+  "subtitle": "Words with -tion and -sion",
+  "subject": "Spelling",
+  "week": "2026-W41",
+  "due": "2026-10-09",
+  "createdAt": "2026-10-04T18:00:00Z",
+  "author": "local-model",
+  "source": "Unit 5 spelling list",
+  "directions": ["Tap the speaker to hear each word.", "Type it, then check your list."],
+  "images": {},
+  "sections": [
+    {
+      "id": "words",
+      "kind": "practice",
+      "kicker": "Spelling",
+      "title": "This week’s words",
+      "questions": [
+        {
+          "id": "q1",
+          "number": "1",
+          "title": "Spelling test",
+          "parts": [
+            {
+              "id": "q1.words",
+              "type": "spell",
+              "prompt": "Listen to each word, then spell it.",
+              "words": [
+                { "word": "nation", "sentence": "Our nation has fifty states." },
+                { "word": "station", "sentence": "We waited at the train station." },
+                { "word": "motion", "sentence": "The boat rocked with the motion of the waves." },
+                { "word": "vision", "sentence": "Glasses help my vision." },
+                { "word": "television", "sentence": "We watched the game on television." },
+                { "word": "question", "sentence": "Raise your hand to ask a question." }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "q2",
+          "number": "2",
+          "title": "Use a word",
+          "parts": [
+            { "id": "q2.a", "type": "fill", "prompt": "We met at the bus {{blank}} after school.", "key": "station" },
+            { "id": "q2.b", "type": "text", "prompt": "Write your own sentence with the word **question**.", "lines": 2 }
+          ]
+        }
+      ]
+    }
+  ]
+}

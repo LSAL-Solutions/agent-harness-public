@@ -1,0 +1,27 @@
+{
+  "name": "gtm-tasks",
+  "version": "0",
+  "created": "2026-11-30",
+  "agent": null,
+  "description": "Go-to-market tasks for That1painter. Empty by design: it waits for real lead and estimate data.",
+  "source": {
+    "status": "waiting",
+    "waiting_on": "That1painter lead and estimate data"
+  },
+  "method": "none yet",
+  "evaluators": [],
+  "judges": [],
+  "retrieval": false,
+  "counts": {
+    "total": 0,
+    "by_split": {
+      "dev": 0,
+      "heldout": 0
+    },
+    "by_split_kind": {
+      "dev": {},
+      "heldout": {}
+    }
+  },
+  "examples_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+}

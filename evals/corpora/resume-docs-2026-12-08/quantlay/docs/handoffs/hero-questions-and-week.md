@@ -1,0 +1,19 @@
+# Hero questions and week selection
+
+The homepage uses the same `ExplorerController` as the game workspace. All games, away win, home win, home by seven, and total over 47.5 questions change the current question without navigation or a model run. The numeric answer counts the full retained population; the field labels its smaller display sample separately. All games resets the question.
+
+`side_paths.dart` folds the Games page's saved checkpoint positions into two halves. Paths that ultimately favor the away team enter from the left; home winners enter from the right. Each follows its actual margin through Q1, Half, Q3, regulation and final, ending on the shared center axis. Ties have a separate central lane. The common margin domain remains fixed when selecting a total question, which filters on final total without changing what the vertical axis means. Paths outside the selection remain faint for context. A sample line's ordinal and snapshot identity never change.
+
+The split above the field always says **Saved win chances**. It uses away wins, ties and home wins from the complete retained population, unchanged by the current question. Selecting KC by seven highlights its 2,500 matches and shows 30.5% in the answer without relabeling the team bar as KC 100%. The forecast denominator stays explicit in the bar's screen-reader label. The top of the weather card uses short team-identity caps (option C in the team-weight treatment); it carries no competing horizontal win-share axis. Counts and the retained forecast stay fixed on hover.
+
+The shared `PigmentGameCard` preview draws real checkpoints from its own bundle, now using the same winner grouping as the hero. The existing palette, logo placement, contrasting ink, brush finish, and hover/press behavior are retained.
+
+`WeekGames.select` advances only when a later scheduled week has admitted bundles with paths and an exactly matched future kickoff. A schedule without saved paths leaves the current week visible. The current connected catalog has Week 1 paths. Within the displayed week, completed games have a Results heading, a result status and a Review game action; other games remain separate. Both groups use `PigmentGameRow`, also used by the Games page.
+
+Explore Quantlay is labeled **From around the league** because its examples deliberately span other matchups.
+
+The proof immediately below the hero links to the retained forecast list. `ForecastRecord` can compute a home-win calibration band only from `CompletedReview.matched` records: verified pregame publication, exact event and digest, and a verified full-game final including overtime. Duplicate events count once. The currently empty publication-receipt import means the UI reports the number of saved forecasts and **Calibration awaits verified results**. The illustrative 60%/58%/214 figures are not product data.
+
+Validation: focused data tests cover checkpoint preservation, exact conditional counts, future-week identity/fallback, and calibration eligibility. Existing component interaction checks cover shared row behavior and linked selection. The follow-up hero-fit update was visually checked at the user’s request, including laptop, tablet, and mobile viewports. Compact horizon snapshots were refreshed for the tighter spacing.
+
+The hero reduces header spacing, title size and plot height on shorter windows, while measuring the chart finding so long labels and enlarged text remain inside it. On wide cards the stadium sits between the team identities. Small screens retain natural page scrolling. Below 600 logical pixels of available question width, the same choices use a Material menu with a visible selected label, checked selection, keyboard dismissal and a 48-pixel trigger. Wider layouts retain the chips. Neither presentation changes the saved forecast or the filtering logic.

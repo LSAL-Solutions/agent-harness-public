@@ -1,0 +1,23 @@
+{
+  "name": "resume",
+  "what": "The public résumé corpus that resume-ask searches (its library `resume`, with `resume-archive` for superseded files), copied unchanged.",
+  "repository": "lcoleman0422/live-resume",
+  "branch": "development",
+  "commit": "c9f88ce813d96cd5b37129376c43ada4a8169a79",
+  "commit_date": "2026-10-27",
+  "path": "corpus/",
+  "copied": "2026-11-30",
+  "note": "The corpus is the folder beside this file, exactly as it is in the live résumé: nothing else may go in it, since the library loader loads every file it finds. Eval data, not library content: nothing under evals/ is loaded into an agent's library or shipped in the platform image. When the live corpus changes, copy it again here and give the datasets that cite it a new version.",
+  "files": {
+    "axis/case.md": "45144c9e2f63ae8e570ad1f3eb50ff1b77a1ab5d0ab9dbd4f48500259511a1bb",
+    "estate/case.md": "9638f0ba04ff16e94a47c9235ba677d4cbbc36a2255ce4ab9520ee93166e8114",
+    "harness/architecture.md": "32c15ad23112cc9c5edcbcd61891e482918ad91dbb714ed8c3dc9ee608954628",
+    "harness/case.md": "dc5ca00debde8e39cc4e8f13aa3b0d601447520efbf880263eb02f0e4ff4577a",
+    "harness/earlier-wording.md": "3470f0ff9ee3f1a1a423eefcd52e443cbd9e8fc839f162e438b68703c778dfdb",
+    "manifest.yaml": "91ff3a348844048e3a9b3819080760f3e49c48e267a77569de8e0b026f578614",
+    "profile/about.md": "06f8124840a47406704a5b0dfbe6575ddf662ca969d8f72bd8141ec6f86ce468",
+    "profile/this-site.md": "2014ea1a6c3c6ffe24c655536e39c70fc35383310461cde9995cca713e322ddb",
+    "quantlay/case.md": "ed020c8b5849d0d03d86a415c04defb7aed70f86034cb240aba5b30078acea3e",
+    "resi/case.md": "34479e651a64a6b41adb5cf475d418ccd04b9a512eaa7b31a18f1cd28809da91"
+  }
+}

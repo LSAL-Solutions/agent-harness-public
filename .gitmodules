@@ -1,0 +1,8 @@
+[submodule "src/agent_harness/skills/nvidia"]
+	path = src/agent_harness/skills/nvidia
+	url = https://github.com/NVIDIA/skills.git
+	branch = main
+[submodule "src/agent_harness/skills/flux"]
+	path = src/agent_harness/skills/flux
+	url = https://github.com/fluxcd/agent-skills.git
+	branch = main

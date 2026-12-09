@@ -1,0 +1,100 @@
+{
+  "schema": "axis.study-guide/v1",
+  "id": "w41-fix-adding-fractions",
+  "title": "Fix: Adding Fractions",
+  "subtitle": "Redo the two quiz questions, then try new ones.",
+  "subject": "Math",
+  "week": "2026-W41",
+  "due": "2026-10-09",
+  "createdAt": "2026-10-06T18:00:00Z",
+  "author": "Mom",
+  "source": "Written by nemotron-3-nano-omni from a photo of graded work",
+  "directions": ["Read the note first.", "Show your thinking in “I know because…”."],
+  "images": {
+    "photo-1": {"src": "images/photo-1-1791316800000.jpg", "slot": "photo", "caption": "Photo 1", "alt": "Page 1 of the graded fractions quiz"}
+  },
+  "sections": [
+    {
+      "id": "learn",
+      "kind": "learn",
+      "kicker": "Part 1",
+      "title": "Learn it",
+      "questions": [
+        {
+          "id": "q1",
+          "number": "1",
+          "title": "Same bottom number",
+          "parts": [
+            {"id": "q1.note", "type": "note", "tone": "remember", "prompt": "When the **denominators** match, add the tops. Keep the bottom."},
+            {"id": "q1.line", "type": "numberline", "mode": "show", "min": 0, "max": 1, "step": 1, "ticks": 8, "fractions": true, "marks": [{"label": "2/8", "value": 0.25}, {"label": "5/8", "value": 0.625}], "prompt": "2/8 and 3/8 more is 5/8."}
+          ]
+        },
+        {
+          "id": "q2",
+          "number": "2",
+          "title": "Bigger parts",
+          "parts": [
+            {"id": "q2.note", "type": "note", "tone": "tip", "prompt": "Same top number? Fewer parts means **bigger** parts."}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "kind": "practice",
+      "kicker": "Part 2",
+      "title": "Practice",
+      "questions": [
+        {
+          "id": "q3",
+          "number": "3",
+          "title": "Quiz question 3, again",
+          "parts": [
+            {"id": "q3.a", "type": "fill", "prompt": "2/8 + 3/8 = {{blank}}", "key": "5/8"},
+            {"id": "q3.because", "type": "text", "style": "because", "lines": 2, "prompt": "I know because…", "key": "Add the tops (2 + 3 = 5); the eighths stay eighths."}
+          ]
+        },
+        {
+          "id": "q4",
+          "number": "4",
+          "title": "One like it",
+          "parts": [
+            {"id": "q4.a", "type": "fill", "prompt": "1/6 + 4/6 = {{blank}}", "key": "5/6"}
+          ]
+        },
+        {
+          "id": "q5",
+          "number": "5",
+          "title": "Quiz question 6, again",
+          "parts": [
+            {"id": "q5.a", "type": "choice", "options": ["3/4", "3/8"], "prompt": "Which fraction is bigger?", "key": "3/4"}
+          ]
+        },
+        {
+          "id": "q6",
+          "number": "6",
+          "title": "One like it",
+          "parts": [
+            {"id": "q6.a", "type": "choice", "options": ["2/3", "2/5"], "prompt": "Which fraction is bigger?", "key": "2/3"}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "show",
+      "kind": "show",
+      "kicker": "Part 3",
+      "title": "Show what you know",
+      "questions": [
+        {
+          "id": "q7",
+          "number": "7",
+          "title": "Explain it",
+          "parts": [
+            {"id": "q7.a", "type": "text", "style": "because", "lines": 3, "prompt": "Why is 3/4 bigger than 3/8? I know because…", "key": "Fourths are bigger pieces than eighths, and both have 3 pieces."}
+          ]
+        }
+      ]
+    }
+  ]
+}

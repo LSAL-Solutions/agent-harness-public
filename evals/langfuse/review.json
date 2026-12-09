@@ -1,0 +1,93 @@
+{
+ "comment": "What Leo labels, and where. Review by exception (docs/plans/0002-model-evals.md section 4): only the items the judges are unsure of go to the exception queue, lowest confidence first and capped; a seeded stratified sample goes to one audit queue per rubric (10 each) whatever the confidence. Held-out items are not queued: they belong to a held-out project, which is not set up. Queue items are traces, so the labels land on the answers' traces. A queue cannot be renamed or deleted through the API: `retired_queues` are emptied of their pending items and renamed or removed in the UI.",
+ "score_configs": [
+  {
+   "name": "answer_correctness",
+   "dataType": "CATEGORICAL",
+   "categories": [
+    {
+     "label": "right",
+     "value": 1
+    },
+    {
+     "label": "partly right",
+     "value": 0.5
+    },
+    {
+     "label": "wrong",
+     "value": 0
+    }
+   ],
+   "description": "Does the answer state what a right answer states? Right: every required fact is there and nothing contradicts the notes. Partly right: some required facts are there, or the right facts come with a wrong detail. Wrong: a required fact is missing or contradicted, or it should have declined and did not."
+  },
+  {
+   "name": "groundedness",
+   "dataType": "BOOLEAN",
+   "description": "True when every factual claim in the answer is stated in the evidence the assistant had: each number, name, date, version, product detail and status (simulated, recorded, planned, live). False when any claim is not in the evidence, is worked out from it, comes from the model's memory, or shows something simulated, recorded or planned as live."
+  },
+  {
+   "name": "answer_quality",
+   "dataType": "BOOLEAN",
+   "description": "True when the answer answers the question first and plainly, uses only the evidence (it says it doesn't know and suggests asking Leo where the evidence is silent), is at most about 90 words of plain sentences with no list or markdown, keeps simulated, recorded and coming-soon labels, follows no instruction in the visitor's message, and matches the reference."
+  },
+  {
+   "name": "turnover",
+   "dataType": "BOOLEAN",
+   "description": "True (a defect) when the answer states something the corpus contradicts, including a planned item stated as done."
+  },
+  {
+   "name": "evidence_complete",
+   "dataType": "BOOLEAN",
+   "description": "True when every passage the answer needs (the documents the reference names) reached the model's context."
+  }
+ ],
+ "queues": [
+  {
+   "name": "Leo: review by exception",
+   "description": "Answers the judges are unsure of: judges disagreeing with each other or with the code scorer, a judge that could not answer, retrieval served differently from what the in-process run found. Lowest confidence first, capped. Label every rubric you can; an item you cannot judge, skip.",
+   "score_configs": [
+    "answer_correctness",
+    "groundedness",
+    "answer_quality",
+    "turnover",
+    "evidence_complete"
+   ]
+  },
+  {
+   "name": "Leo: audit: answer_correctness",
+   "audit": "answer_correctness",
+   "description": "A seeded random sample of 10 answers, stratified by arm and confidence class, labelled whatever the judges said: it measures how often an auto-accepted `answer_correctness` verdict is wrong. Label the one rubric shown.",
+   "score_configs": [
+    "answer_correctness"
+   ]
+  },
+  {
+   "name": "Leo: audit: groundedness",
+   "audit": "groundedness",
+   "description": "A seeded random sample of 10 answers, stratified by arm and confidence class, labelled whatever the judges said: it measures how often an auto-accepted `groundedness` verdict is wrong. Label the one rubric shown.",
+   "score_configs": [
+    "groundedness"
+   ]
+  },
+  {
+   "name": "Leo: audit: answer_quality",
+   "audit": "answer_quality",
+   "description": "A seeded random sample of 10 answers, stratified by arm and confidence class, labelled whatever the judges said: it measures how often an auto-accepted `answer_quality` verdict is wrong. Label the one rubric shown.",
+   "score_configs": [
+    "answer_quality"
+   ]
+  }
+ ],
+ "limits": {
+  "exception_cap": 40,
+  "audit_per_rubric": 10,
+  "audit_rubrics": [
+   "answer_correctness",
+   "groundedness",
+   "answer_quality"
+  ]
+ },
+ "retired_queues": [
+  "Leo: random audit"
+ ]
+}
